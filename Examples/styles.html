@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Style Lab – 3D Effects</title>
+<style>
+:root{--bg:#f4efe6;--panel:rgba(255,252,246,.88);--ink:#2a2622;--muted:#7a7068;--accent:#d9623b;--line:rgba(0,0,0,.12);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17161a;--panel:rgba(32,30,36,.88);--ink:#f0ebe3;--muted:#a39b92;--accent:#f08a5d;--line:rgba(255,255,255,.14)}}
+:root[data-theme="dark"]{--bg:#17161a;--panel:rgba(32,30,36,.88);--ink:#f0ebe3;--muted:#a39b92;--accent:#f08a5d;--line:rgba(255,255,255,.14)}
+html,body{height:100%;margin:0;background:var(--bg);color:var(--ink);font-family:"Trebuchet MS",system-ui,sans-serif;overflow:hidden}
+canvas{display:block;position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+.top{position:absolute;left:12px;top:calc(env(safe-area-inset-top,0px) + 10px);background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 12px;backdrop-filter:blur(8px)}
+.top b{font-size:15px}.top span{display:block;font-size:12px;color:var(--muted)}
+.bar{position:absolute;left:0;right:0;bottom:0;padding:10px 12px calc(env(safe-area-inset-bottom,0px) + 10px);display:flex;flex-direction:column;gap:8px}
+.row{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+.row::-webkit-scrollbar{display:none}
+button{flex:none;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:9px 14px;border-radius:999px;font:inherit;font-size:14px;cursor:pointer;backdrop-filter:blur(8px)}
+button.on{background:var(--accent);color:#fff;border-color:transparent}
+.ctl{display:flex;gap:14px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:13px;backdrop-filter:blur(8px)}
+.ctl label{display:flex;gap:8px;align-items:center;flex:1}
+.ctl input[type=range]{flex:1;min-width:60px;accent-color:var(--accent)}
+.panel{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px;max-height:34vh;overflow-y:auto}
+.panel[hidden]{display:none}
+.panel button{grid-column:span 2}
+input[type=color]{width:38px;height:26px;border:none;padding:0;background:none;cursor:pointer}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div class="top"><b>Style Lab</b><span id="name">Original</span></div>
+<div class="bar">
+  <div class="ctl">
+    <label>Line weight <input id="w" type="range" min="0.5" max="3" step="0.1" value="1.2"></label>
+    <label style="flex:none"><input id="rot" type="checkbox" checked> Spin</label>
+    <button id="tg" style="padding:6px 12px">Customize</button>
+  </div>
+  <div class="ctl panel" id="panel" hidden>
+    <label>Detail <input id="sc" type="range" min="0.5" max="3" step="0.1" value="1"></label>
+    <label>Levels <input id="lv" type="range" min="2" max="10" step="1" value="4"></label>
+    <label>Brightness <input id="br" type="range" min="-0.3" max="0.3" step="0.02" value="0"></label>
+    <label>Grain <input id="gn" type="range" min="0" max="1" step="0.05" value="0"></label>
+    <label>Paper <input id="pc" type="color" value="#f5ede0"></label>
+    <label>Ink <input id="ic" type="color" value="#14121a"></label>
+    <button id="rs">Reset</button>
+  </div>
+  <div class="row" id="modes"></div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const modes=[["Original",0],["Outline",1],["Toon",2],["Sketch",3],["Crosshatch",8],["Pencil",9],["Charcoal",11],["Blueprint",10],["Ink",4],["Manga",12],["Woodcut",13],["Sumi",14],["Pen & Wash",15],["Doodle",16],["Colour Pencil",17],["Crayon",19],["Marker",22],["Comic",18],["Stipple",20],["Scribble",21],["Chalkboard",23],["Pastel",5],["Paint",6],["Pixel",7]];
+const canvas=document.getElementById("c");
+const renderer=new THREE.WebGLRenderer({canvas,antialias:false});
+renderer.shadowMap.enabled=true;
+const PR=Math.min(window.devicePixelRatio||1,2);
+
+// ---- Scene ----
+const scene=new THREE.Scene();
+scene.background=new THREE.Color(0xbfe0f0);
+const camera=new THREE.PerspectiveCamera(45,1,0.5,80);
+const std=(c)=>new THREE.MeshStandardMaterial({color:c,roughness:.85,metalness:0});
+function mesh(g,c,x,y,z){const m=new THREE.Mesh(g,std(c));m.position.set(x,y,z);m.castShadow=m.receiveShadow=true;scene.add(m);return m}
+const ground=mesh(new THREE.CylinderGeometry(9,9,.6,48),0x7fb069,0,-.3,0);
+// house
+mesh(new THREE.BoxGeometry(3,2,2.4),0xf2dcb3,-2.5,1,-1);
+mesh(new THREE.ConeGeometry(2.4,1.6,4),0xc0553a,-2.5,2.8,-1).rotation.y=Math.PI/4;
+mesh(new THREE.BoxGeometry(.6,1.1,.1),0x6b4430,-2.5,.55,.22);
+// trees
+[[3.8,-2.5],[5,0.5],[-5.2,2.2],[2,-4.5]].forEach(([x,z],i)=>{
+  mesh(new THREE.CylinderGeometry(.18,.25,1,8),0x6b4430,x,.5,z);
+  mesh(new THREE.ConeGeometry(1,2,8),0x2f7d4f,x,1.9,z);
+  mesh(new THREE.ConeGeometry(.75,1.5,8),0x3b9560,x,2.9,z);
+});
+// hero objects
+const knot=mesh(new THREE.TorusKnotGeometry(.9,.3,128,16),0xf29e4c,1.5,1.6,1);
+const ball=mesh(new THREE.SphereGeometry(.8,32,24),0x4a7fd1,-.6,.8,2.6);
+const cube=mesh(new THREE.BoxGeometry(1.1,1.1,1.1),0xd1495b,3.2,.55,2.4);
+const ring=mesh(new THREE.TorusGeometry(1.2,.12,12,48),0xf6e27f,-1,3.8,2);
+scene.add(new THREE.HemisphereLight(0xdff2ff,0x6a8a5a,.7));
+const sun=new THREE.DirectionalLight(0xfff1d6,1.1);
+sun.position.set(6,9,5);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);
+Object.assign(sun.shadow.camera,{left:-10,right:10,top:10,bottom:-10,near:1,far:30});
+scene.add(sun);
+
+// ---- Post-processing ----
+let rt;
+function makeRT(w,h){
+  if(rt){rt.dispose();rt.depthTexture&&rt.depthTexture.dispose()}
+  rt=new THREE.WebGLRenderTarget(w,h,{minFilter:THREE.LinearFilter,magFilter:THREE.LinearFilter});
+  rt.depthTexture=new THREE.DepthTexture(w,h);
+  rt.depthTexture.type=THREE.UnsignedIntType;
+  if(post){post.uniforms.tC.value=rt.texture;post.uniforms.tD.value=rt.depthTexture;post.uniforms.px.value.set(1/w,1/h)}
+}
+const frag=`
+precision highp float;
+uniform sampler2D tC,tD;uniform vec2 px;uniform float mode,w,n,f,sc,lv,bias,grain,custom;uniform vec3 uPaper,uInk;varying vec2 vUv;
+float L(vec3 c){return dot(c,vec3(.299,.587,.114));}
+float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+vec3 S(vec2 u){return texture2D(tC,u).rgb;}
+float D(vec2 u){float z=texture2D(tD,u).x*2.-1.;return 2.*n*f/(f+n-z*(f-n));}
+float edges(float k){
+  vec2 o=px*k;float c=D(vUv);
+  float d=abs(D(vUv+vec2(o.x,0.))-D(vUv-vec2(o.x,0.)))+abs(D(vUv+vec2(0.,o.y))-D(vUv-vec2(0.,o.y)));
+  float l=abs(L(S(vUv+vec2(o.x,0.)))-L(S(vUv-vec2(o.x,0.))))+abs(L(S(vUv+vec2(0.,o.y)))-L(S(vUv-vec2(0.,o.y))));
+  return clamp(smoothstep(.015,.05,d/c)+smoothstep(.2,.5,l)*.6,0.,1.);
+}
+float edgesAt(vec2 u,float k){
+  vec2 o=px*k;float c=D(u);
+  float d=abs(D(u+vec2(o.x,0.))-D(u-vec2(o.x,0.)))+abs(D(u+vec2(0.,o.y))-D(u-vec2(0.,o.y)));
+  float q=abs(L(S(u+vec2(o.x,0.)))-L(S(u-vec2(o.x,0.))))+abs(L(S(u+vec2(0.,o.y)))-L(S(u-vec2(0.,o.y))));
+  return clamp(smoothstep(.015,.05,d/c)+smoothstep(.2,.5,q)*.6,0.,1.);
+}
+vec3 kuw(){
+  vec3 best=vec3(0.);float bv=1e9;
+  for(int q=0;q<4;q++){
+    float ox=(q==0||q==2)?-3.:0.;float oy=(q<2)?-3.:0.;
+    vec3 s=vec3(0.);float s2=0.;
+    for(int i=0;i<4;i++)for(int j=0;j<4;j++){
+      vec3 c=S(vUv+vec2(ox+float(i),oy+float(j))*px*1.3);
+      s+=c;float l=L(c);s2+=l*l;
+    }
+    s/=16.;float v=s2/16.-L(s)*L(s);
+    if(v<bv){bv=v;best=s;}
+  }
+  return best;
+}
+void main(){
+  vec2 fc=gl_FragCoord.xy/sc;vec3 c=S(vUv);float l=clamp(L(c)+bias,0.,1.);
+  float e=edges(w);vec3 col=c;
+  vec3 paper=custom>.5?uPaper:vec3(.96,.93,.86);
+  if(mode<.5){col=c;}
+  else if(mode<1.5){col=mix(c,custom>.5?uInk:vec3(.04),e);}
+  else if(mode<2.5){
+    float b=floor(l*lv+.5)/lv;
+    vec3 t=c*(max(b,.12)/max(l,.02));
+    t=mix(vec3(L(t)),t,1.25);
+    col=mix(clamp(t,0.,1.),custom>.5?uInk:vec3(.05,.04,.08),e);
+  }
+  else if(mode<3.5){
+    float wob=h(floor(fc/3.))*.6;
+    float dark=0.;
+    if(l<.8&&fract((fc.x+fc.y+wob)/6.)<.22)dark=.45;
+    if(l<.55&&fract((fc.x-fc.y+wob)/6.)<.22)dark=.65;
+    if(l<.32&&fract((fc.x+wob)/5.)<.25)dark=.85;
+    col=paper*(1.-dark*(.7+.3*h(fc)));
+    col=mix(col,vec3(.18,.17,.2),e*.85);
+  }
+  else if(mode<4.5){
+    float t=l+(h(fc*.5)-.5)*.3;
+    float e2=edges(w*1.6);
+    col=t<.4?vec3(.06,.05,.09):paper;
+    col=mix(col,vec3(.06,.05,.09),e2);
+  }
+  else if(mode<5.5){
+    vec3 s=vec3(0.);
+    for(int i=-1;i<=1;i++)for(int j=-1;j<=1;j++)s+=S(vUv+vec2(float(i),float(j))*px*2.);
+    s/=9.;
+    s=mix(vec3(L(s)),s,.6);s=s*.5+.5;
+    s+=(h(fc)-.5)*.07;
+    col=mix(s,vec3(.55,.5,.6),e*.35);
+  }
+  else if(mode<6.5){
+    vec3 k=kuw();
+    k=floor(k*(lv+3.)+.5)/(lv+3.);
+    k*=.92+.08*sin(fc.x*.8)*sin(fc.y*.8);
+    k=mix(vec3(L(k)),k,1.15);
+    col=mix(k,k*.45,e*.7);
+  }
+  else if(mode<7.5){
+    float sz=6.*max(1.,floor(1./(px.x*900.)+.5));
+    vec2 u=(floor(fc/sz)+.5)*sz*sc*px;
+    vec3 p=S(u);p=floor(p*(lv+1.)+.5)/(lv+1.);
+    col=p;
+  }
+  else if(mode<8.5){
+    float d=0.;float a=fc.x+fc.y,b=fc.x-fc.y;
+    if(l<.85&&fract(a/5.)<.14)d=1.;
+    if(l<.62&&fract(b/5.)<.14)d=1.;
+    if(l<.42&&fract(fc.y/4.)<.16)d=1.;
+    if(l<.25&&fract(fc.x/4.)<.16)d=1.;
+    col=mix(paper,vec3(.1,.09,.12),max(d,e));
+  }
+  else if(mode<9.5){
+    float g=h(fc)*.7+h(floor(fc/2.))*.3;
+    float sh=clamp((1.-l)*1.5-.15,0.,1.);
+    float gr=sh*(.35+.65*step(g,sh));
+    col=paper*(1.-gr*.55);
+    col=mix(col,vec3(.3),e*.7*(.6+.4*h(fc*.7)));
+  }
+  else if(mode<10.5){
+    vec2 gp=abs(fract(fc/24.)-.5);
+    float grid=step(.47,max(gp.x,gp.y))*.1+step(.485,max(abs(fract(fc/120.)-.5).x,abs(fract(fc/120.)-.5).y))*.1;
+    col=vec3(.06,.18,.4)+grid+l*.12;
+    col=mix(col,vec3(.88,.95,1.),e);
+  }
+  else if(mode<11.5){
+    vec3 s=vec3(0.);
+    for(int i=-2;i<=2;i++)for(int j=-2;j<=2;j++)s+=S(vUv+vec2(float(i),float(j))*px*2.);
+    float bl=L(s/25.);
+    float tone=clamp((1.-bl)*1.5,0.,1.);
+    float grain=.45+.55*h(fc*.8);
+    col=paper*(1.-tone*grain*.92);
+    col=mix(col,vec3(.12),e*.5*(.5+.5*h(fc*.4)));
+  }
+  else if(mode<12.5){
+    vec2 r=mat2(.707,-.707,.707,.707)*fc;
+    float dd=length(fract(r/6.)-.5);
+    float rad=sqrt(clamp(1.-l,0.,1.))*.62;
+    col=mix(vec3(1.),vec3(.05),step(dd,rad));
+    col=mix(col,vec3(.05),edges(w*1.5));
+  }
+  else if(mode<13.5){
+    float y=fc.y+sin(fc.x*.05+vUv.y*10.)*3.;
+    float ln=step(fract(y/6.),(1.-l)*.9);
+    vec3 ink=vec3(.15,.08,.04);
+    col=mix(vec3(.93,.84,.66),ink,ln);
+    col=mix(col,ink,edges(w*1.8));
+  }
+  else if(mode<14.5){
+    vec3 s=vec3(0.);
+    for(int i=-1;i<=1;i++)for(int j=-1;j<=1;j++)s+=S(vUv+vec2(float(i),float(j))*px*3.);
+    float t=L(s/9.)+(h(floor(fc/2.))-.5)*.12;
+    float wash=t<.3?.25:(t<.55?.55:(t<.8?.82:1.));
+    col=vec3(wash)*vec3(1.,.98,.94);
+    col=mix(col,vec3(.03),edges(w*2.)*(.6+.4*h(fc*.3)));
+  }
+  else if(mode<15.5){
+    vec3 s=vec3(0.);
+    for(int i=-1;i<=1;i++)for(int j=-1;j<=1;j++)s+=S(vUv+vec2(float(i),float(j))*px*2.);
+    s/=9.;s=mix(vec3(L(s)),s,.7);s=floor(s*6.+.5)/6.;
+    col=mix(paper,s,.75);
+    if(l<.4&&fract((fc.x+fc.y)/5.)<.2)col*=.72;
+    col=mix(col,vec3(.12,.1,.16),e);
+  }
+  else if(mode<16.5){
+    vec2 wb=vec2(sin(vUv.y*70.+sin(vUv.x*45.)*2.),cos(vUv.x*65.+sin(vUv.y*40.)*2.))*px*3.5;
+    float ed=edgesAt(vUv+wb,w*1.4);
+    vec3 s=floor(mix(vec3(L(c)),c,1.2)*3.+.5)/3.;
+    s=mix(vec3(1.),s,.55);
+    col=mix(s,vec3(.1,.1,.15),ed);
+  }
+  else if(mode<17.5){
+    vec3 s=vec3(0.);
+    for(int i=-1;i<=1;i++)for(int j=-1;j<=1;j++)s+=S(vUv+vec2(float(i),float(j))*px*3.);
+    s/=9.;float ls=L(s);
+    float st=fract((fc.x*.9+fc.y*.6+h(floor(fc/9.))*4.)/3.);
+    float cov=smoothstep(0.,.5,1.-st)*(.35+.65*h(fc*.9));
+    float dens=clamp(.55+(1.-ls)*.6,0.,1.);
+    vec3 pc=mix(vec3(ls),s,1.2)*.95;
+    col=mix(paper,pc,clamp(cov*dens*1.6,0.,1.));
+    col=mix(col,pc*.35,e*.6);
+  }
+  else if(mode<18.5){
+    vec3 t=floor(c*3.+.5)/3.;t=mix(vec3(L(t)),t,1.3);
+    vec2 r=mat2(.707,-.707,.707,.707)*fc;
+    float dd=length(fract(r/5.)-.5);
+    float sh=step(dd,sqrt(clamp(.5-l,0.,.5))*.8);
+    t=mix(t,t*.45,sh);
+    col=mix(clamp(t,0.,1.),vec3(.04),edges(w*1.6));
+  }
+  else if(mode<19.5){
+    float stk=h(floor(vec2(fc.x*.35+fc.y*.3,fc.y*1.2)))*.6+h(fc*.6)*.4;
+    vec3 s=floor(mix(vec3(l),c,1.3)*5.+.5)/5.;
+    float cov=smoothstep(.15,.6,stk+.35);
+    col=mix(paper,s,cov);
+    col=mix(col,s*.4,e*.5*stk);
+  }
+  else if(mode<20.5){
+    vec2 cell=floor(fc/4.);
+    vec2 jt=vec2(h(cell),h(cell+7.))*.5+.25;
+    float dd=length(fract(fc/4.)-jt);
+    float on=step(h(cell+3.),pow(1.-l,1.4)*1.15);
+    float ed=step(h(cell+9.),e*.9);
+    col=mix(paper,vec3(.08,.07,.1),step(dd,.3)*max(on,ed));
+  }
+  else if(mode<21.5){
+    float p1=(fc.x+fc.y*.6)*.45+sin(fc.y*.22+fc.x*.05)*2.5;
+    float p2=(fc.x*.5-fc.y)*.45+sin(fc.x*.2)*2.5;
+    float d=1.-l;
+    float a=step(abs(sin(p1)),.18+d*.5)*step(.25,d);
+    float b=step(abs(sin(p2)),.15+d*.4)*step(.55,d);
+    float brk=step(.12,h(floor(fc/7.)));
+    col=mix(paper,vec3(.08,.07,.1),max(a*brk*.8,b*brk));
+    col=mix(col,vec3(.08,.07,.1),e*brk);
+  }
+  else if(mode<22.5){
+    vec3 s=floor(mix(vec3(L(c)),c,1.5)*4.+.5)/4.;
+    s*=.93+.07*sin(fc.x*.7+fc.y*.25);
+    float ed=edgesAt(vUv+px*vec2(3.,-2.),w*1.5);
+    col=mix(s,vec3(.07,.06,.1),ed);
+  }
+  else{
+    vec3 bd=vec3(.1,.19,.16)+(h(floor(fc/3.))-.5)*.03;
+    bd+=(.5+.5*sin(vUv.x*14.+sin(vUv.y*9.)))*.025;
+    float hatch=step(fract((fc.x+fc.y)/5.),.2)*step(.5,l)+step(fract((fc.x-fc.y)/5.),.2)*step(.75,l);
+    float ch=clamp(max(e*step(.25,h(fc*.8)+.2),hatch*.85),0.,1.);
+    col=mix(bd,vec3(.95,.95,.9),ch*(.55+.45*h(fc)));
+  }
+  bool mono=(mode>2.5&&mode<4.5)||(mode>7.5&&mode<14.5)||(mode>19.5&&mode<21.5);
+  if(custom>.5&&mono){float t=clamp((L(col)-.05)/.9,0.,1.);col=mix(uInk,uPaper,t);}
+  col*=1.+(h(gl_FragCoord.xy*1.3)-.5)*grain*.35;
+  gl_FragColor=vec4(col,1.);
+}`;
+const post=new THREE.ShaderMaterial({
+  uniforms:{tC:{value:null},tD:{value:null},px:{value:new THREE.Vector2(1,1)},mode:{value:0},w:{value:1.2},sc:{value:1},lv:{value:4},bias:{value:0},grain:{value:0},custom:{value:0},uPaper:{value:new THREE.Color(0xf5ede0)},uInk:{value:new THREE.Color(0x14121a)},n:{value:camera.near},f:{value:camera.far}},
+  vertexShader:"varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}",
+  fragmentShader:frag,depthTest:false,depthWrite:false});
+const quad=new THREE.Mesh(new THREE.PlaneGeometry(2,2),post);
+const qScene=new THREE.Scene();qScene.add(quad);
+const qCam=new THREE.OrthographicCamera(-1,1,1,-1,0,1);
+
+function resize(){
+  const W=innerWidth,H=innerHeight;
+  renderer.setPixelRatio(PR);renderer.setSize(W,H,false);
+  camera.aspect=W/H;camera.updateProjectionMatrix();
+  makeRT(Math.floor(W*PR),Math.floor(H*PR));
+}
+resize();addEventListener("resize",resize);
+
+// ---- Orbit controls (drag + wheel + pinch) ----
+let theta=.7,phi=1.1,dist=17,auto=true;
+const ptrs=new Map();let pinch=0;
+canvas.addEventListener("pointerdown",e=>{canvas.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,[e.clientX,e.clientY]);canvas.style.cursor="grabbing"});
+canvas.addEventListener("pointerup",e=>{ptrs.delete(e.pointerId);pinch=0;canvas.style.cursor="grab"});
+canvas.addEventListener("pointermove",e=>{
+  if(!ptrs.has(e.pointerId))return;
+  const p=ptrs.get(e.pointerId);
+  if(ptrs.size===1){theta-=(e.clientX-p[0])*.006;phi=Math.min(1.5,Math.max(.25,phi-(e.clientY-p[1])*.006))}
+  ptrs.set(e.pointerId,[e.clientX,e.clientY]);
+  if(ptrs.size===2){const [a,b]=[...ptrs.values()];const d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pinch)dist=Math.min(28,Math.max(8,dist*(pinch/d)));pinch=d}
+});
+canvas.addEventListener("wheel",e=>{e.preventDefault();dist=Math.min(28,Math.max(8,dist*(1+e.deltaY*.001)))},{passive:false});
+
+// ---- UI ----
+const row=document.getElementById("modes"),nameEl=document.getElementById("name");
+modes.forEach(([m,id],i)=>{const b=document.createElement("button");b.textContent=m;if(i===0)b.className="on";
+  b.onclick=()=>{post.uniforms.mode.value=id;nameEl.textContent=m;[...row.children].forEach(x=>x.className="");b.className="on"};row.appendChild(b)});
+document.getElementById("w").oninput=e=>post.uniforms.w.value=+e.target.value;
+document.getElementById("rot").onchange=e=>auto=e.target.checked;
+const U=post.uniforms,$=id=>document.getElementById(id);
+$("sc").oninput=e=>U.sc.value=+e.target.value;
+$("lv").oninput=e=>U.lv.value=+e.target.value;
+$("br").oninput=e=>U.bias.value=+e.target.value;
+$("gn").oninput=e=>U.grain.value=+e.target.value;
+$("pc").oninput=e=>{U.uPaper.value.set(e.target.value);U.custom.value=1};
+$("ic").oninput=e=>{U.uInk.value.set(e.target.value);U.custom.value=1};
+$("tg").onclick=()=>{const p=$("panel");p.hidden=!p.hidden};
+$("rs").onclick=()=>{
+  [["sc",1],["lv",4],["br",0],["gn",0],["w",1.2]].forEach(([id,v])=>$(id).value=v);
+  U.sc.value=1;U.lv.value=4;U.bias.value=0;U.grain.value=0;U.w.value=1.2;U.custom.value=0;
+  $("pc").value="#f5ede0";$("ic").value="#14121a";
+};
+
+// ---- Loop ----
+const clock=new THREE.Clock();
+function frame(){
+  const t=clock.getElapsedTime();
+  if(auto&&!ptrs.size)theta+=.003;
+  camera.position.set(Math.sin(theta)*Math.sin(phi)*dist,Math.cos(phi)*dist,Math.cos(theta)*Math.sin(phi)*dist);
+  camera.lookAt(0,1.2,0);
+  knot.rotation.set(t*.5,t*.7,0);ball.position.y=.8+Math.abs(Math.sin(t*1.6))*.9;
+  cube.rotation.y=t*.6;ring.rotation.x=t*.8;ring.position.y=3.8+Math.sin(t)*.3;
+  renderer.setRenderTarget(rt);renderer.render(scene,camera);
+  renderer.setRenderTarget(null);renderer.render(qScene,qCam);
+  requestAnimationFrame(frame);
+}
+frame();
+</script>
+</body>
+</html>

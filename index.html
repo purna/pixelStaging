@@ -988,6 +988,9 @@ Show action-safe (90%) and title-safe (80%) guides
                         <button class="settings-tab" data-tab="export" id="tab-export">
                             <i class="fas fa-download"></i> Export
                         </button>
+                        <button class="settings-tab" data-tab="style" id="tab-style">
+                            <i class="fas fa-palette"></i> Style
+                        </button>
                         <button class="settings-tab" data-tab="tutorial" id="tab-tutorial">
                             <i class="fas fa-graduation-cap"></i> Tutorial
                         </button>
@@ -1226,6 +1229,120 @@ Show action-safe (90%) and title-safe (80%) guides
                                         Custom Height:
                                         <input type="number" id="setting-custom-height" value="1080" min="100"
                                             max="8000">
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Scene Style Settings Tab -->
+                    <div class="settings-tab-content" data-tab-content="style">
+                        <div class="settings-content">
+                            <div class="settings-section">
+                                <div class="section-heading">Scene Style</div>
+                                <div class="property-group">
+                                    <label class="property-label">
+                                        <input type="checkbox" id="setting-style-enabled">
+                                        Apply a style to the scene
+                                    </label>
+                                    <div class="setting-description">
+                                        Post-process the viewport with outline, pencil, ink, comic and other
+                                        looks. Styles are settings, not saved scene objects.
+                                    </div>
+                                </div>
+                                <div class="property-group">
+                                    <label class="property-label">
+                                        Style:
+                                        <select id="setting-style-mode"
+                                            style="background: var(--bg-light); border: 1px solid var(--border-color); border-radius: 4px; padding: 6px 10px; font-size: 0.8rem; color: var(--text-primary); width: 100%; margin-top: 6px;">
+                                            <option value="0">Original</option>
+                                            <option value="1">Outline</option>
+                                            <option value="2">Toon</option>
+                                            <option value="3">Sketch</option>
+                                            <option value="8">Crosshatch</option>
+                                            <option value="9">Pencil</option>
+                                            <option value="11">Charcoal</option>
+                                            <option value="10">Blueprint</option>
+                                            <option value="4">Ink</option>
+                                            <option value="12">Manga</option>
+                                            <option value="13">Woodcut</option>
+                                            <option value="14">Sumi</option>
+                                            <option value="15">Pen &amp; Wash</option>
+                                            <option value="16">Doodle</option>
+                                            <option value="17">Colour Pencil</option>
+                                            <option value="19">Crayon</option>
+                                            <option value="22">Marker</option>
+                                            <option value="18">Comic</option>
+                                            <option value="20">Stipple</option>
+                                            <option value="21">Scribble</option>
+                                            <option value="23">Chalkboard</option>
+                                            <option value="5">Pastel</option>
+                                            <option value="6">Paint</option>
+                                            <option value="7">Pixel</option>
+                                        </select>
+                                    </label>
+                                </div>
+                                <div class="property-group">
+                                    <label class="property-label">
+                                        <input type="checkbox" id="setting-style-viewport" checked>
+                                        Show style in the viewport
+                                    </label>
+                                </div>
+                                <div class="property-group">
+                                    <label class="property-label">
+                                        <input type="checkbox" id="setting-style-capture" checked>
+                                        Include style in the storyboard report and image exports
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="settings-section">
+                                <div class="section-heading">Style Controls</div>
+                                <div class="property-group has-slider">
+                                    <label class="property-label">
+                                        Line weight: <span id="style-line-weight-value">1.2</span>
+                                    </label>
+                                    <input type="range" id="setting-style-line-weight" min="0.5" max="3"
+                                        step="0.1" value="1.2">
+                                </div>
+                                <div class="property-group has-slider">
+                                    <label class="property-label">
+                                        Detail: <span id="style-detail-value">1</span>
+                                    </label>
+                                    <input type="range" id="setting-style-detail" min="0.5" max="3" step="0.1"
+                                        value="1">
+                                </div>
+                                <div class="property-group has-slider">
+                                    <label class="property-label">
+                                        Levels: <span id="style-levels-value">4</span>
+                                    </label>
+                                    <input type="range" id="setting-style-levels" min="2" max="10" step="1"
+                                        value="4">
+                                </div>
+                                <div class="property-group has-slider">
+                                    <label class="property-label">
+                                        Brightness: <span id="style-brightness-value">0</span>
+                                    </label>
+                                    <input type="range" id="setting-style-brightness" min="-0.3" max="0.3"
+                                        step="0.02" value="0">
+                                </div>
+                                <div class="property-group has-slider">
+                                    <label class="property-label">
+                                        Grain: <span id="style-grain-value">0</span>
+                                    </label>
+                                    <input type="range" id="setting-style-grain" min="0" max="1" step="0.05"
+                                        value="0">
+                                </div>
+                                <div class="property-group">
+                                    <label class="property-label">
+                                        <input type="checkbox" id="setting-style-custom">
+                                        Custom paper and ink colours
+                                    </label>
+                                    <label class="property-label">
+                                        Paper: <input type="color" id="setting-style-paper" value="#f5ede0">
+                                    </label>
+                                    <label class="property-label">
+                                        Ink: <input type="color" id="setting-style-ink" value="#14121a">
                                     </label>
                                 </div>
                             </div>
@@ -1618,7 +1735,7 @@ Show action-safe (90%) and title-safe (80%) guides
         </div>
 
         <!-- Self-contained app bundle: works over http:// and when index.html is opened directly. -->
-        <script src="dist/pixel3d.js?v=20261119-9"></script>
+        <script src="dist/pixel3d.js?v=20261119-10"></script>
 
         <!-- ANIMATION TIMELINE PANEL -->
         <div id="anim-panel" style="display:none;">

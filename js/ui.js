@@ -361,6 +361,20 @@ export class UI {
             this.showNotification(e.target.checked ? 'Snap while moving is on' : 'Snap while moving is off', 'info');
         });
 
+        // Keep the style slider value labels in sync while editing.
+        [
+            ['setting-style-line-weight', 'style-line-weight-value'],
+            ['setting-style-detail', 'style-detail-value'],
+            ['setting-style-levels', 'style-levels-value'],
+            ['setting-style-brightness', 'style-brightness-value'],
+            ['setting-style-grain', 'style-grain-value']
+        ].forEach(([inputId, labelId]) => {
+            const input = document.getElementById(inputId);
+            const label = document.getElementById(labelId);
+            if (!input || !label) return;
+            input.addEventListener('input', () => { label.textContent = input.value; });
+        });
+
         // Keyboard shortcuts
         document.addEventListener('keydown', (e) => {
             if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
@@ -5298,6 +5312,10 @@ export class UI {
                 }
             }
         }
+
+        // Scene style is stored separately so it can be applied to the
+        // viewport and included in report/image captures.
+        this.app.styleManager?.loadSettings();
     }
 
     loadSettingsToUI() {
@@ -5342,8 +5360,76 @@ export class UI {
         if (formatEl) {
             formatEl.value = savedFormat || 'json';
         }
+
+        this.loadStyleSettingsToUI();
     }
 
+    loadStyleSettingsToUI() {
+        const style = this.app.styleManager?.getSettings?.() || {
+            enabled: false, mode: 0, viewport: true, capture: true,
+            lineWeight: 1.2, detail: 1, levels: 4, brightness: 0, grain: 0,
+            custom: false, paper: '#f5ede0', ink: '#14121a'
+        };
+
+        const set = (id, value) => {
+            const el = document.getElementById(id);
+            if (el) el.value = value;
+        };
+        const setChecked = (id, value) => {
+            const el = document.getElementById(id);
+            if (el) el.checked = !!value;
+        };
+
+        setChecked('setting-style-enabled', style.enabled);
+        set('setting-style-mode', String(style.mode));
+        setChecked('setting-style-viewport', style.viewport);
+        setChecked('setting-style-capture', style.capture);
+        set('setting-style-line-weight', style.lineWeight);
+        set('setting-style-detail', style.detail);
+        set('setting-style-levels', style.levels);
+        set('setting-style-brightness', style.brightness);
+        set('setting-style-grain', style.grain);
+        setChecked('setting-style-custom', style.custom);
+        set('setting-style-paper', style.paper);
+        set('setting-style-ink', style.ink);
+
+        const value = (id, text) => {
+            const el = document.getElementById(id);
+            if (el) el.textContent = text;
+        };
+        value('style-line-weight-value', style.lineWeight);
+        value('style-detail-value', style.detail);
+        value('style-levels-value', style.levels);
+        value('style-brightness-value', style.brightness);
+        value('style-grain-value', style.grain);
+    }
+
+    readStyleSettingsFromUI() {
+        const get = (id) => document.getElementById(id);
+        const number = (id, fallback) => {
+            const el = get(id);
+            return el ? parseFloat(el.value) : fallback;
+        };
+        const checked = (id, fallback) => {
+            const el = get(id);
+            return el ? el.checked : fallback;
+        };
+
+        return {
+            enabled: checked('setting-style-enabled', false),
+            mode: Math.round(number('setting-style-mode', 0)),
+            viewport: checked('setting-style-viewport', true),
+            capture: checked('setting-style-capture', true),
+            lineWeight: number('setting-style-line-weight', 1.2),
+            detail: number('setting-style-detail', 1),
+            levels: number('setting-style-levels', 4),
+            brightness: number('setting-style-brightness', 0),
+            grain: number('setting-style-grain', 0),
+            custom: checked('setting-style-custom', false),
+            paper: get('setting-style-paper')?.value || '#f5ede0',
+            ink: get('setting-style-ink')?.value || '#14121a'
+        };
+    }
 
     saveSettings() {
         const settings = {
@@ -5377,6 +5463,11 @@ export class UI {
             localStorage.setItem('pixel3d-export-format', exportFormat.value);
         }
 
+        // Apply and persist the scene style.
+        if (this.app.styleManager) {
+            this.app.styleManager.applySettings(this.readStyleSettingsFromUI());
+        }
+
         this.showNotification('Settings saved successfully!', 'success');
     }
 
@@ -5407,6 +5498,7 @@ export class UI {
 
         // Save reset
         localStorage.setItem('pixel3d-settings', JSON.stringify(defaults));
+        this.app.styleManager?.resetSettings();
 
         // Apply immediately
         if (this.app.setGridVisible) this.app.setGridVisible(true);
@@ -7707,20 +7799,22 @@ export class UI {
 
             // Set renderer to export size and render
             this.app.renderer.setSize(width, height);
-            this.app.renderer.render(this.app.scene, this.app.camera);
-
-            // Get the canvas element and extract PNG data
-            const canvas = this.app.renderer.domElement;
-            const pngData = canvas.toDataURL('image/png');
+            this.app.styleManager?.beginCapture();
+            let pngData;
+            try {
+                this.app.renderer.render(this.app.scene, this.app.camera);
+                pngData = this.app.renderer.domElement.toDataURL('image/png');
+            } finally {
+                this.app.styleManager?.endCapture();
+                // Restore original canvas size
+                this.app.renderer.setSize(originalWidth, originalHeight);
+            }
 
             // Create download link
             const link = document.createElement('a');
             link.href = pngData;
             link.download = 'scene-export.png';
             link.click();
-
-            // Restore original canvas size
-            this.app.renderer.setSize(originalWidth, originalHeight);
 
             this.showNotification('Scene exported as PNG!', 'success');
         } else {

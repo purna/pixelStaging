@@ -153,17 +153,40 @@ function makePage(builder, sceneName, shot, frames, sceneNotes = '') {
     const framing = [];
     if (shot.startFrame) framing.push('start keyframe');
     if (shot.endFrame) framing.push('end keyframe');
-    lines.push(`BT /F1 10 Tf 44 682 Td (Framing: ${pdfText(framing.length ? framing.join(', ') : 'auto / camera preset')}) Tj ET`);
+    lines.push(`BT /F1 10 Tf 44 656 Td (Framing: ${pdfText(framing.length ? framing.join(', ') : 'auto / camera preset')}) Tj ET`);
+
+    const imageTop = 636;
+    const contentWidth = 524;
+    const fitImage = (frame, maxWidth, maxHeight) => {
+        const aspect = (frame?.width && frame?.height) ? frame.width / frame.height : (16 / 9);
+        let width = maxWidth;
+        let height = width / aspect;
+        if (height > maxHeight) {
+            height = maxHeight;
+            width = height * aspect;
+        }
+        return { width, height };
+    };
 
     let imageCommand = 'q\n';
+    let imageBottom;
     if (frames.length >= 2) {
-        imageCommand += `250 0 0 140 44 500 cm /Im0 Do Q\n`;
-        imageCommand += `q 250 0 0 140 318 500 cm /Im1 Do Q\n`;
-        lines.push(`BT /F1 9 Tf 44 646 Td (${pdfText(frames[0].label || 'Start keyframe')}) Tj ET`);
-        lines.push(`BT /F1 9 Tf 318 646 Td (${pdfText(frames[1].label || 'End keyframe')}) Tj ET`);
+        const gap = 24;
+        const columnWidth = (contentWidth - gap) / 2;
+        const sizes = frames.slice(0, 2).map(frame => fitImage(frame, columnWidth, 150));
+        const tallest = Math.max(...sizes.map(size => size.height));
+        imageBottom = imageTop - tallest;
+        sizes.forEach((size, index) => {
+            const x = index === 0 ? 44 : 44 + columnWidth + gap;
+            imageCommand += `q ${size.width} 0 0 ${size.height} ${x} ${imageTop - size.height} cm /Im${index} Do Q\n`;
+        });
+        lines.push(`BT /F1 9 Tf 44 642 Td (${pdfText(frames[0].label || 'Start keyframe')}) Tj ET`);
+        lines.push(`BT /F1 9 Tf ${44 + columnWidth + gap} 642 Td (${pdfText(frames[1].label || 'End keyframe')}) Tj ET`);
     } else {
-        imageCommand += `524 0 0 294 44 420 cm /Im0 Do Q\n`;
-        if (frames[0]?.label) lines.push(`BT /F1 9 Tf 44 410 Td (${pdfText(frames[0].label)}) Tj ET`);
+        const size = fitImage(frames[0], contentWidth, 300);
+        imageBottom = imageTop - size.height;
+        imageCommand += `q ${size.width} 0 0 ${size.height} 44 ${imageBottom} cm /Im0 Do Q\n`;
+        if (frames[0]?.label) lines.push(`BT /F1 9 Tf 44 642 Td (${pdfText(frames[0].label)}) Tj ET`);
     }
 
     const notes = shot.notes || '';
@@ -174,7 +197,8 @@ function makePage(builder, sceneName, shot, frames, sceneNotes = '') {
         notes
     ].filter(Boolean);
 
-    let y = 606;
+    // Keep the notes below the images instead of drawing them over the stills.
+    let y = imageBottom - 22;
     for (const block of textLines) {
         for (const line of wrap(block, 92)) {
             lines.push(`BT /F1 10 Tf 44 ${y} Td (${pdfText(line)}) Tj ET`);

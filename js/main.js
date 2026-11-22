@@ -16,6 +16,7 @@ import { TutorialConfig } from './tutorialConfig.js';
 import { TutorialSystem } from './tutorialSystem.js';
 import { AFrameExporter } from './aframeExporter.js';
 import { ExportManager } from './exportManager.js';
+import { StyleManager } from './styleManager.js';
 import { Notifications } from './notifications.js';
 import { StagingManager } from './staging/stagingManager.js';
 import { CameraRigManager } from './staging/cameras/rigManager.js';
@@ -143,6 +144,10 @@ class StageApp {
         this.renderer.domElement.style.userSelect = 'none';
 
         container.appendChild(this.renderer.domElement);
+
+        // Scene styling (post-process looks shared by the viewport and exports)
+        this.styleManager = new StyleManager(this);
+        this.styleManager.attach();
 
         // Environment map for PBR materials
         const pmremGenerator = new THREE.PMREMGenerator(this.renderer);
@@ -1069,11 +1074,21 @@ class StageApp {
     }
 
     async exportStoryboardPDF() {
-        return exportStoryboardPDF(this);
+        this.styleManager?.beginCapture();
+        try {
+            return await exportStoryboardPDF(this);
+        } finally {
+            this.styleManager?.endCapture();
+        }
     }
 
     async openStoryboardReport() {
-        return openStoryboardReport(this);
+        this.styleManager?.beginCapture();
+        try {
+            return await openStoryboardReport(this);
+        } finally {
+            this.styleManager?.endCapture();
+        }
     }
 
     // --- SCENE MANAGER ---
