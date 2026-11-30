@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Famous Scenes — Cut & Shot Review</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin:0; padding:24px 16px 40px; font-family: var(--font-sans, system-ui, sans-serif); color: var(--foreground); background: transparent; }
+  .wrap { max-width: 980px; margin: 0 auto; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  .sub { color: var(--muted-foreground); font-size: 13px; margin-bottom: 20px; }
+  h2 { font-size: 15px; margin: 28px 0 8px; }
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  th { text-align: left; color: var(--muted-foreground); font-weight: 600; padding: 6px 8px; border-bottom: 1px solid var(--border); }
+  td { padding: 7px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  .scene { font-weight: 600; white-space: nowrap; }
+  .cut { font-family: var(--font-mono, ui-monospace, monospace); font-size: 11.5px; color: var(--accent-foreground, inherit); }
+  .sev { display:inline-block; padding:1px 8px; border-radius: 999px; font-size: 10.5px; font-weight:700; letter-spacing:.03em; }
+  .sev.err { background: color-mix(in srgb, var(--destructive) 18%, transparent); color: var(--destructive-foreground, var(--destructive)); }
+  .sev.warn { background: color-mix(in srgb, var(--warning) 18%, transparent); color: var(--warning-foreground, var(--warning)); }
+  .sev.ok { background: color-mix(in srgb, var(--success) 18%, transparent); color: var(--success-foreground, var(--success)); }
+  .fix { color: var(--muted-foreground); font-size: 11.5px; }
+  .fix code { font-family: var(--font-mono, ui-monospace, monospace); color: var(--foreground); background: var(--code-background); padding: 0 4px; border-radius: 4px; font-size: 10.5px; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius, 10px); padding: 14px 16px; margin: 10px 0; }
+  .good { color: var(--success, #22c55e); font-weight: 600; }
+  ul { margin: 6px 0; padding-left: 18px; }
+  li { margin: 3px 0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Famous Scenes — Cut &amp; Shot Review</h1>
+  <div class="sub">10 scene files in <code style="font-family:var(--font-mono,monospace)">Examples/scenes/</code> · 38 cuts checked · every finding verified against the app's live A‑Cam lens view (camera boresight math + in-browser screenshots)</div>
+
+  <div class="card">
+    <span class="good">✓ Solid overall:</span> 27 of 38 cuts frame and behave exactly as their captions claim. Shot‑reverse‑shot (Pulp Fiction 1–3), the 360° table blocking (Reservoir Dogs 2–3), the Z‑axis deep‑focus master (Kane 1), Lumet's lens plot 75mm/95mm close-ups, Kubrick's one‑point symmetry + deliberate axis flip, the Vertigo contra‑zoom, the Parasite vertical‑split suite and the Goodfellas VIP settle are all correct — axis‑side, lens, framing and eyelines included.
+  </div>
+
+  <h2>1 · Mis-aimed cameras — the described subject is out of frame</h2>
+  <table>
+    <tr><th>Scene</th><th>Cut</th><th>Severity</th><th>What's wrong (verified in A‑Cam)</th><th>Suggested fix</th></tr>
+    <tr><td class="scene">Godfather</td><td class="cut">gf_cut_2 — "Iconic Slow Dolly Push‑In on Michael"</td><td><span class="sev err">ERR</span></td><td>DOLLY B's boresight is 99–124° off Michael for the whole move; the push‑in closes on the table edge/Sollozzo instead. Michael never enters frame (screenshot of end position shows table + wall).</td><td class="fix"><code>cam_push.yaw −0.78 → +0.98</code>, <code>camEnd.yaw −0.72 → +1.00</code>, <code>pitch −2 → −1</code></td></tr>
+    <tr><td class="scene">Godfather</td><td class="cut">gf_cut_4 — "75mm Tight Close‑Up" (Michael's eyes)</td><td><span class="sev err">ERR</span></td><td>CAM D frames <b>Sollozzo</b> (5° off‑axis); Michael is 97° away — out even for the 75mm tight frame.</td><td class="fix"><code>cam_cu.yaw −0.62 → +1.07</code></td></tr>
+    <tr><td class="scene">Jurassic Park</td><td class="cut">jp_cut_1 — "24mm Low Hero Reveal" over Car 05</td><td><span class="sev err">ERR</span></td><td>T‑Rex is 53° off boresight — the reveal frames the kids' Explorer with only a T‑Rex leg clipped at the frame edge. Cuts 1–3 render nearly identical stills.</td><td class="fix"><code>cam_low_trex.yaw −0.58 → +0.42</code> (pitch +24° fine)</td></tr>
+    <tr><td class="scene">Jurassic Park</td><td class="cut">jp_cut_3 — "Grant Road Flare Lure"</td><td><span class="sev err">ERR</span></td><td>Grant is 110° off; the "flare medium" frames Car 05 and the T‑Rex instead. Eyeline-match editorial text doesn't hold.</td><td class="fix"><code>cam_grant.yaw −0.82 → +1.10</code></td></tr>
+    <tr><td class="scene">Pulp Fiction</td><td class="cut">pf_cut_4 — "180° Axis Crossing Demo"</td><td><span class="sev err">ERR</span></td><td>All four actors sit 52–105° off boresight — the A‑Cam shows an <b>empty frame</b> (verified). The eyeline‑flip demo currently demonstrates nothing.</td><td class="fix"><code>cam_cross.yaw +2.32 → −2.39</code> (sign flipped; aims at the booth from the north side)</td></tr>
+    <tr><td class="scene">12 Angry Men</td><td class="cut">tam_cut_2 — "Eye‑Level 50mm on Juror #8"</td><td><span class="sev err">ERR</span></td><td>Juror #8 is 45° out of frame; A‑Cam is filled by white‑suited Juror #9's back (0.7 m away) plus a far‑row backs view — not "#8 across the table".</td><td class="fix"><code>cam_eye.yaw +0.42 → −0.37</code> (another sign flip)</td></tr>
+    <tr><td class="scene">Goodfellas</td><td class="cut">gf_copa_2 / gf_copa_3 — Steadicam phases 2–3</td><td><span class="sev err">ERR</span></td><td>The Steadicam overtakes the couple: at phase‑2's end the A‑Cam is filled by the Copa Captain's back while Henry is 132° and Karen 108° away. The "follow" shots lose their subjects mid‑glide.</td><td class="fix">Keep <code>camEnd</code> ≈1–1.5 m <i>behind</i> the couple (phase 2 end ≈ x −1.15, z 0.85, yaw ≈ −1.2; phase 3 end yaw ≈ −0.65) instead of gliding ahead of them.</td></tr>
+    <tr><td class="scene">Vertigo</td><td class="cut">vt_cut_4 — "85mm Tight Recoil"</td><td><span class="sev warn">WARN</span></td><td>Scottie is 13° above the 85mm half‑FOV (11.6°) — head clipped / just out of frame.</td><td class="fix"><code>cam_recoil.pitch −10 → +3</code></td></tr>
+  </table>
+
+  <h2>2 · Unintended 180° axis warnings</h2>
+  <table>
+    <tr><th>Scene</th><th>Cut</th><th>Severity</th><th>What's wrong</th><th>Suggested fix</th></tr>
+    <tr><td class="scene">12 Angry Men</td><td class="cut">tam_cut_4 — 95mm climax on #3</td><td><span class="sev err">ERR</span></td><td>Red <b>"180° AXIS CROSSED — EYELINE FLIP!"</b> banner fires (verified), contradicting the cut's own text: "Positioned on the valid south side". Camera sits cross = −0.75 on the invalid side.</td><td class="fix">Mirror CAM D across the #8→#3 line: <code>pos (−0.56, 0.86, −0.17), yaw −1.02, pitch +9</code></td></tr>
+    <tr><td class="scene">Jurassic Park</td><td class="cut">jp_cut_2 — "Geography Master"</td><td><span class="sev err">ERR</span></td><td>CAM B is on the invalid side of the Grant–T‑Rex axis (cross −3.4 → −1.7 across the cut) — the banner flashes during the shot that's supposed to prove strict sightline discipline.</td><td class="fix">Move CAM B to the other side of the axis line: ≈ <code>(−2.83, 1.45, 4.29), yaw −0.36</code></td></tr>
+    <tr><td class="scene">Citizen Kane</td><td class="cut">ck_cut_2 — Window Frame on Charles</td><td><span class="sev warn">WARN</span></td><td>Axis banner fires (cross −2.12) even though this shot's subject is Charles at the window, not the Kane–Thatcher axis — a false positive for the lesson.</td><td class="fix">Needs a per‑cut axis exemption (or scene.axis retarget) — a small app feature, not just data.</td></tr>
+    <tr><td class="scene">Goodfellas</td><td class="cut">gf_copa_1 — Steadicam phase 1</td><td><span class="sev warn">WARN</span></td><td>Transient banner mid‑glide (cross dips negative while the camera trails, turns valid by the cut's end).</td><td class="fix">Covered by re‑tracking the Steadicam above.</td></tr>
+  </table>
+
+  <h2>3 · Data / description mismatches</h2>
+  <table>
+    <tr><th>Scene</th><th>Cut</th><th>Severity</th><th>What's wrong</th><th>Suggested fix</th></tr>
+    <tr><td class="scene">Reservoir Dogs</td><td class="cut">rd_cut_1 — "360° Orbital"</td><td><span class="sev err">ERR</span></td><td>Title, caption and shot size all say <b>360°</b>, but <code>orbitArc.endAngle = π×1.5</code> — the track sweeps only 270°.</td><td class="fix"><code>endAngle → 2π</code> (6.2832)</td></tr>
+    <tr><td class="scene">Pulp Fiction</td><td class="cut">pf_cut_4 — caption</td><td><span class="sev warn">WARN</span></td><td>"Honey Bunny <i>Suddenly</i> Looks Screen‑Right!" — but her <code>end</code> yaw equals <code>start</code>, so no eyeline flip ever animates; the flip is purely spatial once the camera is fixed.</td><td class="fix">Optionally animate <code>honey_bunny.end.yaw</code>, or soften the caption.</td></tr>
+    <tr><td class="scene">The Shining</td><td class="cut">sh_cut_2 — geometry text</td><td><span class="sev warn">WARN</span></td><td>Text says "Lloyd stands screen‑left; Jack sits screen‑right" — with CAM B looking west, Lloyd is actually screen‑<b>right</b> and Jack screen‑<b>left</b>. Framing itself is correct; only the copy is reversed.</td><td class="fix">Swap left/right in the <code>geometry</code> string.</td></tr>
+  </table>
+
+  <h2>4 · Checked and correct (no action)</h2>
+  <ul>
+    <li>All 38 cuts pass structural checks: cameras reference existing rigs, <code>tStart/tEnd</code> are contiguous 0→1, <code>inSec/outSec</code> are continuous, every arc/movement type is supported by the engine.</li>
+    <li>Pulp Fiction cuts 1–3: textbook 180°-discipline shot/reverse shot — both OTS cams on the valid side, matched 50mm, correct eyelines (verified percentages: subjects 0–1° off boresight).</li>
+    <li>Kane cut 1: all four Z‑planes land inside the 24mm/1.37 frame (9–38°). Kane cuts 2–3 framing correct.</li>
+    <li>TAM cuts 1 & 3 & 4 framing: #8 at 1°, #3 at 1°, high wide covers all 12 jurors.</li>
+    <li>Vertigo 1–3 incl. contra‑zoom dolly (y 2.35→4.35 while 26→95mm) works as described; subjects are the shaft, as intended.</li>
+    <li>Shining: one‑point symmetry (2–3° off dead center ✓), valid east‑side profile + OTS, and the deliberate flip fires the banner on purpose. Only the cut‑2 copy is reversed (§3).</li>
+    <li>Parasite: all four cuts correct — floor cross‑section exposes the Kims (3–7°), sofa level crops them out (35–53°) exactly as scripted; low dolly tracks the crawl‑out.</li>
+    <li>Reservoir Dogs cuts 2–3 and Godfather cuts 1 & 3: correct subjects, valid axis sides.</li>
+    <li>Goodfellas phases 1 & 4 and Godfather push‑in axis discipline: valid side throughout.</li>
+  </ul>
+
+  <div class="card" style="margin-top:24px">
+    <b>Note for fixing:</b> the same scene data is duplicated as an embedded <code>SCENES</code> array inside <code>Examples/examples.html</code>. Any corrections must be applied to both the JSON files and that embedded copy (they currently match).
+  </div>
+</div>
+</body>
+</html>
