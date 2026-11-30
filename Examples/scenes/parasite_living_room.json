@@ -1,0 +1,311 @@
+{
+  "id": "parasite_living_room",
+  "title": "Parasite (2019) — Park House Living Room (Vertical Class Blocking)",
+  "shortTitle": "Park Modernist House — 2019",
+  "director": "Bong Joon-ho • DP Hong Kyung-pyo",
+  "filmGrabQuery": "Parasite",
+  "youtubeSearchQuery": "Parasite 2019 under the coffee table scene",
+  "aspectRatio": "2.39:1",
+  "floorTheme": "park_hardwood",
+  "skyColor": "#0f172a",
+  "clearColor": "#07090e",
+  "axis": {
+    "actorA": "mr_park",
+    "actorB": "mrs_park",
+    "validSide": 1
+  },
+  "props": [
+    {
+      "id": "pr_glass",
+      "type": "park_garden_glass",
+      "x": 0,
+      "y": 0,
+      "z": -3.4,
+      "yaw": 0
+    },
+    {
+      "id": "pr_wall",
+      "type": "park_concrete_wall",
+      "x": -4.4,
+      "y": 0,
+      "z": -0.4,
+      "yaw": 1.5707963267948966
+    },
+    {
+      "id": "pr_sofa",
+      "type": "park_modern_sofa",
+      "x": 0,
+      "y": 0,
+      "z": -0.65,
+      "yaw": 0
+    },
+    {
+      "id": "pr_table",
+      "type": "park_coffee_table",
+      "x": 0,
+      "y": 0,
+      "z": 0.95,
+      "yaw": 0
+    }
+  ],
+  "actors": [
+    {
+      "id": "mr_park",
+      "name": "Mr. Park",
+      "pose": "seated",
+      "style": {
+        "suit": "#1e293b",
+        "shirt": "#f8fafc",
+        "pants": "#0f172a",
+        "hair": "#090a0f",
+        "skin": "#fed7aa"
+      },
+      "start": {
+        "x": -0.68,
+        "y": 0.05,
+        "z": -0.55,
+        "yaw": 0.15
+      },
+      "end": {
+        "x": -0.68,
+        "y": 0.05,
+        "z": -0.55,
+        "yaw": 0.25
+      }
+    },
+    {
+      "id": "mrs_park",
+      "name": "Mrs. Park",
+      "pose": "seated",
+      "style": {
+        "suit": "#e2e8f0",
+        "shirt": "#ffffff",
+        "pants": "#cbd5e1",
+        "hair": "#1c1917",
+        "skin": "#ffedd5",
+        "hairLong": true
+      },
+      "start": {
+        "x": 0.68,
+        "y": 0.05,
+        "z": -0.55,
+        "yaw": -0.25
+      },
+      "end": {
+        "x": 0.68,
+        "y": 0.05,
+        "z": -0.55,
+        "yaw": -0.35
+      }
+    },
+    {
+      "id": "ki_taek",
+      "name": "Ki-taek (Hidden)",
+      "pose": "crouched",
+      "style": {
+        "suit": "#475569",
+        "shirt": "#94a3b8",
+        "pants": "#1e293b",
+        "hair": "#18181b",
+        "skin": "#fed7aa"
+      },
+      "start": {
+        "x": -0.72,
+        "y": 0,
+        "z": 0.95,
+        "yaw": 3.141592653589793
+      },
+      "end": {
+        "x": -1.65,
+        "y": 0,
+        "z": 1.55,
+        "yaw": -1.8
+      }
+    },
+    {
+      "id": "ki_woo",
+      "name": "Ki-woo (Hidden)",
+      "pose": "crouched",
+      "style": {
+        "suit": "#334155",
+        "shirt": "#cbd5e1",
+        "pants": "#0f172a",
+        "hair": "#090a0f",
+        "skin": "#fed7aa"
+      },
+      "start": {
+        "x": 0,
+        "y": 0,
+        "z": 0.95,
+        "yaw": 3.141592653589793
+      },
+      "end": {
+        "x": -0.95,
+        "y": 0,
+        "z": 1.65,
+        "yaw": -1.8
+      }
+    },
+    {
+      "id": "ki_jung",
+      "name": "Ki-jung (Hidden)",
+      "pose": "crouched",
+      "style": {
+        "suit": "#52525b",
+        "shirt": "#e4e4e7",
+        "pants": "#18181b",
+        "hair": "#1c1917",
+        "skin": "#ffedd5",
+        "hairLong": true
+      },
+      "start": {
+        "x": 0.72,
+        "y": 0,
+        "z": 0.95,
+        "yaw": 3.141592653589793
+      },
+      "end": {
+        "x": -0.25,
+        "y": 0,
+        "z": 1.75,
+        "yaw": -1.8
+      }
+    }
+  ],
+  "cameras": [
+    {
+      "id": "cam_arch",
+      "label": "CAM A (28mm)",
+      "x": 2.95,
+      "y": 1.05,
+      "z": 2.65,
+      "yaw": 0.68,
+      "pitch": -8,
+      "lensMm": 28
+    },
+    {
+      "id": "cam_floor",
+      "label": "FLOOR CAM B",
+      "x": 2.35,
+      "y": 0.34,
+      "z": 0.95,
+      "yaw": 1.57,
+      "pitch": 2,
+      "lensMm": 35
+    },
+    {
+      "id": "cam_sofa",
+      "label": "SOFA CAM C",
+      "x": 0,
+      "y": 1.12,
+      "z": 2.35,
+      "yaw": 0,
+      "pitch": -4,
+      "lensMm": 50
+    },
+    {
+      "id": "cam_crawl",
+      "label": "DOLLY D",
+      "x": 1.65,
+      "y": 0.38,
+      "z": 2.45,
+      "yaw": 0.65,
+      "pitch": -2,
+      "lensMm": 35
+    }
+  ],
+  "cuts": [
+    {
+      "id": "pr_cut_1",
+      "name": "Architectural Sightline & Vertical Split",
+      "cameraId": "cam_arch",
+      "shotSize": "28mm ANAMORPHIC WIDE",
+      "movement": "STATIC",
+      "inSec": 0,
+      "outSec": 15,
+      "duration": 4,
+      "tStart": 0,
+      "tEnd": 0.3,
+      "still": {
+        "type": "storyboard",
+        "src": "",
+        "caption": "Cut 01 — 2.39:1 Architectural Wide: Parks Above on Sofa / Kims Hidden Below",
+        "sourceLabel": "REFERENCE STORYBOARD"
+      },
+      "geometry": "Mr. & Mrs. Park recline comfortably on the sofa (upper plane) while Ki-taek, Ki-woo & Ki-jung lie crouched beneath the low coffee table (lower plane).",
+      "cameraLens": "28mm anamorphic 2.39:1 wide shot uses horizontal architectural lines (garden glass, sofa, low table) to bisect the frame by social class.",
+      "editorial": "Bong Joon-ho’s visual thesis in a single 3D layout: two families separated by inches of vertical height and a glass-top coffee table."
+    },
+    {
+      "id": "pr_cut_2",
+      "name": "Floor-Level Crawlspace Cross-Section",
+      "cameraId": "cam_floor",
+      "shotSize": "35mm FLOOR PROFILE",
+      "movement": "STATIC",
+      "inSec": 15,
+      "outSec": 30,
+      "duration": 4,
+      "tStart": 0.3,
+      "tEnd": 0.6,
+      "still": {
+        "type": "storyboard",
+        "src": "",
+        "caption": "Cut 02 — 35mm Floor-Level Profile (y=0.34m) Under the Coffee Table",
+        "sourceLabel": "REFERENCE STORYBOARD"
+      },
+      "geometry": "FLOOR CAM B sits at y=0.34m directly aligned with the coffee table’s 0.56m clearance, exposing all three crouched Kim family members.",
+      "cameraLens": "35mm lens at floor level compresses the narrow gap between hardwood floor and tabletop while keeping the Parks visible behind.",
+      "editorial": "Orbit the 3D Stage to see how sightline geometry prevents Mr. & Mrs. Park from seeing directly beneath the table edge."
+    },
+    {
+      "id": "pr_cut_3",
+      "name": "Sofa-Level Two-Shot (Blissful Oblivion)",
+      "cameraId": "cam_sofa",
+      "shotSize": "50mm SOFA MEDIUM",
+      "movement": "STATIC",
+      "inSec": 30,
+      "outSec": 44,
+      "duration": 3.5,
+      "tStart": 0.6,
+      "tEnd": 0.8,
+      "still": {
+        "type": "storyboard",
+        "src": "",
+        "caption": "Cut 03 — 50mm Sofa-Level Two-Shot Cropping Out the Crawlspace Below",
+        "sourceLabel": "REFERENCE STORYBOARD"
+      },
+      "geometry": "SOFA CAM C elevates to y=1.12m and frames strictly above the coffee table’s top edge, cropping the hidden family out of sight.",
+      "cameraLens": "50mm medium shot mirrors the Parks’ oblivious perspective as they discuss Ki-taek’s \"subway smell.\"",
+      "editorial": "Demonstrates off-screen tension: the audience knows three people are inches below the bottom frame line."
+    },
+    {
+      "id": "pr_cut_4",
+      "name": "Silent Crawl-Out Escape Track",
+      "cameraId": "cam_crawl",
+      "shotSize": "35mm LOW DOLLY TRACK",
+      "movement": "LOW DOLLY",
+      "inSec": 44,
+      "outSec": 58,
+      "duration": 4.5,
+      "tStart": 0.8,
+      "tEnd": 1,
+      "camEnd": {
+        "x": 0.45,
+        "y": 0.36,
+        "z": 2.85,
+        "yaw": 0.68,
+        "pitch": -2,
+        "lensMm": 35
+      },
+      "still": {
+        "type": "storyboard",
+        "src": "",
+        "caption": "Cut 04 — 35mm Low Dolly Tracking the Kims Inching Out Toward the Stairs",
+        "sourceLabel": "REFERENCE STORYBOARD"
+      },
+      "geometry": "DOLLY D glides laterally at floor height (y=0.36m) as Ki-taek, Ki-woo & Ki-jung inch slowly out from beneath the table.",
+      "cameraLens": "35mm low tracking shot sustains breathless suspense as every inch of movement risks breaking the Parks’ sightline.",
+      "editorial": "Press Play Sequence to watch the three crouched figures inch out along their green blocking paths!"
+    }
+  ]
+}

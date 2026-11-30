@@ -28,10 +28,10 @@
         }
     </style>
     <!-- External Styles -->
-    <link rel="stylesheet" href="css/styles.css?v=20261119-7">
+    <link rel="stylesheet" href="css/styles.css?v=20261119-8">
     <link rel="stylesheet" href="css/settings.css?v=20261111-2">
     <link rel="stylesheet" href="css/modal.css?v=20261119-1">
-    <link rel="stylesheet" href="css/tutorials.css?v=20261119-1">
+    <link rel="stylesheet" href="css/tutorials.css?v=20261119-4">
     <link rel="stylesheet" href="css/animation.css">
 
     <!-- Local Font Awesome -->
@@ -62,6 +62,35 @@
             <button id="undoBtn" class="btn icon-only" title="Undo (Ctrl+Z)"><i class="fas fa-undo"></i></button>
             <button id="redoBtn" class="btn icon-only" title="Redo (Ctrl+Y)"><i class="fas fa-redo"></i></button>
             <button id="helpBtn" class="btn icon-only" title="Help: quick tour of the main controls"><i class="fas fa-question-circle"></i></button>
+            <label class="header-toggle-label" title="Show character and figure labels in the 3D view">
+                <input type="checkbox" id="toggle-character-labels"> <span>Labels</span>
+            </label>
+            <div class="header-stage-menu" id="header-stage-menu">
+                <button type="button" class="btn header-stage-toggle" id="stage-menu-toggle"
+                    aria-haspopup="true" aria-expanded="false" aria-controls="stage-director-toolbar">
+                    <i class="fas fa-sliders-h"></i> <span class="header-stage-label">Stage</span> <i class="fas fa-chevron-down header-stage-caret"></i>
+                </button>
+                <div class="stage-director-toolbar" id="stage-director-toolbar" role="toolbar" aria-label="Stage view controls">
+                    <div class="stage-toolbar-group">
+                        <button type="button" class="stage-tool-btn" data-stage-view="iso">3D Iso</button>
+                        <button type="button" class="stage-tool-btn" data-stage-view="top">Top Plan</button>
+                        <button type="button" class="stage-tool-btn" data-stage-view="eye">Eye Level</button>
+                        <button type="button" class="stage-tool-btn" data-stage-view="reverse">Reverse</button>
+                        <button type="button" class="stage-tool-btn" data-stage-view="reset">Reset</button>
+                    </div>
+                    <span class="stage-toolbar-divider"></span>
+                    <div class="stage-toolbar-group stage-toolbar-checks">
+                        <label class="stage-check"><input type="checkbox" id="stage-show-axis-plane"> <span>180 Plane</span></label>
+                        <label class="stage-check"><input type="checkbox" id="stage-show-frustums"> <span>POV Cones</span></label>
+                    </div>
+                    <span class="stage-toolbar-divider"></span>
+                    <div class="stage-toolbar-group">
+                        <button type="button" class="stage-tool-btn stage-shot-step" id="stage-prev-shot" title="Previous shot">← Prev Shot</button>
+                        <span class="stage-shot-readout" id="stage-shot-readout">Shot 1 / 1</span>
+                        <button type="button" class="stage-tool-btn stage-shot-step" id="stage-next-shot" title="Next shot">Next Shot →</button>
+                    </div>
+                </div>
+            </div>
             <div class="separator" style="height: 20px; width: 1px; margin: 0 10px;"></div>
             <input type="file" id="file-input" accept=".json" style="display:none">
             <button class="btn primary" id="btn-save"><i class="fas fa-save"></i> Save to Browser</button>
@@ -302,7 +331,18 @@ Open application settings"><i class="fas fa-cog"></i></div>
 
 
         <!-- CENTER CANVAS -->
-        <div class="canvas-area">
+        <div class="canvas-area" id="director-stage-area">
+            <div class="canvas-title"><span class="canvas-title-dot"></span>3D Director's Stage</div>
+
+            <!-- Integrated Tutorial Director's Stage (covers the main canvas when active) -->
+            <div class="tutorial-canvas-host" id="tutorial-canvas-host" aria-hidden="true">
+                <div class="tutorial-canvas-bar">
+                    <span class="tutorial-canvas-bar-title"><i class="fas fa-graduation-cap"></i> <span id="tutorial-canvas-title">Tutorial Director's Stage</span></span>
+                    <button type="button" class="tutorial-canvas-back" id="tutorial-canvas-back">← Back to Staging</button>
+                </div>
+                <iframe id="tutorial-studio-iframe" title="Tutorial Director's Stage" allow="autoplay; fullscreen; clipboard-write; encrypted-media"></iframe>
+            </div>
+
             <div class="overlay-controls">
                 <button class="btn icon-only" id="mode-hand" title="Hand Tool (H)" data-tooltip="**Hand Tool**
                 Pan around the scene
@@ -374,6 +414,7 @@ Show action-safe (90%) and title-safe (80%) guides
                         </svg></span></button>
             </div>
             <div id="canvas-container" style="width: 100%; height: 100%;"></div>
+            <div id="staging-label-layer" class="staging-label-layer" aria-hidden="true"></div>
             <div id="axis-gizmo" title="World axes">
                 <canvas id="axis-gizmo-canvas"></canvas>
             </div>
@@ -417,8 +458,6 @@ Show action-safe (90%) and title-safe (80%) guides
                     <select id="floating-camera-aspect" class="floating-control-select"></select>
                 </div>
                 <div class="floating-controls-actions">
-                    <button class="floating-control-btn" id="floating-camera-view" title="View Through Camera"><i class="fas fa-eye"></i> View</button>
-                    <button class="floating-control-btn" id="floating-camera-frame" title="Frame from View"><i class="fas fa-lock"></i> Frame</button>
                     <button class="floating-control-btn danger" id="floating-camera-delete" title="Delete Camera"><i class="fas fa-trash"></i> Delete</button>
                 </div>
                 <div class="floating-controls-group">
@@ -469,13 +508,6 @@ Show action-safe (90%) and title-safe (80%) guides
                 </div>
             </div>
 
-            <div id="scene-view-buttons" class="scene-view-buttons">
-                <button data-view-angle="front" title="Front view">F</button>
-                <button data-view-angle="side" title="Side view">S</button>
-                <button data-view-angle="back" title="Back view">B</button>
-                <button data-view-angle="top" title="Top view">T</button>
-            </div>
-
             <!-- Shot Timeline Panel (bottom bar) -->
             <button id="align-frame-btn" class="align-frame-btn hidden" type="button" title="Use the current editor view as this keyframe">Align frame to this view</button>
 
@@ -491,13 +523,21 @@ Show action-safe (90%) and title-safe (80%) guides
                     <label class="timeline-check"><input type="checkbox" id="timeline-loop"> Loop</label>
                     <label class="timeline-check"><input type="checkbox" id="timeline-show-path"> Show path</label>
                     <button class="btn" id="timeline-add-shot" title="Add Shot" style="margin-left:auto;">+ Shot</button>
-                    <button class="btn" id="timeline-export-pdf" title="Export storyboard PDF">PDF</button>
-                    <button class="btn" id="timeline-report" title="Open detailed storyboard report">Report</button>
                 </div>
                 <div class="shot-timeline-track">
                     <div class="shot-timeline-ruler" id="shot-timeline-ruler"></div>
                     <div class="shot-time-indicator" id="shot-time-indicator"></div>
                 </div>
+            </div>
+
+            <!-- Floating mode menu over the main canvas -->
+            <div id="mode-banner" class="mode-banner" data-mode="camera" role="status" aria-live="polite">
+                <span class="mode-banner-icon"><i class="fas fa-video"></i></span>
+                <span class="mode-banner-copy">
+                    <strong class="mode-banner-title">Camera mode</strong>
+                    <span class="mode-banner-hint">View only — click an object to edit it, or press Tab</span>
+                </span>
+                <button type="button" class="mode-banner-action" id="mode-banner-action"><i class="fas fa-pen-ruler"></i> Edit scene <kbd>Tab</kbd></button>
             </div>
 
             <!-- Deselect Info Box -->
@@ -513,11 +553,88 @@ Show action-safe (90%) and title-safe (80%) guides
 
         <!-- RIGHT PANEL - Unified scrollable panel -->
         <div class="right-panel" id="right-panel">
+            <div class="right-monitor" id="right-monitor">
+                <div class="right-monitor-tabs" role="tablist" aria-label="A-Cam and footage">
+                    <button type="button" class="right-monitor-tab active" data-monitor-tab="acam" role="tab" aria-selected="true">
+                        <i class="fas fa-video"></i> A-Cam
+                    </button>
+                    <button type="button" class="right-monitor-tab" data-monitor-tab="reference" role="tab" aria-selected="false">
+                        <i class="fas fa-image"></i> Footage
+                    </button>
+                </div>
+                <div class="right-monitor-pane active" id="monitor-pane-acam" role="tabpanel">
+                        <div class="panel-section" id="section-acam">
+                            <div class="panel-header">
+                                <div class="panel-header-title"><i class="fas fa-video"></i> A-Cam 3D Lens <span class="acam-badge" id="acam-badge">CAM A • 35mm</span></div>
+                                <button type="button" class="acam-pin-btn" id="acam-pin" title="Pin A-Cam so it stays visible" aria-pressed="false">
+                                    <i class="fas fa-thumbtack"></i>
+                                </button>
+                            </div>
+                            <div class="panel-content acam-panel">
+                                <div class="acam-viewport">
+                                    <canvas id="acam-preview-canvas"></canvas>
+                                    <canvas id="acam-tutorial-canvas" aria-label="Tutorial A-Cam view" style="display:none;"></canvas>
+                                    <img id="acam-tutorial-frame" class="acam-tutorial-frame" alt="" aria-hidden="true">
+                                    <div id="scene-view-buttons" class="scene-view-buttons">
+                                        <button data-view-angle="front" title="Front view">F</button>
+                                        <button data-view-angle="side" title="Side view">S</button>
+                                        <button data-view-angle="top" title="Top view">T</button>
+                                        <button data-view-angle="reset" title="Reset view">R</button>
+                                    </div>
+                                </div>
+                                <div class="acam-tutorial-controls" id="acam-tutorial-controls" style="display:none;">
+                                    <label class="acam-control-check"><input type="checkbox" id="acam-show-thirds"> Thirds</label>
+                                    <label class="acam-control-check"><input type="checkbox" id="acam-show-safe"> Safe</label>
+                                    <label class="acam-control-mask">Mask
+                                        <select id="acam-mask-select" class="acam-control-select">
+                                            <option value="2.39:1">2.39:1</option>
+                                            <option value="1.85:1">1.85:1</option>
+                                            <option value="1.66:1">1.66:1</option>
+                                            <option value="1.37:1">1.37:1</option>
+                                            <option value="16:9">16:9</option>
+                                        </select>
+                                    </label>
+                                    <button type="button" class="btn sm acam-edit-camera" id="acam-edit-camera">✎ Edit Camera</button>
+                                </div>
+                                <div class="acam-meta" id="acam-meta">Live view from the active shot camera</div>
+                            </div>
+                        </div>
+                </div>
+                <div class="right-monitor-pane" id="monitor-pane-reference" role="tabpanel">
+                        <div class="panel-section" id="section-reference-frame">
+                            <div class="panel-header reference-panel-header" id="reference-frame-header" role="button" tabindex="0" aria-expanded="true" title="Collapse or expand Reference Frame">
+                                <div class="panel-header-title"><i class="fas fa-image"></i> Reference Frame</div>
+                                <span class="reference-collapse-icon"><i class="fas fa-chevron-up"></i></span>
+                            </div>
+                            <div class="panel-content reference-frame-panel">
+                                <div class="reference-preview" id="reference-preview">
+                                    <div class="reference-empty" id="reference-empty">Drop a film still or video here, or load one below.</div>
+                                    <img id="reference-still" alt="Reference frame" style="display:none;">
+                                    <video id="reference-video" controls playsinline style="display:none;"></video>
+                                </div>
+                                <div class="reference-toolbar">
+                                    <button type="button" class="btn sm" id="reference-upload-image">+ Still</button>
+                                    <button type="button" class="btn sm" id="reference-upload-video">+ Video</button>
+                                    <a class="btn sm" href="https://film-grab.com/" target="_blank" rel="noopener noreferrer">Film-Grab ↗</a>
+                                    <button type="button" class="btn sm reference-clear" id="reference-clear">Clear</button>
+                                    <input type="file" id="reference-image-input" accept="image/*" style="display:none;">
+                                    <input type="file" id="reference-video-input" accept="video/*" style="display:none;">
+                                </div>
+                                <div class="reference-url-row">
+                                    <input type="text" id="reference-url-input" class="reference-url-input" placeholder="Paste image or video URL…">
+                                    <button type="button" class="btn sm" id="reference-url-load">Load</button>
+                                </div>
+                                <div class="reference-meta" id="reference-meta">No reference loaded</div>
+                            </div>
+                        </div>
+                </div>
+            </div>
             <div class="right-panel-tabs">
                 <button class="right-tab active" data-right-tab="hierarchy" title="Hierarchy"><i class="fas fa-list"></i></button>
                 <button class="right-tab" data-right-tab="object-properties" title="Properties"><i class="fas fa-sliders-h"></i></button>
                 <button class="right-tab" data-right-tab="assets" title="Assets"><i class="fas fa-box"></i></button>
                 <button class="right-tab" data-right-tab="shot-designer" title="Shot Designer"><i class="fas fa-film"></i></button>
+                <button class="right-tab" data-right-tab="tutorials" title="Tutorial Examples"><i class="fas fa-graduation-cap"></i></button>
                 <button class="right-tab" data-right-tab="scene-settings" title="Scene"><i class="fas fa-globe"></i></button>
             </div>
             <div class="right-panel-scroll">
@@ -546,6 +663,9 @@ Show action-safe (90%) and title-safe (80%) guides
                             </div>
                         </div>
                         <div id="scene-content" class="panel-content">
+                            <!-- Tutorial scene summary replaces the staging scene settings while a tutorial is open -->
+                            <div id="tutorial-scene-summary" class="tutorial-scene-summary" style="display:none;"></div>
+
                             <!-- Scene list / save -->
                             <div class="collapsible-section">
                                 <div class="collapsible-header" data-target="scene-list-section">
@@ -674,6 +794,15 @@ Show action-safe (90%) and title-safe (80%) guides
                                 <div class="collapsible-content hidden" id="camera-panel-section">
                                     <div class="panel-content" id="camera-content">
                                         <div class="camera-toolbar">
+                                            <select id="camera-rig-preset" class="camera-preset-select camera-rig-preset-select" title="Camera type" aria-label="Camera type">
+                                                <option value="custom">Custom</option>
+                                                <option value="wide">Wide / Establishing</option>
+                                                <option value="twoShot">Two-Shot</option>
+                                                <option value="medium">Medium Single</option>
+                                                <option value="ots">Over-the-Shoulder</option>
+                                                <option value="closeUp">Close-Up</option>
+                                                <option value="pov">POV</option>
+                                            </select>
                                             <button class="tool-btn camera-rig-btn" id="tool-add-camera-rig" title="Add Camera" data-tooltip="**Add Camera**&#10;Create a new camera for shot planning">
                                                 <i class="fas fa-plus"></i>
                                             </button>
@@ -716,6 +845,7 @@ Show action-safe (90%) and title-safe (80%) guides
                         <div class="assets-tabs">
                             <button class="asset-tab active" data-asset-tab="colors">Colors</button>
                             <button class="asset-tab" data-asset-tab="models">3D Models</button>
+                            <button class="asset-tab" data-asset-tab="cameras">Cameras</button>
                         </div>
                         <div class="assets-panel-content">
                             <!-- Colors Palette -->
@@ -742,6 +872,11 @@ Show action-safe (90%) and title-safe (80%) guides
                             <div class="asset-tab-content" id="asset-models">
                                 <div id="scene-model-assets" class="scene-model-assets"></div>
                             </div>
+
+                            <!-- Cameras in the scene -->
+                            <div class="asset-tab-content" id="asset-cameras">
+                                <div id="scene-camera-assets" class="scene-model-assets"></div>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -751,6 +886,9 @@ Show action-safe (90%) and title-safe (80%) guides
                         <div class="panel-header">
                             <div class="panel-header-title"><i class="fas fa-film"></i> Shot Designer</div>
                         </div>
+                        <!-- Tutorial shot list replaces the staging shot designer while a tutorial is open -->
+                        <div id="sd-tutorial-shots" class="sd-tutorial-shots" style="display:none;"></div>
+
                         <div class="panel-content" id="shot-designer-content">
                             <div class="shot-designer-toolbar">
                                 <button class="tool-btn" id="sd-add-shot" title="Add Shot" data-tooltip="**Add Shot**&#10;Create a new shot for the selected camera">
@@ -767,12 +905,6 @@ Show action-safe (90%) and title-safe (80%) guides
                                 </button>
                                 <button class="tool-btn" id="sd-refresh" title="Refresh" data-tooltip="**Refresh**&#10;Rebuild shot designer view">
                                     <i class="fas fa-redo"></i>
-                                </button>
-                                <button class="tool-btn" id="sd-export-pdf" title="Export storyboard PDF" data-tooltip="**Export PDF**&#10;Export all scene storyboards with camera notes">
-                                    <i class="fas fa-file-pdf"></i>
-                                </button>
-                                <button class="tool-btn" id="sd-report" title="Open storyboard report" data-tooltip="**Report**&#10;Open a printable report with screenshots, camera details and notes">
-                                    <i class="fas fa-file-alt"></i>
                                 </button>
                             </div>
 
@@ -857,16 +989,18 @@ Show action-safe (90%) and title-safe (80%) guides
                         </div>
                     </div>
                 </div>
-            </div>
-            <!-- Mode info: bottom of the right-hand side panel -->
-            <div class="right-panel-mode-footer">
-                <div id="mode-banner" class="mode-banner" data-mode="camera" role="status" aria-live="polite">
-                    <span class="mode-banner-icon"><i class="fas fa-video"></i></span>
-                    <span class="mode-banner-copy">
-                        <strong class="mode-banner-title">Camera mode</strong>
-                        <span class="mode-banner-hint">View only — click an object to edit it, or press Tab</span>
-                    </span>
-                    <button type="button" class="mode-banner-action" id="mode-banner-action"><i class="fas fa-pen-ruler"></i> Edit scene <kbd>Tab</kbd></button>
+
+                <!-- Tutorial Examples Tab -->
+                <div class="right-tab-content" id="tab-tutorials">
+                    <div class="panel-section" id="section-tutorials">
+                        <div class="panel-header">
+                            <div class="panel-header-title"><i class="fas fa-graduation-cap"></i> Tutorial Examples</div>
+                        </div>
+                        <div class="panel-content tutorial-examples-panel">
+                            <p class="tutorial-examples-intro">Open a classic blocking and camera lesson in the Tutorial Studio. Each example includes shot selection, character labels, the reference frame monitor and the A-Cam 3D lens.</p>
+                            <div id="tutorial-examples-list" class="tutorial-examples-list"></div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -1645,10 +1779,30 @@ Show action-safe (90%) and title-safe (80%) guides
         <div class="modal-overlay" id="export-modal">
             <div class="modal export-modal">
                 <header>
-                    <div class="modal-title"><i class="fas fa-download"></i> Export</div>
+                    <div class="modal-title"><i class="fas fa-download"></i> Export &amp; Report</div>
                     <button class="modal-close-btn" id="export-modal-close" title="Close">×</button>
                 </header>
                 <div class="export-options">
+                    <div class="export-tutorial-group" id="export-tutorial-group" style="display:none;">
+                        <div class="export-group-label">Tutorial scene files</div>
+                        <button class="export-option" id="export-tutorial-save">
+                            <i class="fas fa-floppy-disk"></i>
+                            <span><b>Save example JSON</b><small>Overwrite the current tutorial example file.</small></span>
+                        </button>
+                        <button class="export-option" id="export-tutorial-save-all">
+                            <i class="fas fa-folder-open"></i>
+                            <span><b>Save all examples</b><small>Write every tutorial scene to its own JSON file in a folder.</small></span>
+                        </button>
+                        <button class="export-option" id="export-tutorial-json">
+                            <i class="fas fa-file-export"></i>
+                            <span><b>Export tutorial JSON</b><small>Download the current tutorial scene as JSON.</small></span>
+                        </button>
+                        <button class="export-option" id="export-tutorial-import">
+                            <i class="fas fa-file-import"></i>
+                            <span><b>Import tutorial JSON</b><small>Load a tutorial scene JSON file into the open tutorial.</small></span>
+                        </button>
+                    </div>
+                    <div class="export-group-label" id="export-staging-label">Staging project</div>
                     <button class="export-option" id="export-project-json">
                         <i class="fas fa-file-code"></i>
                         <span><b>Project file</b><small>All scenes, cameras, shots, characters and custom poses as JSON.</small></span>
@@ -1735,7 +1889,7 @@ Show action-safe (90%) and title-safe (80%) guides
         </div>
 
         <!-- Self-contained app bundle: works over http:// and when index.html is opened directly. -->
-        <script src="dist/pixel3d.js?v=20261119-10"></script>
+        <script src="dist/pixel3d.js?v=20261123-9"></script>
 
         <!-- ANIMATION TIMELINE PANEL -->
         <div id="anim-panel" style="display:none;">

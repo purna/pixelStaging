@@ -55,6 +55,17 @@ export class ShotManager {
         return this.shots[this.selectedShotIndex] || null;
     }
 
+    selectShotByOffset(delta) {
+        if (!this.shots.length) return null;
+        const count = this.shots.length;
+        const index = ((this.selectedShotIndex + delta) % count + count) % count;
+        this.playing = false;
+        this.selectedShotIndex = index;
+        this.seek(this.getShotStartTime(index));
+        this.refreshUI();
+        return this.shots[index];
+    }
+
     createShot(cameraId, options = {}) {
         const cameras = this.app.staging?.cameras;
         if (!cameraId) cameraId = cameras?.defaultRig?.id || cameras?.ensureDefaultRig?.()?.id;
@@ -770,7 +781,7 @@ export class ShotManager {
             updateScrubber: () => {
                 if (label) label.textContent = `${formatTime(this.currentTime)} / ${formatTime(this.duration)}`;
                 if (pauseBtn) {
-                    pauseBtn.style.display = 'inline-block';
+                    pauseBtn.style.display = 'inline-flex';
                     pauseBtn.classList.toggle('active', this.playing);
                 }
                 const indicator = document.getElementById('shot-time-indicator');
@@ -801,7 +812,7 @@ export class ShotManager {
 
     buildTimelineUI() {
         if (this.ui.pauseBtn) {
-            this.ui.pauseBtn.style.display = 'inline-block';
+            this.ui.pauseBtn.style.display = 'inline-flex';
             this.ui.pauseBtn.classList.toggle('active', this.playing);
         }
         this.buildTimelineTrack(document.querySelector('.shot-timeline-track'));

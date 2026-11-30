@@ -1,0 +1,281 @@
+{
+  "id": "reservoir_dogs_table",
+  "title": "Reservoir Dogs (1992) — Opening Table Debate (360° Orbital Pan)",
+  "shortTitle": "Pat & Lorraine’s Coffee Shop — 1992",
+  "director": "Quentin Tarantino • DP Andrzej Sekuła",
+  "filmGrabQuery": "Reservoir Dogs",
+  "youtubeSearchQuery": "Reservoir Dogs 1992 opening tipping scene 360 camera",
+  "aspectRatio": "2.39:1",
+  "floorTheme": "diner_checker",
+  "skyColor": "#1e293b",
+  "clearColor": "#090d16",
+  "axis": {
+    "actorA": "mr_pink",
+    "actorB": "mr_white",
+    "validSide": 1
+  },
+  "props": [
+    {
+      "id": "rd_tbl",
+      "type": "large_round_table",
+      "x": 0,
+      "y": 0,
+      "z": 0,
+      "yaw": 0
+    }
+  ],
+  "actors": [
+    {
+      "id": "mr_pink",
+      "name": "Mr. Pink",
+      "pose": "seated",
+      "style": {
+        "suit": "#18181b",
+        "shirt": "#ffffff",
+        "tie": "#090a0f",
+        "pants": "#18181b",
+        "hair": "#27272a",
+        "skin": "#fed7aa"
+      },
+      "start": {
+        "x": -1.45,
+        "y": 0,
+        "z": 0,
+        "yaw": 1.5707963267948966
+      },
+      "end": {
+        "x": -1.45,
+        "y": 0,
+        "z": 0,
+        "yaw": 1.5707963267948966
+      }
+    },
+    {
+      "id": "mr_white",
+      "name": "Mr. White",
+      "pose": "seated",
+      "style": {
+        "suit": "#18181b",
+        "shirt": "#ffffff",
+        "tie": "#090a0f",
+        "pants": "#18181b",
+        "hair": "#cbd5e1",
+        "skin": "#fed7aa"
+      },
+      "start": {
+        "x": 1.45,
+        "y": 0,
+        "z": 0,
+        "yaw": -1.5707963267948966
+      },
+      "end": {
+        "x": 1.45,
+        "y": 0,
+        "z": 0,
+        "yaw": -1.5707963267948966
+      }
+    },
+    {
+      "id": "joe",
+      "name": "Joe Cabot",
+      "pose": "seated",
+      "style": {
+        "suit": "#334155",
+        "shirt": "#f8fafc",
+        "tie": "#1e293b",
+        "pants": "#1e293b",
+        "hair": "#e2e8f0",
+        "skin": "#fecaca"
+      },
+      "start": {
+        "x": 0,
+        "y": 0,
+        "z": -1.45,
+        "yaw": 0
+      },
+      "end": {
+        "x": 0,
+        "y": 0,
+        "z": -1.45,
+        "yaw": 0
+      }
+    },
+    {
+      "id": "nice_guy",
+      "name": "Nice Guy Eddie",
+      "pose": "seated",
+      "style": {
+        "suit": "#0284c7",
+        "shirt": "#e0f2fe",
+        "pants": "#1e293b",
+        "hair": "#78350f",
+        "skin": "#fed7aa"
+      },
+      "start": {
+        "x": 1.02,
+        "y": 0,
+        "z": -1.02,
+        "yaw": -0.78
+      },
+      "end": {
+        "x": 1.02,
+        "y": 0,
+        "z": -1.02,
+        "yaw": -0.78
+      }
+    },
+    {
+      "id": "mr_orange",
+      "name": "Mr. Orange",
+      "pose": "seated",
+      "style": {
+        "suit": "#18181b",
+        "shirt": "#ffffff",
+        "tie": "#090a0f",
+        "pants": "#18181b",
+        "hair": "#451a03",
+        "skin": "#fed7aa"
+      },
+      "start": {
+        "x": -1.02,
+        "y": 0,
+        "z": 1.02,
+        "yaw": 2.35
+      },
+      "end": {
+        "x": -1.02,
+        "y": 0,
+        "z": 1.02,
+        "yaw": 2.35
+      }
+    },
+    {
+      "id": "mr_blonde",
+      "name": "Mr. Blonde",
+      "pose": "seated",
+      "style": {
+        "suit": "#18181b",
+        "shirt": "#ffffff",
+        "tie": "#090a0f",
+        "pants": "#18181b",
+        "hair": "#18181b",
+        "skin": "#fed7aa",
+        "glasses": true
+      },
+      "start": {
+        "x": 1.02,
+        "y": 0,
+        "z": 1.02,
+        "yaw": -2.35
+      },
+      "end": {
+        "x": 1.02,
+        "y": 0,
+        "z": 1.02,
+        "yaw": -2.35
+      }
+    }
+  ],
+  "cameras": [
+    {
+      "id": "cam_orbit",
+      "label": "ORBITAL DOLLY",
+      "x": 0,
+      "y": 1.28,
+      "z": 2.75,
+      "yaw": 0,
+      "pitch": -4,
+      "lensMm": 35
+    },
+    {
+      "id": "cam_pink",
+      "label": "CAM B (PINK)",
+      "x": 0.75,
+      "y": 1.24,
+      "z": 1.85,
+      "yaw": 0.85,
+      "pitch": -2,
+      "lensMm": 45
+    },
+    {
+      "id": "cam_joe",
+      "label": "CAM C (JOE)",
+      "x": 0,
+      "y": 1.32,
+      "z": 2.15,
+      "yaw": 0,
+      "pitch": -3,
+      "lensMm": 40
+    }
+  ],
+  "cuts": [
+    {
+      "id": "rd_cut_1",
+      "name": "360° Circular Dolly Track Around Table",
+      "cameraId": "cam_orbit",
+      "shotSize": "35mm 360° ORBITAL",
+      "movement": "360° ORBIT",
+      "inSec": 0,
+      "outSec": 18,
+      "duration": 6,
+      "tStart": 0,
+      "tEnd": 0.5,
+      "orbitArc": {
+        "radius": 2.75,
+        "startAngle": 0,
+        "endAngle": 4.71238898038469
+      },
+      "still": {
+        "type": "storyboard",
+        "src": "",
+        "caption": "Cut 01 — 35mm Continuous 360° Circular Track Orbiting All Six Men",
+        "sourceLabel": "REFERENCE STORYBOARD"
+      },
+      "geometry": "Circular dolly track encircles the 6-seat diner table so characters rotate dynamically between foreground and background.",
+      "cameraLens": "35mm anamorphic lens maintains constant distance from the table center while sweeping past each speaker.",
+      "editorial": "Press Play Sequence to watch the 3D camera orbit smoothly around the entire circular table!"
+    },
+    {
+      "id": "rd_cut_2",
+      "name": "Mr. Pink Tipping Argument Single",
+      "cameraId": "cam_pink",
+      "shotSize": "45mm MEDIUM SINGLE",
+      "movement": "STATIC",
+      "inSec": 18,
+      "outSec": 32,
+      "duration": 4,
+      "tStart": 0.5,
+      "tEnd": 0.75,
+      "still": {
+        "type": "storyboard",
+        "src": "",
+        "caption": "Cut 02 — 45mm Medium Single Isolating Mr. Pink’s Monologue",
+        "sourceLabel": "REFERENCE STORYBOARD"
+      },
+      "geometry": "Camera halts on the valid south side of the Pink–White axis, framing Mr. Pink as he refuses to tip.",
+      "cameraLens": "45mm lens punctuates the rapid dialogue after the sweeping orbital motion.",
+      "editorial": "Demonstrates how stopping a moving camera creates instant comic and dramatic emphasis."
+    },
+    {
+      "id": "rd_cut_3",
+      "name": "Joe Cabot Group Wide Reaction",
+      "cameraId": "cam_joe",
+      "shotSize": "40mm GROUP WIDE",
+      "movement": "STATIC",
+      "inSec": 32,
+      "outSec": 44,
+      "duration": 4,
+      "tStart": 0.75,
+      "tEnd": 1,
+      "still": {
+        "type": "storyboard",
+        "src": "",
+        "caption": "Cut 03 — 40mm Group Wide Looking Across to Joe Cabot",
+        "sourceLabel": "REFERENCE STORYBOARD"
+      },
+      "geometry": "Frames Joe Cabot at the head of the table flanked by Nice Guy Eddie and Mr. White.",
+      "cameraLens": "40mm wide-medium captures collective table reactions.",
+      "editorial": "Re-anchors the entire ensemble before Joe demands everyone throw in a dollar."
+    }
+  ]
+}

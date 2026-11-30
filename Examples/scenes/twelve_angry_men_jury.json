@@ -1,0 +1,476 @@
+{
+  "id": "twelve_angry_men_jury",
+  "title": "12 Angry Men (1957) — Jury Room (The Lens Plot: Widening to Telephoto)",
+  "shortTitle": "NY County Jury Room — 1957",
+  "director": "Sidney Lumet • DP Boris Kaufman",
+  "filmGrabQuery": "12 Angry Men",
+  "youtubeSearchQuery": "12 Angry Men 1957 jury room knife table scene",
+  "aspectRatio": "1.66:1",
+  "floorTheme": "jury_linoleum",
+  "skyColor": "#94a3b8",
+  "clearColor": "#0c0f14",
+  "axis": {
+    "actorA": "juror_8",
+    "actorB": "juror_3",
+    "validSide": 1
+  },
+  "props": [
+    {
+      "id": "tam_table",
+      "type": "jury_table",
+      "x": 0,
+      "y": 0,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "id": "tam_walls",
+      "type": "jury_room_walls",
+      "x": 0,
+      "y": 0,
+      "z": -3.6,
+      "yaw": 0
+    },
+    {
+      "id": "tam_ceiling",
+      "type": "jury_low_ceiling",
+      "x": 0,
+      "y": 2.75,
+      "z": 0,
+      "yaw": 0
+    }
+  ],
+  "actors": [
+    {
+      "id": "juror_8",
+      "name": "Juror #8 (Davis)",
+      "pose": "seated",
+      "style": {
+        "suit": "#f8fafc",
+        "shirt": "#ffffff",
+        "tie": "#334155",
+        "pants": "#e2e8f0",
+        "hair": "#1e293b",
+        "skin": "#e4e4e7"
+      },
+      "start": {
+        "x": -1.15,
+        "y": 0,
+        "z": -0.95,
+        "yaw": 0.25
+      },
+      "end": {
+        "x": -1.15,
+        "y": 0,
+        "z": -0.95,
+        "yaw": 0.45
+      }
+    },
+    {
+      "id": "juror_3",
+      "name": "Juror #3",
+      "pose": "seated",
+      "style": {
+        "suit": "#18181b",
+        "shirt": "#d4d4d8",
+        "tie": "#09090b",
+        "pants": "#09090b",
+        "hair": "#27272a",
+        "skin": "#d4d4d8"
+      },
+      "start": {
+        "x": 1.25,
+        "y": 0,
+        "z": 0.95,
+        "yaw": -2.65
+      },
+      "end": {
+        "x": 1.25,
+        "y": 0,
+        "z": 0.95,
+        "yaw": -2.45
+      }
+    },
+    {
+      "id": "juror_1",
+      "name": "Foreman (#1)",
+      "pose": "seated",
+      "style": {
+        "suit": "#3f3f46",
+        "shirt": "#e4e4e7",
+        "tie": "#18181b",
+        "pants": "#27272a",
+        "hair": "#18181b",
+        "skin": "#e4e4e7"
+      },
+      "start": {
+        "x": -2.65,
+        "y": 0,
+        "z": 0,
+        "yaw": 1.5707963267948966
+      },
+      "end": {
+        "x": -2.65,
+        "y": 0,
+        "z": 0,
+        "yaw": 1.5707963267948966
+      }
+    },
+    {
+      "id": "juror_7",
+      "name": "Juror #7",
+      "pose": "seated",
+      "style": {
+        "suit": "#52525b",
+        "shirt": "#f4f4f5",
+        "tie": "#27272a",
+        "pants": "#3f3f46",
+        "hair": "#3f3f46",
+        "skin": "#e4e4e7",
+        "hat": "fedora"
+      },
+      "start": {
+        "x": 2.65,
+        "y": 0,
+        "z": 0,
+        "yaw": -1.5707963267948966
+      },
+      "end": {
+        "x": 2.65,
+        "y": 0,
+        "z": 0,
+        "yaw": -1.5707963267948966
+      }
+    },
+    {
+      "id": "juror_2",
+      "name": "Juror #2",
+      "pose": "seated",
+      "style": {
+        "suit": "#27272a",
+        "shirt": "#f4f4f5",
+        "tie": "#18181b",
+        "pants": "#18181b",
+        "hair": "#52525b",
+        "skin": "#e4e4e7",
+        "glasses": true
+      },
+      "start": {
+        "x": -1.95,
+        "y": 0,
+        "z": -0.95,
+        "yaw": 0.1
+      },
+      "end": {
+        "x": -1.95,
+        "y": 0,
+        "z": -0.95,
+        "yaw": 0.15
+      }
+    },
+    {
+      "id": "juror_4",
+      "name": "Juror #4",
+      "pose": "seated",
+      "style": {
+        "suit": "#09090b",
+        "shirt": "#ffffff",
+        "tie": "#09090b",
+        "pants": "#09090b",
+        "hair": "#18181b",
+        "skin": "#e4e4e7",
+        "glasses": true
+      },
+      "start": {
+        "x": -0.35,
+        "y": 0,
+        "z": -0.95,
+        "yaw": 0
+      },
+      "end": {
+        "x": -0.35,
+        "y": 0,
+        "z": -0.95,
+        "yaw": -0.1
+      }
+    },
+    {
+      "id": "juror_5",
+      "name": "Juror #5",
+      "pose": "seated",
+      "style": {
+        "suit": "#3f3f46",
+        "shirt": "#e4e4e7",
+        "tie": "#27272a",
+        "pants": "#27272a",
+        "hair": "#18181b",
+        "skin": "#d4d4d8"
+      },
+      "start": {
+        "x": 0.45,
+        "y": 0,
+        "z": -0.95,
+        "yaw": -0.1
+      },
+      "end": {
+        "x": 0.45,
+        "y": 0,
+        "z": -0.95,
+        "yaw": -0.1
+      }
+    },
+    {
+      "id": "juror_6",
+      "name": "Juror #6",
+      "pose": "seated",
+      "style": {
+        "suit": "#27272a",
+        "shirt": "#d4d4d8",
+        "pants": "#18181b",
+        "hair": "#27272a",
+        "skin": "#e4e4e7"
+      },
+      "start": {
+        "x": 1.25,
+        "y": 0,
+        "z": -0.95,
+        "yaw": -0.2
+      },
+      "end": {
+        "x": 1.25,
+        "y": 0,
+        "z": -0.95,
+        "yaw": -0.2
+      }
+    },
+    {
+      "id": "juror_9",
+      "name": "Juror #9",
+      "pose": "seated",
+      "style": {
+        "suit": "#52525b",
+        "shirt": "#f4f4f5",
+        "tie": "#3f3f46",
+        "pants": "#3f3f46",
+        "hair": "#d4d4d8",
+        "skin": "#e4e4e7"
+      },
+      "start": {
+        "x": -1.95,
+        "y": 0,
+        "z": 0.95,
+        "yaw": 3
+      },
+      "end": {
+        "x": -1.95,
+        "y": 0,
+        "z": 0.95,
+        "yaw": 2.9
+      }
+    },
+    {
+      "id": "juror_10",
+      "name": "Juror #10",
+      "pose": "seated",
+      "style": {
+        "suit": "#18181b",
+        "shirt": "#e4e4e7",
+        "tie": "#27272a",
+        "pants": "#18181b",
+        "hair": "#3f3f46",
+        "skin": "#d4d4d8"
+      },
+      "start": {
+        "x": -1.15,
+        "y": 0,
+        "z": 0.95,
+        "yaw": 3.1
+      },
+      "end": {
+        "x": -1.15,
+        "y": 0,
+        "z": 0.95,
+        "yaw": 3.1
+      }
+    },
+    {
+      "id": "juror_11",
+      "name": "Juror #11",
+      "pose": "seated",
+      "style": {
+        "suit": "#27272a",
+        "shirt": "#f4f4f5",
+        "tie": "#09090b",
+        "pants": "#18181b",
+        "hair": "#52525b",
+        "skin": "#e4e4e7"
+      },
+      "start": {
+        "x": -0.35,
+        "y": 0,
+        "z": 0.95,
+        "yaw": -3.05
+      },
+      "end": {
+        "x": -0.35,
+        "y": 0,
+        "z": 0.95,
+        "yaw": -3.05
+      }
+    },
+    {
+      "id": "juror_12",
+      "name": "Juror #12",
+      "pose": "seated",
+      "style": {
+        "suit": "#3f3f46",
+        "shirt": "#ffffff",
+        "tie": "#18181b",
+        "pants": "#27272a",
+        "hair": "#27272a",
+        "skin": "#e4e4e7",
+        "glasses": true
+      },
+      "start": {
+        "x": 0.45,
+        "y": 0,
+        "z": 0.95,
+        "yaw": -2.9
+      },
+      "end": {
+        "x": 0.45,
+        "y": 0,
+        "z": 0.95,
+        "yaw": -2.9
+      }
+    }
+  ],
+  "cameras": [
+    {
+      "id": "cam_high",
+      "label": "CAM A (28mm)",
+      "x": -3.35,
+      "y": 2.28,
+      "z": 2.35,
+      "yaw": -0.92,
+      "pitch": -24,
+      "lensMm": 28
+    },
+    {
+      "id": "cam_eye",
+      "label": "CAM B (50mm)",
+      "x": -2.15,
+      "y": 1.24,
+      "z": 1.65,
+      "yaw": 0.42,
+      "pitch": -2,
+      "lensMm": 50
+    },
+    {
+      "id": "cam_low_8",
+      "label": "CAM C (75mm)",
+      "x": -0.15,
+      "y": 0.9,
+      "z": 0.85,
+      "yaw": 0.52,
+      "pitch": 8,
+      "lensMm": 75
+    },
+    {
+      "id": "cam_low_3",
+      "label": "CAM D (95mm)",
+      "x": -0.25,
+      "y": 0.86,
+      "z": -0.55,
+      "yaw": -2.35,
+      "pitch": 10,
+      "lensMm": 95
+    }
+  ],
+  "cuts": [
+    {
+      "id": "tam_cut_1",
+      "name": "Act I: High-Angle Wide Conference Table",
+      "cameraId": "cam_high",
+      "shotSize": "28mm HIGH WIDE",
+      "movement": "STATIC",
+      "inSec": 0,
+      "outSec": 15,
+      "duration": 3.5,
+      "tStart": 0,
+      "tEnd": 0.25,
+      "still": {
+        "type": "storyboard",
+        "src": "",
+        "caption": "Cut 01 — Act I: High-Angle 28mm Wide Over All 12 Jurors",
+        "sourceLabel": "REFERENCE STORYBOARD"
+      },
+      "geometry": "All twelve jurors sit around the long conference table, with Juror #8 (white suit) isolated visually against eleven darker jackets.",
+      "cameraLens": "28mm wide lens placed above eye level (y=2.28m, tilted -24°) emphasizes open room space and initial emotional detachment.",
+      "editorial": "Sidney Lumet’s famous \"Lens Plot\": Act I uses wide lenses and high angles so the jury feels distant and ready to vote guilty quickly."
+    },
+    {
+      "id": "tam_cut_2",
+      "name": "Act II: Eye-Level 50mm Two-Shot",
+      "cameraId": "cam_eye",
+      "shotSize": "50mm EYE-LEVEL",
+      "movement": "STATIC",
+      "inSec": 15,
+      "outSec": 30,
+      "duration": 3.5,
+      "tStart": 0.25,
+      "tEnd": 0.55,
+      "still": {
+        "type": "storyboard",
+        "src": "",
+        "caption": "Cut 02 — Act II: Eye-Level 50mm Framing as Debate Heats Up",
+        "sourceLabel": "REFERENCE STORYBOARD"
+      },
+      "geometry": "Camera drops to seated eye level (y=1.24m), framing Juror #8 across the table against the surrounding jurors.",
+      "cameraLens": "50mm normal lens removes the wide-angle breathing room, bringing the audience directly into the deliberation.",
+      "editorial": "As the initial 11–1 vote begins to fracture, Lumet lowers the tripod and steps up to 50mm lenses."
+    },
+    {
+      "id": "tam_cut_3",
+      "name": "Act III: Low-Angle 75mm Telephoto on #8",
+      "cameraId": "cam_low_8",
+      "shotSize": "75mm LOW TELEPHOTO",
+      "movement": "STATIC",
+      "inSec": 30,
+      "outSec": 45,
+      "duration": 3.5,
+      "tStart": 0.55,
+      "tEnd": 0.8,
+      "still": {
+        "type": "storyboard",
+        "src": "",
+        "caption": "Cut 03 — Act III: Low-Angle 75mm Telephoto Compressing Juror #8",
+        "sourceLabel": "REFERENCE STORYBOARD"
+      },
+      "geometry": "Camera drops below table-top eye level (y=0.90m, tilted +8°), bringing the low plaster ceiling plane into the upper frame.",
+      "cameraLens": "75mm telephoto lens compresses background jurors tightly behind Juror #8’s shoulder.",
+      "editorial": "Lowering the lens below eye level makes the ceiling press down on the characters, visually externalizing the sweltering summer heat."
+    },
+    {
+      "id": "tam_cut_4",
+      "name": "Climax: 95mm Claustrophobic Close-Up on #3",
+      "cameraId": "cam_low_3",
+      "shotSize": "95mm EXTREME TIGHT",
+      "movement": "STATIC",
+      "inSec": 45,
+      "outSec": 60,
+      "duration": 4,
+      "tStart": 0.8,
+      "tEnd": 1,
+      "still": {
+        "type": "storyboard",
+        "src": "",
+        "caption": "Cut 04 — Climax: 95mm Low-Angle Close-Up on Juror #3 Breaking Down",
+        "sourceLabel": "REFERENCE STORYBOARD"
+      },
+      "geometry": "Positioned on the valid south side of the #8–#3 180° axis looking across the table at Juror #3.",
+      "cameraLens": "95mm telephoto prime isolates Juror #3 in extreme shallow compression with the low ceiling looming overhead.",
+      "editorial": "Completes Lumet’s 28mm → 50mm → 75mm → 95mm lens progression, turning a spacious room into a psychological pressure cooker."
+    }
+  ]
+}

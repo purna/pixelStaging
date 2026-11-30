@@ -26,6 +26,9 @@ import { SceneManager } from './staging/scenes/sceneManager.js';
 import { buildFrustumVisual } from './staging/cameras/frustumRenderer.js';
 import { AxisGizmo } from './axisGizmo.js';
 import { exportStoryboardPDF, openStoryboardReport } from './storyboardExporter.js';
+import { TutorialExamples } from './tutorialExamples.js';
+import { ReferencePanels } from './referencePanels.js';
+import { AxisPlaneGuide } from './staging/axisPlane.js';
 
 class StageApp {
     constructor() {
@@ -68,6 +71,9 @@ class StageApp {
         this.cameraNavKeys = new Set();
         this.cameraNavBaseSpeed = 9;
         this.cameraNavRotateSpeed = 1.4;
+        this.characterLabelsEnabled = false;
+        this._labelElements = new Map();
+        this.axisPlane = null;
 
         // Snap state
         this.APP_DEFAULTS = APP_DEFAULTS;
@@ -103,6 +109,7 @@ class StageApp {
         this.aframeExporter = new AFrameExporter(this); // Init A-Frame Exporter
         this.exportManager = new ExportManager(this); // Init Export Manager
         this.ui = new UI(this); // UI initialized last so it can access layerManager
+        this.tutorialExamples = new TutorialExamples(this);
         // No-op animation stub: keyframing removed in favour of the camera timeline,
         // but save/load/export code paths still call these methods.
         this.animationManager = {
@@ -111,6 +118,7 @@ class StageApp {
             removeClip: () => {}, update: () => {}
         };
         this.init();
+        this.referencePanels = new ReferencePanels(this);
     }
 
     init() {
@@ -264,6 +272,9 @@ class StageApp {
         this.staging.shotManager.ensureDefaultShot();
 
         this.initializeEditorModules();
+        this.initCharacterLabels();
+        this.axisPlane = new AxisPlaneGuide(this);
+        this.initStageToolbar();
 
         // Initialize undo/redo buttons state
         this.historyManager.updateUndoRedoButtons();
@@ -554,10 +565,12 @@ class StageApp {
         const shotManager = this.staging?.shotManager;
         const shot = shotManager?.selectedShot;
         const rig = shot ? this.staging.cameras.get(shot.cameraId) : null;
+        const showCameraReferences = !!this.staging.cameras?.showFrustums;
 
-        // Camera bodies and keyframe frustums are Camera-mode tools. In Scene
-        // mode they must not appear or be draggable as scene objects.
-        if (this.controlMode !== 'camera' || !shot || !rig || shotManager.framingControls || shotManager.previewActive || shotManager.playing) {
+        // Camera bodies and keyframe frustums are optional Camera-mode helpers.
+        // They stay hidden unless POV Cones is enabled, so the scene only shows
+        // actors, props and the set by default.
+        if (!showCameraReferences || this.controlMode !== 'camera' || !shot || !rig || shotManager.framingControls || shotManager.previewActive || shotManager.playing) {
             for (const { group } of this.keyframeGizmos.values()) group.visible = false;
             this.keyframeControls.detach();
             this.keyframeControls.visible = false;
@@ -774,8 +787,14 @@ class StageApp {
 
     positionModeBanner() {
         const banner = document.getElementById('mode-banner');
-        const timeline = document.getElementById('shot-timeline');
         if (!banner) return;
+        const stage = document.getElementById('director-stage-area');
+        if (stage && banner.parentElement === stage) {
+            // The camera-mode menu is a compact floating pill over the canvas.
+            banner.style.bottom = 'auto';
+            return;
+        }
+        const timeline = document.getElementById('shot-timeline');
         const timelineVisible = timeline
             && getComputedStyle(timeline).display !== 'none'
             && timeline.offsetHeight > 0;
@@ -2387,6 +2406,7 @@ class StageApp {
                 this.renderer.setScissorTest(true);
                 this.renderer.setScissor(vp.x * dpr, vp.y * dpr, vp.width * dpr, vp.height * dpr);
                 this.renderer.setViewport(vp.x * dpr, vp.y * dpr, vp.width * dpr, vp.height * dpr);
+                this.renderer.render(this.scene, rigCam);
                 this.renderer.setScissorTest(false);
                 this.renderer.setViewport(0, 0, this.renderer.domElement.width, this.renderer.domElement.height);
             } else {
@@ -2395,6 +2415,155 @@ class StageApp {
         } else {
             this.renderer.render(this.scene, this.camera);
         }
+
+        this.updateCharacterLabels(rigCam || this.camera);
+        this.axisPlane?.update();
+        this.updateStageShotReadout();
+        this.referencePanels?.update();
+    }
+
+    initStageToolbar() {
+        const stageMenu = document.getElementById('header-stage-menu');
+        const stageMenuToggle = document.getElementById('stage-menu-toggle');
+        const setStageMenuOpen = (open) => {
+            if (!stageMenu || !stageMenuToggle) return;
+            stageMenu.classList.toggle('open', open);
+            stageMenuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        };
+        stageMenuToggle?.addEventListener('click', (event) => {
+            event.stopPropagation();
+            setStageMenuOpen(!stageMenu.classList.contains('open'));
+        });
+        document.addEventListener('click', (event) => {
+            if (stageMenu && !stageMenu.contains(event.target)) setStageMenuOpen(false);
+        });
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape') setStageMenuOpen(false);
+        });
+
+        document.querySelectorAll('[data-stage-view]').forEach((button) => {
+            button.addEventListener('click', () => {
+                this.ui?.applySceneView(button.dataset.stageView);
+                setStageMenuOpen(false);
+            });
+        });
+
+        const axisToggle = document.getElementById('stage-show-axis-plane');
+        axisToggle?.addEventListener('change', (event) => {
+            this.axisPlane?.setVisible(event.target.checked);
+        });
+
+        const frustumToggle = document.getElementById('stage-show-frustums');
+        frustumToggle?.addEventListener('change', (event) => {
+            this.staging.cameras.setShowFrustums(event.target.checked);
+        });
+
+        const labelsToggle = document.getElementById('stage-show-labels');
+        const headerLabelsToggle = document.getElementById('toggle-character-labels');
+        const syncLabels = (enabled) => {
+            this.characterLabelsEnabled = !!enabled;
+            if (labelsToggle) labelsToggle.checked = this.characterLabelsEnabled;
+            if (headerLabelsToggle) headerLabelsToggle.checked = this.characterLabelsEnabled;
+            if (!this.characterLabelsEnabled) this.clearCharacterLabels();
+        };
+        if (labelsToggle) {
+            labelsToggle.checked = this.characterLabelsEnabled;
+            labelsToggle.addEventListener('change', (event) => syncLabels(event.target.checked));
+        }
+        headerLabelsToggle?.addEventListener('change', (event) => syncLabels(event.target.checked));
+
+        document.getElementById('stage-prev-shot')?.addEventListener('click', () => {
+            this.selectAdjacentShot(-1);
+            setStageMenuOpen(false);
+        });
+        document.getElementById('stage-next-shot')?.addEventListener('click', () => {
+            this.selectAdjacentShot(1);
+            setStageMenuOpen(false);
+        });
+        this.updateStageShotReadout();
+    }
+
+    selectAdjacentShot(delta) {
+        const shot = this.staging.shotManager.selectShotByOffset(delta);
+        if (!shot) return;
+        this.updateStageShotReadout();
+        this.ui?.showNotification?.(`Shot ${this.staging.shotManager.selectedShotIndex + 1}: ${shot.name}`, 'info');
+    }
+
+    updateStageShotReadout() {
+        const el = document.getElementById('stage-shot-readout');
+        if (!el) return;
+        const sm = this.staging?.shotManager;
+        const count = sm?.shots?.length || 0;
+        const current = count ? Math.min(sm.selectedShotIndex + 1, count) : 0;
+        const text = `Shot ${current} / ${count}`;
+        if (el.textContent !== text) el.textContent = text;
+    }
+
+    initCharacterLabels() {
+        const toggle = document.getElementById('toggle-character-labels');
+        if (!toggle) return;
+        toggle.checked = this.characterLabelsEnabled;
+        toggle.addEventListener('change', (event) => {
+            this.characterLabelsEnabled = event.target.checked;
+            if (!this.characterLabelsEnabled) this.clearCharacterLabels();
+        });
+    }
+
+    clearCharacterLabels() {
+        this._labelElements.forEach((el) => el.remove());
+        this._labelElements.clear();
+    }
+
+    updateCharacterLabels(activeCamera) {
+        const layer = document.getElementById('staging-label-layer');
+        if (!layer || !activeCamera) return;
+
+        if (!this.characterLabelsEnabled) {
+            layer.style.display = 'none';
+            return;
+        }
+        layer.style.display = 'block';
+
+        const rect = this.renderer.domElement.getBoundingClientRect();
+        const seen = new Set();
+        const world = new THREE.Vector3();
+
+        this.scene.traverse((object) => {
+            if (!object.userData) return;
+            const staging = object.userData.staging;
+            const isStagingFigure = object.userData.type === 'staging' && staging && staging.kind === 'figure';
+            const isCharacter = object.userData.type === 'character';
+            if (!isStagingFigure && !isCharacter) return;
+
+            const label = object.userData.name || object.name || (isCharacter ? 'Character' : 'Figure');
+            object.getWorldPosition(world);
+            world.y += isCharacter ? 2.05 : 1.95;
+
+            const projected = world.clone().project(activeCamera);
+            if (projected.z < -1 || projected.z > 1) return;
+
+            const x = (projected.x * 0.5 + 0.5) * rect.width;
+            const y = (-projected.y * 0.5 + 0.5) * rect.height;
+            if (x < -80 || x > rect.width + 80 || y < -40 || y > rect.height + 40) return;
+
+            const key = object.uuid;
+            seen.add(key);
+            let el = this._labelElements.get(key);
+            if (!el) {
+                el = document.createElement('div');
+                el.className = 'staging-label';
+                layer.appendChild(el);
+                this._labelElements.set(key, el);
+            }
+            if (el.textContent !== label) el.textContent = label;
+            el.style.display = 'block';
+            el.style.transform = `translate(-50%, -100%) translate(${x}px, ${y}px)`;
+        });
+
+        this._labelElements.forEach((el, key) => {
+            if (!seen.has(key)) el.style.display = 'none';
+        });
     }
 }
 

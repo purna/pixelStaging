@@ -239,6 +239,58 @@
       box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
     }
 
+    .monitor-tab-group .btn {
+      padding: 5px 12px;
+      font-size: 11px;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      font-weight: 800;
+    }
+
+    .monitor-tab-group .btn.active {
+      color: #ffffff;
+      background-color: rgba(56, 189, 248, 0.16);
+      box-shadow: inset 0 0 0 1px rgba(56, 189, 248, 0.4);
+    }
+
+    .monitor-tab-content {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .cut-delete-btn {
+      position: absolute;
+      top: 5px;
+      right: 5px;
+      z-index: 4;
+      width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      border: 1px solid rgba(244, 63, 94, 0.55);
+      background-color: rgba(9, 11, 16, 0.82);
+      color: #fda4af;
+      font-size: 12px;
+      font-weight: 900;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      opacity: 0;
+      transition: opacity 0.12s ease, background-color 0.12s ease, color 0.12s ease;
+    }
+
+    .cut-card:hover .cut-delete-btn,
+    .cut-delete-btn:focus-visible {
+      opacity: 1;
+    }
+
+    .cut-delete-btn:hover {
+      background-color: #f43f5e;
+      color: #ffffff;
+    }
+
     /* Main Workspace Layouts */
     .workspace {
       display: grid;
@@ -356,12 +408,27 @@
       height: 250px;
     }
 
+    .viewport-lens-tab {
+      height: min(58vh, 560px);
+      min-height: 320px;
+    }
+
+    .viewport-lens-tab.is-editing {
+      outline: 2px solid rgba(16, 185, 129, 0.55);
+      outline-offset: -2px;
+      cursor: crosshair;
+    }
+
     @media (max-width: 768px) {
       .viewport-stage {
         height: 300px;
       }
       .viewport-lens {
         height: 210px;
+      }
+      .viewport-lens-tab {
+        height: 300px;
+        min-height: 240px;
       }
     }
 
@@ -745,6 +812,270 @@
       opacity: 1;
       transform: translateX(-50%) translateY(0);
     }
+
+    /* Sequence groups */
+    .sequence-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 12px;
+      background-color: #131926;
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .sequence-bar-label {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-right: 2px;
+    }
+
+    .sequence-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      flex: 1;
+    }
+
+    .sequence-card {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 3px 7px 3px 3px;
+      border-radius: 7px;
+      border: 1px solid var(--border-subtle);
+      background-color: var(--bg-card);
+      color: var(--text-primary);
+      cursor: pointer;
+      text-align: left;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .sequence-card:hover {
+      background-color: var(--bg-card-hover);
+      border-color: var(--border-strong);
+    }
+
+    .sequence-card.active {
+      border-color: var(--accent-cyan);
+      box-shadow: inset 0 0 0 1px rgba(56, 189, 248, 0.35);
+      background-color: rgba(56, 189, 248, 0.1);
+    }
+
+    .sequence-card canvas {
+      width: 54px;
+      height: 30px;
+      border-radius: 4px;
+      display: block;
+      background-color: #05070b;
+    }
+
+    .sequence-card-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      min-width: 0;
+    }
+
+    .sequence-card-name {
+      font-size: 10px;
+      font-weight: 800;
+      max-width: 140px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .sequence-card-meta {
+      font-size: 8px;
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      white-space: nowrap;
+    }
+
+    .sequence-card-delete {
+      border: 0;
+      background: transparent;
+      color: #fda4af;
+      font-size: 10px;
+      font-weight: 900;
+      cursor: pointer;
+      padding: 2px;
+      border-radius: 3px;
+    }
+
+    .sequence-card-delete:hover {
+      background-color: rgba(244, 63, 94, 0.2);
+      color: #fff;
+    }
+
+    .sequence-dialog {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      padding: 10px 12px;
+      background-color: #0b0f19;
+      border-top: 1px solid var(--border-strong);
+      border-bottom: 1px solid var(--border-strong);
+    }
+
+    .sequence-dialog-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .sequence-cut-checklist {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px 10px;
+      max-height: 86px;
+      overflow: auto;
+    }
+
+    .sequence-check-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 10px;
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+
+    .sequence-check-item input {
+      accent-color: var(--accent-cyan);
+    }
+
+    .sequence-dialog-actions {
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    /* Embedded Tutorial Director's Stage inside the main Pixel Staging app */
+    @font-face {
+      font-family: 'Inter';
+      src: url('../fonts/inter-normal.woff2') format('woff2');
+      font-weight: normal;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: 'Inter';
+      src: url('../fonts/inter-bold.woff2') format('woff2');
+      font-weight: bold;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    body.embed-director {
+      --bg-app: #0f0f1b;
+      --bg-panel: #1a1a2e;
+      --bg-panel-alt: #16213e;
+      --bg-card: #1e293b;
+      --bg-card-hover: #263351;
+      --border-subtle: #2d3748;
+      --border-strong: #3b4a63;
+      --text-primary: #e0e7ff;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --accent-emerald: #00ff41;
+      --accent-emerald-bright: #5cff8b;
+      --accent-cyan: #00d9ff;
+      --accent-amber: #ffb020;
+      --accent-rose: #ff006e;
+      --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-family: var(--font-sans);
+    }
+
+    body.embed-director .top-bar {
+      justify-content: flex-end;
+      padding: 6px 12px;
+      background: linear-gradient(180deg, #1a1a2e 0%, #141422 100%);
+    }
+
+    body.embed-director .top-bar .brand-group {
+      display: none;
+    }
+
+    body.embed-director .workspace {
+      padding: 8px 10px;
+      gap: 10px;
+    }
+
+    body.embed-director .panel {
+      border-radius: 10px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+    }
+
+    body.embed-director .panel-header {
+      background: #16213e;
+    }
+
+    body.embed-director .viewport-stage {
+      height: min(52vh, 520px);
+    }
+
+    body.embed-director .viewport-lens-tab {
+      height: min(46vh, 460px);
+    }
+
+    body.embed-director .btn-play-primary {
+      background: linear-gradient(135deg, #00ff41 0%, #00b32e 100%);
+      border-color: #5cff8b;
+      color: #07130a;
+    }
+
+    body.embed-director .panel-dot {
+      box-shadow: 0 0 8px currentColor;
+    }
+
+    body.embed-director .cuts-strip {
+      scrollbar-color: #00d9ff #16213e;
+    }
+
+    /* The staging app's right column now owns Reference/A-Cam and its controls. */
+    body.embed-director #refMonitorPanel {
+      display: none !important;
+    }
+
+    /* Scene save/import controls live in the staging app's Export modal. */
+    body.embed-director #exportPanel {
+      display: none !important;
+    }
+
+    body.embed-director .workspace.layout-three,
+    body.embed-director .workspace.layout-floating,
+    body.embed-director .workspace.layout-split {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    /* Keep the A-Cam canvas at a real size even though the embedded layout
+       hides the tutorial's own monitor column; the parent panel snapshots it. */
+    body.embed-director #lensTabContent {
+      display: block !important;
+      position: fixed;
+      left: -10000px;
+      top: 0;
+      width: 640px;
+      height: 360px;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    body.embed-director #lensTabContent #canvasLens3d {
+      display: block !important;
+      width: 640px !important;
+      height: 360px !important;
+    }
   </style>
 </head>
 <body>
@@ -767,19 +1098,27 @@
           <button type="button" class="btn" id="btnModeSandbox">Sandbox 3D</button>
         </div>
 
-        <div class="segmented-group" role="group" aria-label="Workspace Layout">
-          <button type="button" class="btn active" id="btnLayoutThree">3-Pane Studio</button>
-          <button type="button" class="btn" id="btnLayoutFloating">Floating Monitor</button>
-          <button type="button" class="btn" id="btnLayoutSplit">50/50 Split</button>
-        </div>
-
-        <button type="button" class="btn btn-sm" id="btnExportJson">Export JSON</button>
-        <button type="button" class="btn btn-sm" id="btnImportJson">Import JSON</button>
-        <input type="file" id="inputImportJson" accept=".json,application/json" style="display:none;" />
       </div>
     </header>
 
-    <!-- Main 3-Pane / Split / Floating Workspace -->
+    <!-- Scene files & export panel -->
+    <section class="panel export-panel" id="exportPanel">
+      <div class="panel-header">
+        <div class="panel-title-wrap">
+          <span class="panel-dot" style="background:#00d9ff;"></span>
+          <h2 class="panel-title">Scene Files &amp; Export</h2>
+        </div>
+        <div class="panel-toolbar export-panel-actions">
+          <button type="button" class="btn btn-sm btn-active-emerald" id="btnSaveSceneJson" title="Save the current example as a JSON file (overwrite an existing file)">💾 Save Example JSON</button>
+          <button type="button" class="btn btn-sm" id="btnSaveAllScenesJson" title="Save every example as its own JSON file into a folder">Save All Examples</button>
+          <button type="button" class="btn btn-sm" id="btnExportJson">Export JSON</button>
+          <button type="button" class="btn btn-sm" id="btnImportJson">Import JSON</button>
+          <input type="file" id="inputImportJson" accept=".json,application/json" style="display:none;" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Main workspace -->
     <main class="workspace layout-three" id="workspaceRoot">
       <!-- Left / Center Column: 3D Director's Stage + Sequence Timeline + Director Breakdown -->
       <div class="col-stack">
@@ -802,6 +1141,9 @@
               </label>
               <label class="chk-label">
                 <input type="checkbox" id="chkShowFrustums" checked /> FOV Cones
+              </label>
+              <label class="chk-label">
+                <input type="checkbox" id="chkShowLabels" checked /> Labels
               </label>
             </div>
           </div>
@@ -860,6 +1202,25 @@
             </div>
           </div>
 
+          <!-- Sequence groups: load a subset of shots into the timeline -->
+          <div class="sequence-bar" id="sequenceBar">
+            <span class="sequence-bar-label">SEQUENCES</span>
+            <div class="sequence-list" id="sequenceList"></div>
+            <button type="button" class="btn btn-xs btn-active-cyan" id="btnGroupShots">＋ Group Shots</button>
+          </div>
+
+          <div class="sequence-dialog" id="sequenceDialog" style="display:none;">
+            <div class="sequence-dialog-head">
+              <span>Group Shots into a Sequence</span>
+              <button type="button" class="btn btn-xs" id="btnCancelSequence">✕</button>
+            </div>
+            <input type="text" id="sequenceNameInput" class="studio-input" placeholder="Sequence name…" />
+            <div class="sequence-cut-checklist" id="sequenceCutChecklist"></div>
+            <div class="sequence-dialog-actions">
+              <button type="button" class="btn btn-xs btn-active-emerald" id="btnCreateSequence">Create Sequence</button>
+            </div>
+          </div>
+
           <div class="cuts-strip" id="cutsStrip"></div>
         </section>
 
@@ -889,108 +1250,114 @@
         </section>
       </div>
 
-      <!-- Right Column: Reference Frame & Footage Monitor + A-Cam 3D Lens Viewfinder -->
+      <!-- Right Column: Combined Reference Monitor / A-Cam Lens Panel -->
       <div class="col-stack">
-        <!-- Reference Frame & Footage Window -->
         <section class="panel ref-panel" id="refMonitorPanel">
           <div class="panel-header" id="refMonitorHeader">
             <div class="panel-title-wrap">
-              <span class="panel-dot" style="background:#f43f5e;"></span>
-              <h2 class="panel-title">Reference Frame &amp; Footage</h2>
+              <span class="panel-dot" id="monitorPanelDot" style="background:#f43f5e;"></span>
+              <div class="segmented-group monitor-tab-group" role="tablist" aria-label="Monitor View">
+                <button type="button" class="btn active" id="btnTabRef" role="tab" aria-selected="true" aria-controls="refTabContent">Reference Frame &amp; Footage</button>
+                <button type="button" class="btn" id="btnTabLens" role="tab" aria-selected="false" aria-controls="lensTabContent">A-Cam 3D Lens</button>
+              </div>
+              <span class="panel-badge" id="lensHudBadge" style="display:none;">CAM A • 35mm</span>
             </div>
             <div class="panel-toolbar">
-              <div class="segmented-group" role="group" aria-label="Reference Source Mode">
-                <button type="button" class="btn active" id="btnRefModeStill">Cut Still</button>
-                <button type="button" class="btn" id="btnRefModeVideo">Video Clip</button>
+              <div id="refHeaderTools" style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;">
+                <div class="segmented-group" role="group" aria-label="Reference Source Mode">
+                  <button type="button" class="btn active" id="btnRefModeStill">Cut Still</button>
+                  <button type="button" class="btn" id="btnRefModeVideo">Video Clip</button>
+                </div>
+                <div id="floatingOpacityWrap" style="display:none;align-items:center;gap:4px;">
+                  <input type="range" id="floatingOpacitySlider" min="45" max="100" value="100" style="width:60px;" title="Floating Monitor Opacity" />
+                  <button type="button" class="btn btn-xs btn-active-cyan" id="btnDockFloating">Dock</button>
+                </div>
               </div>
-              <div id="floatingOpacityWrap" style="display:none;align-items:center;gap:4px;">
-                <input type="range" id="floatingOpacitySlider" min="45" max="100" value="100" style="width:60px;" title="Floating Monitor Opacity" />
-                <button type="button" class="btn btn-xs btn-active-cyan" id="btnDockFloating">Dock</button>
-              </div>
-            </div>
-          </div>
-
-          <div class="ref-stage-box" id="refDropZone">
-            <!-- Cut Still Canvas / Image Display -->
-            <canvas id="canvasStoryboard" style="display:block;"></canvas>
-            <img id="imgCutStill" alt="Reference Film Still" style="display:none;" />
-
-            <!-- Video Clip Elements -->
-            <canvas id="canvasStandbyFilm" style="display:none;"></canvas>
-            <video id="refVideoPlayer" playsinline style="display:none;"></video>
-            <iframe id="refYoutubeFrame" title="YouTube Reference Clip" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="display:none;border:0;"></iframe>
-          </div>
-
-          <div class="ref-caption-bar">
-            <span id="refCaptionText">Cut 01 — Reference Storyboard</span>
-            <span class="panel-badge" id="refSourceBadge">STORYBOARD</span>
-          </div>
-
-          <!-- Video Transport Bar (Always Visible & Accessible) -->
-          <div class="video-transport-bar" id="video-transport-bar">
-            <button type="button" class="btn btn-sm btn-play-primary" id="btn-vid-play" style="padding:4px 11px;font-size:12px;">▶ Play</button>
-            <button type="button" class="btn btn-xs" id="btn-vid-prevf" title="Step Back 1 Frame (24fps)">-1f</button>
-            <button type="button" class="btn btn-xs" id="btn-vid-nextf" title="Step Forward 1 Frame (24fps)">+1f</button>
-            <select id="vid-speed-select" class="studio-select" style="padding:3px 6px;font-size:10px;" title="Playback Speed">
-              <option value="1">1.0x</option>
-              <option value="0.5">0.5x</option>
-              <option value="0.25">0.25x</option>
-            </select>
-            <label class="chk-label"><input type="checkbox" id="chk-sync-cuts" checked /> Sync Cuts</label>
-            <label class="chk-label"><input type="checkbox" id="chk-loop-cut" /> Loop Cut</label>
-            <button type="button" class="btn btn-xs" id="btn-mark-in" title="Set Cut IN to Current Video Time">Mark IN</button>
-            <button type="button" class="btn btn-xs" id="btn-mark-out" title="Set Cut OUT to Current Video Time">Mark OUT</button>
-            <button type="button" class="btn btn-xs btn-active-emerald" id="btn-grab-frame" title="Capture Current Video Frame as Cut Still">📷 Grab Frame to Cut</button>
-            <button type="button" class="btn btn-xs btn-active-cyan" id="btn-auto-grab" title="Auto-Capture Stills for All Cuts from Loaded Video">🎞 Auto-Grab All Cuts</button>
-          </div>
-
-          <!-- Still & Video Loader Toolbar -->
-          <div class="still-tools-bar">
-            <button type="button" class="btn btn-xs" id="btnUploadStill">+ Upload Still</button>
-            <input type="file" id="inputUploadStill" accept="image/*" style="display:none;" />
-            <button type="button" class="btn btn-xs" id="btnToggleStillUrl">Attach Still URL</button>
-            <button type="button" class="btn btn-xs" id="btnLoadLocalVideo">Load Video File</button>
-            <input type="file" id="inputLoadVideo" accept="video/*" style="display:none;" />
-            <button type="button" class="btn btn-xs" id="btnToggleYtUrl">YouTube URL</button>
-            <a id="linkFilmGrab" href="https://film-grab.com/" target="_blank" rel="noopener noreferrer" class="btn btn-xs" style="text-decoration:none;">Find Stills (Film-Grab) ↗</a>
-            <a id="linkYoutubeSearch" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" class="btn btn-xs" style="text-decoration:none;">Find Scene on YouTube ↗</a>
-            <button type="button" class="btn btn-xs" id="btnResetStills" title="Clear Custom Saved Stills">Reset Stills</button>
-          </div>
-
-          <!-- Inline URL Popover -->
-          <div class="url-popover" id="urlPopover">
-            <input type="text" id="inputMediaUrl" class="studio-input" style="flex:1;min-width:180px;" placeholder="Paste image URL or YouTube link..." />
-            <button type="button" class="btn btn-xs btn-active-emerald" id="btnApplyMediaUrl">Apply</button>
-            <button type="button" class="btn btn-xs" id="btnCloseMediaUrl">Cancel</button>
-          </div>
-        </section>
-
-        <!-- A-Cam 3D Lens Viewfinder -->
-        <section class="panel">
-          <div class="panel-header">
-            <div class="panel-title-wrap">
-              <span class="panel-dot" style="background:#10b981;"></span>
-              <h2 class="panel-title">A-Cam 3D Lens</h2>
-              <span class="panel-badge" id="lensHudBadge">CAM A • 35mm</span>
-            </div>
-            <div class="panel-toolbar">
-              <label class="chk-label"><input type="checkbox" id="chkThirds" checked /> Thirds</label>
-              <label class="chk-label"><input type="checkbox" id="chkSafe" checked /> Safe</label>
-              <div style="display:inline-flex;align-items:center;gap:5px;margin-left:4px;">
-                <label for="aspectSelect" style="font-size:10px;font-weight:700;color:#94a3b8;">MASK:</label>
-                <select id="aspectSelect" class="studio-select" style="padding:3px 6px;font-size:10px;">
-                  <option value="2.39:1">2.39:1 (Scope)</option>
-                  <option value="1.85:1">1.85:1 (Flat)</option>
-                  <option value="1.66:1">1.66:1 (Euro Wide)</option>
-                  <option value="1.37:1">1.37:1 (Academy)</option>
-                  <option value="16:9">16:9 (HD)</option>
-                </select>
+              <div id="lensHeaderTools" style="display:none;flex-wrap:wrap;align-items:center;gap:6px;">
+                <label class="chk-label"><input type="checkbox" id="chkThirds" checked /> Thirds</label>
+                <label class="chk-label"><input type="checkbox" id="chkSafe" checked /> Safe</label>
+                <div style="display:inline-flex;align-items:center;gap:5px;">
+                  <label for="aspectSelect" style="font-size:10px;font-weight:700;color:#94a3b8;">MASK:</label>
+                  <select id="aspectSelect" class="studio-select" style="padding:3px 6px;font-size:10px;">
+                    <option value="2.39:1">2.39:1 (Scope)</option>
+                    <option value="1.85:1">1.85:1 (Flat)</option>
+                    <option value="1.66:1">1.66:1 (Euro Wide)</option>
+                    <option value="1.37:1">1.37:1 (Academy)</option>
+                    <option value="16:9">16:9 (HD)</option>
+                  </select>
+                </div>
+                <button type="button" class="btn btn-xs" id="btnEditCamera" title="Drag the viewfinder to look around, Shift-drag to move, Alt-drag to raise/lower, wheel to zoom the lens">✎ Edit Camera</button>
               </div>
             </div>
           </div>
 
-          <div class="viewport-wrap viewport-lens">
-            <canvas id="canvasLens3d" class="render-canvas"></canvas>
+          <!-- Tab: Reference Frame & Footage -->
+          <div class="monitor-tab-content" id="refTabContent">
+            <div class="ref-stage-box" id="refDropZone">
+              <!-- Cut Still Canvas / Image Display -->
+              <canvas id="canvasStoryboard" style="display:block;"></canvas>
+              <img id="imgCutStill" alt="Reference Film Still" style="display:none;" />
+
+              <!-- Video Clip Elements -->
+              <canvas id="canvasStandbyFilm" style="display:none;"></canvas>
+              <video id="refVideoPlayer" playsinline style="display:none;"></video>
+              <iframe id="refYoutubeFrame" title="YouTube Reference Clip" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="display:none;border:0;"></iframe>
+            </div>
+
+            <div class="ref-caption-bar">
+              <span id="refCaptionText">Cut 01 — Reference Storyboard</span>
+              <span class="panel-badge" id="refSourceBadge">STORYBOARD</span>
+            </div>
+
+            <!-- Video Transport Bar (Always Visible & Accessible) -->
+            <div class="video-transport-bar" id="video-transport-bar">
+              <button type="button" class="btn btn-sm btn-play-primary" id="btn-vid-play" style="padding:4px 11px;font-size:12px;">▶ Play</button>
+              <button type="button" class="btn btn-xs" id="btn-vid-prevf" title="Step Back 1 Frame (24fps)">-1f</button>
+              <button type="button" class="btn btn-xs" id="btn-vid-nextf" title="Step Forward 1 Frame (24fps)">+1f</button>
+              <select id="vid-speed-select" class="studio-select" style="padding:3px 6px;font-size:10px;" title="Playback Speed">
+                <option value="1">1.0x</option>
+                <option value="0.5">0.5x</option>
+                <option value="0.25">0.25x</option>
+              </select>
+              <label class="chk-label"><input type="checkbox" id="chk-sync-cuts" checked /> Sync Cuts</label>
+              <label class="chk-label"><input type="checkbox" id="chk-loop-cut" /> Loop Cut</label>
+              <button type="button" class="btn btn-xs" id="btn-mark-in" title="Set Cut IN to Current Video Time">Mark IN</button>
+              <button type="button" class="btn btn-xs" id="btn-mark-out" title="Set Cut OUT to Current Video Time">Mark OUT</button>
+              <button type="button" class="btn btn-xs btn-active-emerald" id="btn-grab-frame" title="Capture Current Video Frame as Cut Still">📷 Grab Frame to Cut</button>
+              <button type="button" class="btn btn-xs btn-active-cyan" id="btn-auto-grab" title="Auto-Capture Stills for All Cuts from Loaded Video">🎞 Auto-Grab All Cuts</button>
+            </div>
+
+            <!-- Still & Video Loader Toolbar -->
+            <div class="still-tools-bar">
+              <button type="button" class="btn btn-xs" id="btnUploadStill">+ Upload Still</button>
+              <input type="file" id="inputUploadStill" accept="image/*" style="display:none;" />
+              <button type="button" class="btn btn-xs" id="btnToggleStillUrl">Attach Still URL</button>
+              <button type="button" class="btn btn-xs" id="btnLoadLocalVideo">Load Video File</button>
+              <input type="file" id="inputLoadVideo" accept="video/*" style="display:none;" />
+              <button type="button" class="btn btn-xs" id="btnRemoveVideo" style="display:none;border-color:rgba(244,63,94,0.45);color:#fda4af;" title="Remove the loaded local or YouTube reference clip">Remove Video</button>
+              <button type="button" class="btn btn-xs" id="btnToggleYtUrl">YouTube URL</button>
+              <a id="linkFilmGrab" href="https://film-grab.com/" target="_blank" rel="noopener noreferrer" class="btn btn-xs" style="text-decoration:none;">Find Stills (Film-Grab) ↗</a>
+              <a id="linkYoutubeSearch" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" class="btn btn-xs" style="text-decoration:none;">Find Scene on YouTube ↗</a>
+              <button type="button" class="btn btn-xs" id="btnResetStills" title="Clear Custom Saved Stills">Reset Stills</button>
+            </div>
+
+            <!-- Inline URL Popover -->
+            <div class="url-popover" id="urlPopover">
+              <input type="text" id="inputMediaUrl" class="studio-input" style="flex:1;min-width:180px;" placeholder="Paste image URL or YouTube link..." />
+              <button type="button" class="btn btn-xs btn-active-emerald" id="btnApplyMediaUrl">Apply</button>
+              <button type="button" class="btn btn-xs" id="btnCloseMediaUrl">Cancel</button>
+            </div>
+          </div>
+
+          <!-- Tab: A-Cam 3D Lens -->
+          <div class="monitor-tab-content" id="lensTabContent" style="display:none;">
+            <div class="viewport-wrap viewport-lens viewport-lens-tab" id="lensViewportWrap">
+              <canvas id="canvasLens3d" class="render-canvas"></canvas>
+            </div>
+            <div class="ref-caption-bar" id="lensCaptionBar">
+              <span id="lensCaptionText">A-Cam live 3D view — matches the active cut and reference frame</span>
+              <span class="panel-badge" id="lensEditHintBadge">DRAG TO LOOK</span>
+            </div>
           </div>
         </section>
       </div>
@@ -1002,6 +1369,16 @@
   <script>
     (function () {
       'use strict';
+
+      // Embedded in the Pixel Staging app as the integrated Tutorial Director's Stage.
+      if (new URLSearchParams(window.location.search).get('embed') === 'director') {
+        document.body.classList.add('embed-director');
+        // The parent mirrors this canvas into its A-Cam panel. Move it out of
+        // the tutorial's hidden reference-monitor panel so every browser gives
+        // it a real layout/backing store instead of a zero-sized subtree.
+        const lensTab = document.getElementById('lensTabContent');
+        if (lensTab) document.body.appendChild(lensTab);
+      }
 
       /* ============================================================================
          1. UTILITY & TOAST HELPERS
@@ -1050,6 +1427,214 @@
         if (/^[a-zA-Z0-9_-]{11}$/.test(trimmed)) return trimmed;
         const m = trimmed.match(/(?:v=|\/embed\/|youtu\.be\/|\/shorts\/)([a-zA-Z0-9_-]{11})/);
         return m ? m[1] : null;
+      }
+
+      /* ============================================================================
+         JSON SCENE FILES — load per-example files and save/overwrite edits
+         ============================================================================ */
+      const SCENES_DIR = 'scenes';
+      const VIDEOS_DIR = 'videos';
+      const VIDEO_PROBE_EXTS = ['mp4', 'webm', 'mov', 'm4v', 'ogg'];
+      const sceneFileHandles = new Map();
+      let scenesDirectoryHandle = null;
+
+      function sceneFileName(scene) {
+        const id = String(scene && scene.id ? scene.id : 'example').trim();
+        return `${id.replace(/[^a-zA-Z0-9_-]+/g, '_')}.json`;
+      }
+
+      function sceneJsonText(scene) {
+        return JSON.stringify(scene, null, 2) + '\n';
+      }
+
+      async function writeJsonFileHandle(handle, text) {
+        const writable = await handle.createWritable();
+        await writable.write(text);
+        await writable.close();
+      }
+
+      async function loadScenesFromJsonFiles() {
+        try {
+          const indexRes = await fetch(`${SCENES_DIR}/index.json`, { cache: 'no-store' });
+          if (!indexRes.ok) return false;
+          const index = await indexRes.json();
+          const entries = Array.isArray(index) ? index : Array.isArray(index.scenes) ? index.scenes : [];
+          const loaded = [];
+
+          for (let i = 0; i < entries.length; i++) {
+            const entry = entries[i];
+            const file = typeof entry === 'string' ? entry : entry && entry.file;
+            if (!file) continue;
+            try {
+              const res = await fetch(`${SCENES_DIR}/${file}`, { cache: 'no-store' });
+              if (!res.ok) continue;
+              const data = await res.json();
+              const scene = data && data.scene ? data.scene : data;
+              if (scene && scene.id && Array.isArray(scene.cuts)) loaded.push(scene);
+            } catch (err) {
+              console.warn(`Could not load scene JSON: ${file}`, err);
+            }
+          }
+
+          if (loaded.length) {
+            state.scenes = loaded;
+            return true;
+          }
+        } catch (err) {
+          // file:// pages cannot fetch local files — embedded defaults remain available
+        }
+        return false;
+      }
+
+      async function saveSceneJson(scene) {
+        const name = sceneFileName(scene);
+        const text = sceneJsonText(scene);
+
+        if (window.showSaveFilePicker) {
+          try {
+            let handle = sceneFileHandles.get(scene.id);
+            if (!handle) {
+              handle = await window.showSaveFilePicker({
+                suggestedName: name,
+                types: [{ description: 'JSON scene', accept: { 'application/json': ['.json'] } }]
+              });
+              sceneFileHandles.set(scene.id, handle);
+            }
+            await writeJsonFileHandle(handle, text);
+            return true;
+          } catch (err) {
+            if (err && err.name === 'AbortError') return false;
+            console.warn('File System Access save failed, falling back to download.', err);
+          }
+        }
+
+        const blob = new Blob([text], { type: 'application/json' });
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(blob);
+        link.download = name;
+        link.click();
+        setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+        return true;
+      }
+
+      async function saveAllScenesJson() {
+        const scenes = state.scenes || [];
+        if (!scenes.length) return 0;
+
+        if (window.showDirectoryPicker) {
+          try {
+            if (!scenesDirectoryHandle) {
+              scenesDirectoryHandle = await window.showDirectoryPicker({ mode: 'readwrite' });
+            }
+            for (let i = 0; i < scenes.length; i++) {
+              const scene = scenes[i];
+              const handle = await scenesDirectoryHandle.getFileHandle(sceneFileName(scene), { create: true });
+              await writeJsonFileHandle(handle, sceneJsonText(scene));
+            }
+            const indexHandle = await scenesDirectoryHandle.getFileHandle('index.json', { create: true });
+            await writeJsonFileHandle(indexHandle, JSON.stringify(scenes.map(sceneFileName), null, 2) + '\n');
+            return scenes.length;
+          } catch (err) {
+            if (err && err.name === 'AbortError') return -1;
+            console.warn('Directory save failed, falling back to downloads.', err);
+          }
+        }
+
+        for (let i = 0; i < scenes.length; i++) {
+          await saveSceneJson(scenes[i]);
+          await new Promise((resolve) => setTimeout(resolve, 180));
+        }
+        return scenes.length;
+      }
+
+      /* ============================================================================
+         REFERENCE VIDEO LIBRARY — auto-load clips from /videos per example
+         ============================================================================ */
+      async function loadVideoLibrary() {
+        try {
+          const res = await fetch(`${VIDEOS_DIR}/index.json`, { cache: 'no-store' });
+          if (!res.ok) return false;
+          const data = await res.json();
+          const map = data && data.videos ? data.videos : data;
+          if (map && typeof map === 'object' && !Array.isArray(map)) {
+            state.videoLibrary = map;
+            return true;
+          }
+        } catch (err) {
+          // file:// pages cannot read the folder — playback still works for manual loads
+        }
+        return false;
+      }
+
+      function videoEntryToUrl(entry) {
+        if (!entry) return null;
+        const file = typeof entry === 'string' ? entry : entry.file;
+        if (!file) return null;
+        if (/^(https?:|blob:|data:|\/)/i.test(file)) return file;
+        return `${VIDEOS_DIR}/${encodeURIComponent(file).replace(/%2F/g, '/')}`;
+      }
+
+      async function resolveSceneVideoUrl(sceneId) {
+        const mapped = videoEntryToUrl(state.videoLibrary && state.videoLibrary[sceneId]);
+        if (mapped) return mapped;
+
+        for (let i = 0; i < VIDEO_PROBE_EXTS.length; i++) {
+          const url = `${VIDEOS_DIR}/${encodeURIComponent(sceneId)}.${VIDEO_PROBE_EXTS[i]}`;
+          try {
+            const res = await fetch(url, { method: 'HEAD', cache: 'no-store' });
+            if (!res.ok) continue;
+            const type = (res.headers.get('content-type') || '').toLowerCase();
+            if (!type.includes('text/html')) return url;
+          } catch (err) {
+            // keep probing
+          }
+        }
+        return null;
+      }
+
+      function clearLoadedVideo(opts = {}) {
+        const silent = !!opts.silent;
+        const vidEl = document.getElementById('refVideoPlayer');
+        const ytEl = document.getElementById('refYoutubeFrame');
+
+        if (vidEl) {
+          try { vidEl.pause(); } catch (err) { /* ignore */ }
+          vidEl.removeAttribute('src');
+          try { vidEl.load(); } catch (err) { /* ignore */ }
+          vidEl.style.display = 'none';
+        }
+        if (state.videoObjectUrl) {
+          try { URL.revokeObjectURL(state.videoObjectUrl); } catch (err) { /* ignore */ }
+          state.videoObjectUrl = null;
+        }
+        if (ytEl) {
+          ytEl.src = 'about:blank';
+          ytEl.style.display = 'none';
+        }
+
+        state.videoType = 'none';
+        state.videoLoaded = false;
+
+        if (!silent) {
+          state.refMode = 'still';
+          syncReferenceMonitorUI();
+          updatePlayButtonsUI();
+          showToast('Reference video removed.');
+        }
+      }
+
+      function loadLocalVideoSource(url, opts = {}) {
+        const vidEl = document.getElementById('refVideoPlayer');
+        if (!vidEl) return;
+
+        clearLoadedVideo({ silent: true });
+        vidEl.src = url;
+        state.videoType = 'local';
+        state.videoLoaded = true;
+        state.videoObjectUrl = opts.objectUrl ? url : null;
+        state.refMode = 'video';
+        syncReferenceMonitorUI();
+        if (opts.autoplay) vidEl.play().catch(() => {});
       }
 
       /* ============================================================================
@@ -1109,8 +1694,8 @@
           ],
           cameras: [
             { id: 'cam_two', label: 'CAM A (TWO-SHOT)', x: 0.0, y: 1.18, z: 2.35, yaw: 0.0, pitch: -2, lensMm: 35 },
-            { id: 'cam_ots_hb', label: 'CAM B (OTS HB)', x: -1.45, y: 1.24, z: 1.25, yaw: 1.08, pitch: -2, lensMm: 50 },
-            { id: 'cam_ots_pk', label: 'CAM C (OTS PK)', x: 1.45, y: 1.24, z: 1.25, yaw: -1.08, pitch: -2, lensMm: 50 },
+            { id: 'cam_ots_hb', label: 'CAM B (OTS HB)', x: -1.45, y: 1.24, z: 1.25, yaw: -1.09, pitch: -2, lensMm: 50 },
+            { id: 'cam_ots_pk', label: 'CAM C (OTS PK)', x: 1.45, y: 1.24, z: 1.25, yaw: 1.08, pitch: -2, lensMm: 50 },
             { id: 'cam_cross', label: 'CAM D (AXIS FLIP)', x: -1.25, y: 1.24, z: -1.35, yaw: 2.32, pitch: -2, lensMm: 50 }
           ],
           cuts: [
@@ -1227,7 +1812,7 @@
           cameras: [
             { id: 'cam_wide', label: 'CAM A (WIDE)', x: 0.0, y: 1.32, z: 2.85, yaw: 0.0, pitch: -4, lensMm: 32 },
             { id: 'cam_push', label: 'DOLLY B (PUSH)', x: 1.55, y: 1.24, z: 1.65, yaw: -0.78, pitch: -2, lensMm: 40 },
-            { id: 'cam_sol', label: 'CAM C (SOL)', x: -1.35, y: 1.22, z: 1.25, yaw: 0.88, pitch: -2, lensMm: 50 },
+            { id: 'cam_sol', label: 'CAM C (SOL)', x: -1.35, y: 1.22, z: 1.25, yaw: -0.88, pitch: -2, lensMm: 50 },
             { id: 'cam_cu', label: 'CAM D (CU)', x: 0.32, y: 1.22, z: 0.65, yaw: -0.62, pitch: -1, lensMm: 75 }
           ],
           cuts: [
@@ -1405,7 +1990,7 @@
           cameras: [
             { id: 'cam_deep', label: 'CAM A (24mm DEEP)', x: 0.85, y: 1.32, z: 3.15, yaw: -0.36, pitch: -3, lensMm: 24 },
             { id: 'cam_win', label: 'CAM B (WINDOW)', x: -0.65, y: 1.35, z: -0.55, yaw: -0.15, pitch: -4, lensMm: 35 },
-            { id: 'cam_desk', label: 'CAM C (DESK)', x: -0.55, y: 1.24, z: 2.25, yaw: 0.85, pitch: -2, lensMm: 40 }
+            { id: 'cam_desk', label: 'CAM C (DESK)', x: -0.55, y: 1.24, z: 2.25, yaw: -0.98, pitch: -4, lensMm: 40 }
           ],
           cuts: [
             {
@@ -1485,9 +2070,9 @@
           ],
           cameras: [
             { id: 'cam_low_trex', label: 'CAM A (24mm LOW)', x: 2.45, y: 0.65, z: 3.35, yaw: -0.58, pitch: 24, lensMm: 24 },
-            { id: 'cam_road', label: 'CAM B (ROAD WIDE)', x: -4.45, y: 1.45, z: 3.45, yaw: 0.78, pitch: -4, lensMm: 28 },
+            { id: 'cam_road', label: 'CAM B (ROAD WIDE)', x: -4.45, y: 1.45, z: 3.45, yaw: -0.78, pitch: -4, lensMm: 28 },
             { id: 'cam_grant', label: 'CAM C (FLARE)', x: -1.45, y: 1.25, z: 3.45, yaw: -0.82, pitch: -2, lensMm: 40 },
-            { id: 'cam_kids', label: 'CAM D (CAR 05)', x: 3.15, y: 1.28, z: 2.65, yaw: -0.85, pitch: -2, lensMm: 50 }
+            { id: 'cam_kids', label: 'CAM D (CAR 05)', x: 3.15, y: 1.28, z: 2.65, yaw: 0.85, pitch: -2, lensMm: 50 }
           ],
           cuts: [
             {
@@ -1589,7 +2174,7 @@
             { id: 'juror_12', name: 'Juror #12', pose: 'seated', style: { suit: '#3f3f46', shirt: '#ffffff', tie: '#18181b', pants: '#27272a', hair: '#27272a', skin: '#e4e4e7', glasses: true }, start: { x: 0.45, y: 0, z: 0.95, yaw: -2.9 }, end: { x: 0.45, y: 0, z: 0.95, yaw: -2.9 } }
           ],
           cameras: [
-            { id: 'cam_high', label: 'CAM A (28mm)', x: -3.35, y: 2.28, z: 2.35, yaw: 0.92, pitch: -24, lensMm: 28 },
+            { id: 'cam_high', label: 'CAM A (28mm)', x: -3.35, y: 2.28, z: 2.35, yaw: -0.92, pitch: -24, lensMm: 28 },
             { id: 'cam_eye', label: 'CAM B (50mm)', x: -2.15, y: 1.24, z: 1.65, yaw: 0.42, pitch: -2, lensMm: 50 },
             { id: 'cam_low_8', label: 'CAM C (75mm)', x: -0.15, y: 0.90, z: 0.85, yaw: 0.52, pitch: 8, lensMm: 75 },
             { id: 'cam_low_3', label: 'CAM D (95mm)', x: -0.25, y: 0.86, z: -0.55, yaw: -2.35, pitch: 10, lensMm: 95 }
@@ -1882,10 +2467,10 @@
             { id: 'singer', name: 'Copa Singer', pose: 'standing', style: { suit: '#f59e0b', shirt: '#fef3c7', pants: '#d97706', hair: '#18181b', skin: '#fed7aa' }, start: { x: 2.95, y: 0.45, z: -2.55, yaw: -0.45 }, end: { x: 2.95, y: 0.45, z: -2.55, yaw: -0.45 } }
           ],
           cameras: [
-            { id: 'cam_stead_1', label: 'STEADICAM 1', x: -4.65, y: 1.42, z: 2.85, yaw: 1.05, pitch: -3, lensMm: 28 },
-            { id: 'cam_stead_2', label: 'STEADICAM 2', x: -2.15, y: 1.42, z: 1.25, yaw: 0.98, pitch: -3, lensMm: 28 },
-            { id: 'cam_stead_3', label: 'STEADICAM 3', x: 0.35, y: 1.38, z: 0.85, yaw: 0.72, pitch: -2, lensMm: 32 },
-            { id: 'cam_vip', label: 'VIP TABLE', x: 0.55, y: 1.28, z: 1.15, yaw: 0.65, pitch: -2, lensMm: 45 }
+            { id: 'cam_stead_1', label: 'STEADICAM 1', x: -4.65, y: 1.42, z: 2.85, yaw: -1.05, pitch: -3, lensMm: 28 },
+            { id: 'cam_stead_2', label: 'STEADICAM 2', x: -2.15, y: 1.42, z: 1.25, yaw: -0.98, pitch: -3, lensMm: 28 },
+            { id: 'cam_stead_3', label: 'STEADICAM 3', x: 0.35, y: 1.38, z: 0.85, yaw: -0.55, pitch: -2, lensMm: 32 },
+            { id: 'cam_vip', label: 'VIP TABLE', x: 0.55, y: 1.28, z: 1.15, yaw: -0.58, pitch: -2, lensMm: 45 }
           ],
           cuts: [
             {
@@ -1899,7 +2484,7 @@
               duration: 4.0,
               tStart: 0.0,
               tEnd: 0.32,
-              camEnd: { x: -2.35, y: 1.42, z: 1.45, yaw: 1.02, pitch: -3, lensMm: 28 },
+              camEnd: { x: -2.35, y: 1.42, z: 1.45, yaw: -1.02, pitch: -3, lensMm: 28 },
               still: { type: 'storyboard', src: '', caption: 'Cut 01 — Phase 1: Steadicam Following Henry & Karen Through Back Corridor', sourceLabel: 'REFERENCE STORYBOARD' },
               geometry: 'Steadicam operator Larry McConkey tracks tightly behind Henry and Karen as they bypass the main line via the basement corridor.',
               cameraLens: '28mm wide prime keeps both characters in medium-full shot while capturing narrow kitchen corridor walls rushing past.',
@@ -1916,7 +2501,7 @@
               duration: 4.0,
               tStart: 0.32,
               tEnd: 0.65,
-              camEnd: { x: 0.25, y: 1.40, z: 0.75, yaw: 0.78, pitch: -2, lensMm: 28 },
+              camEnd: { x: 0.25, y: 1.40, z: 0.75, yaw: -0.95, pitch: -2, lensMm: 28 },
               still: { type: 'storyboard', src: '', caption: 'Cut 02 — Phase 2: Bursting Through Double Doors Into the Main Showroom', sourceLabel: 'REFERENCE STORYBOARD' },
               geometry: 'Camera follows seamlessly through the swinging double doors, transitioning from tight corridor framing to the expansive Copa showroom.',
               cameraLens: '28mm wide lens reveals the glowing stage, circular tables, and bustling waitstaff in one fluid spatial reveal.',
@@ -1933,7 +2518,7 @@
               duration: 4.0,
               tStart: 0.65,
               tEnd: 0.88,
-              camEnd: { x: 0.55, y: 1.30, z: 1.15, yaw: 0.65, pitch: -2, lensMm: 35 },
+              camEnd: { x: 0.55, y: 1.30, z: 1.15, yaw: -0.65, pitch: -2, lensMm: 35 },
               still: { type: 'storyboard', src: '', caption: 'Cut 03 — Phase 3: Waiters Placing a Front-Row VIP Table Before the Stage', sourceLabel: 'REFERENCE STORYBOARD' },
               geometry: 'Henry and Karen arrive directly in front of the semicircular Copa stage as the Captain places a private white-clothed table.',
               cameraLens: '32mm Steadicam arc wraps around to frame Henry, Karen, and the spotlighted stage performer in depth.',
@@ -2087,7 +2672,10 @@
         scenes: deepClone(DEFAULT_SCENES),
         sceneIndex: 0,
         cutIndex: 0,
+        activeSequenceId: null, // null = all shots, otherwise a scene.sequences id
         mode: 'tutorial', // 'tutorial' | 'sandbox'
+        monitorTab: 'ref', // 'ref' | 'lens'
+        cameraEditMode: false,
         layout: 'three', // 'three' | 'floating' | 'split'
         refMode: 'still', // 'still' | 'video'
         isPlaying: false,
@@ -2096,6 +2684,10 @@
         lastFrameTime: 0,
         videoLoaded: false,
         videoType: 'none', // 'none' | 'local' | 'youtube'
+        videoLibrary: {},
+        videoObjectUrl: null,
+        videoLoadToken: 0,
+        sceneLoadToken: 0,
         standbyTick: 0,
         orbit: {
           yaw: 0.55,
@@ -2128,6 +2720,37 @@
         if (typeof cut.duration === 'number' && cut.duration > 0.5) return cut.duration;
         const span = (cut.outSec || 0) - (cut.inSec || 0);
         return span > 0.5 ? Math.min(span, 12) : 4.0;
+      }
+
+      function getSequenceCutIndices(scene = getActiveScene()) {
+        const all = scene.cuts.map((_, index) => index);
+        if (!state.activeSequenceId) return all;
+        const sequence = Array.isArray(scene.sequences)
+          ? scene.sequences.find((entry) => entry.id === state.activeSequenceId)
+          : null;
+        if (!sequence) return all;
+        const ids = new Set(sequence.cutIds || []);
+        const indices = [];
+        scene.cuts.forEach((cut, index) => {
+          if (ids.has(cut.id)) indices.push(index);
+        });
+        return indices.length ? indices : all;
+      }
+
+      function getSequencePosition(scene = getActiveScene()) {
+        const indices = getSequenceCutIndices(scene);
+        const position = indices.indexOf(state.cutIndex);
+        return { indices, position: position === -1 ? 0 : position };
+      }
+
+      function stepSequenceCut(delta, seek = true) {
+        const scene = getActiveScene();
+        const indices = getSequenceCutIndices(scene);
+        if (!indices.length) return;
+        let position = indices.indexOf(state.cutIndex);
+        if (position === -1) position = delta > 0 ? -1 : 0;
+        const next = (position + delta + indices.length) % indices.length;
+        selectCut(indices[next], seek);
       }
 
       function getCutProgressRatio() {
@@ -2176,7 +2799,7 @@
           const r = cut.orbitArc.radius || 2.75;
           const cx = Math.sin(ang) * r;
           const cz = Math.cos(ang) * r;
-          const lookYaw = Math.atan2(-cx, -cz);
+          const lookYaw = Math.atan2(cx, cz);
           return {
             ...baseCam,
             x: cx,
@@ -2748,7 +3371,7 @@
         // Cameras
         for (let i = 0; i < scene.cameras.length; i++) {
           const c = scene.cameras[i];
-          if (excludeCameraId && c.id === excludeCameraId) continue;
+          if (excludeCameraId && (excludeCameraId === '*' || c.id === excludeCameraId)) continue;
           const isAct = c.id === activeCam.id;
           const camPose = isAct ? activeCam : c;
           const isSel = state.selectedEntity && state.selectedEntity.type === 'camera' && state.selectedEntity.id === c.id;
@@ -2817,6 +3440,10 @@
         if (!canvas) return;
         const { W, H, dpr } = resizeCanvasToDisplaySize(canvas);
         const ctx = canvas.getContext('2d');
+        // Always start from a known transform. A previous render that threw
+        // mid-frame must not leave a scaled transform that blanks later frames.
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
         ctx.save();
         ctx.scale(dpr, dpr);
 
@@ -2832,32 +3459,34 @@
         renderer3D.renderToCanvas(ctx, W, H, orbitCam, 48, scene.clearColor);
 
         // 2D Projected Labels for Actors & Cameras
-        ctx.font = '700 10px system-ui, sans-serif';
-        ctx.textAlign = 'center';
+        if (document.getElementById('chkShowLabels').checked) {
+          ctx.font = '700 10px system-ui, sans-serif';
+          ctx.textAlign = 'center';
 
-        actors.forEach((a) => {
-          const topY = a.pose === 'trex' ? 4.4 : a.pose === 'crouched' ? 0.72 : a.pose === 'seated' ? 1.58 : 1.96;
-          const sp = Mat4.projectPoint(orbitCam, a.x, topY, a.z, W, H, 48);
-          if (!sp || sp.x < 10 || sp.x > W - 10 || sp.y < 10 || sp.y > H - 10) return;
-          const tw = ctx.measureText(a.name).width + 10;
-          ctx.fillStyle = 'rgba(9, 11, 16, 0.82)';
-          ctx.fillRect(sp.x - tw * 0.5, sp.y - 13, tw, 15);
-          ctx.fillStyle = '#e2e8f0';
-          ctx.fillText(a.name, sp.x, sp.y - 2);
-        });
+          actors.forEach((a) => {
+            const topY = a.pose === 'trex' ? 4.4 : a.pose === 'crouched' ? 0.72 : a.pose === 'seated' ? 1.58 : 1.96;
+            const sp = Mat4.projectPoint(orbitCam, a.x, topY, a.z, W, H, 48);
+            if (!sp || sp.x < 10 || sp.x > W - 10 || sp.y < 10 || sp.y > H - 10) return;
+            const tw = ctx.measureText(a.name).width + 10;
+            ctx.fillStyle = 'rgba(9, 11, 16, 0.82)';
+            ctx.fillRect(sp.x - tw * 0.5, sp.y - 13, tw, 15);
+            ctx.fillStyle = '#e2e8f0';
+            ctx.fillText(a.name, sp.x, sp.y - 2);
+          });
 
-        scene.cameras.forEach((c) => {
-          const cp = c.id === activeCam.id ? activeCam : c;
-          const sp = Mat4.projectPoint(orbitCam, cp.x, cp.y + 0.35, cp.z, W, H, 48);
-          if (!sp || sp.x < 10 || sp.x > W - 10 || sp.y < 10 || sp.y > H - 10) return;
-          const isAct = c.id === activeCam.id;
-          const label = `${cp.label} (${Math.round(cp.lensMm)}mm)`;
-          const tw = ctx.measureText(label).width + 10;
-          ctx.fillStyle = isAct ? 'rgba(6, 78, 59, 0.92)' : 'rgba(15, 23, 42, 0.82)';
-          ctx.fillRect(sp.x - tw * 0.5, sp.y - 13, tw, 15);
-          ctx.fillStyle = isAct ? '#6ee7b7' : '#94a3b8';
-          ctx.fillText(label, sp.x, sp.y - 2);
-        });
+          scene.cameras.forEach((c) => {
+            const cp = c.id === activeCam.id ? activeCam : c;
+            const sp = Mat4.projectPoint(orbitCam, cp.x, cp.y + 0.35, cp.z, W, H, 48);
+            if (!sp || sp.x < 10 || sp.x > W - 10 || sp.y < 10 || sp.y > H - 10) return;
+            const isAct = c.id === activeCam.id;
+            const label = `${cp.label} (${Math.round(cp.lensMm)}mm)`;
+            const tw = ctx.measureText(label).width + 10;
+            ctx.fillStyle = isAct ? 'rgba(6, 78, 59, 0.92)' : 'rgba(15, 23, 42, 0.82)';
+            ctx.fillRect(sp.x - tw * 0.5, sp.y - 13, tw, 15);
+            ctx.fillStyle = isAct ? '#6ee7b7' : '#94a3b8';
+            ctx.fillText(label, sp.x, sp.y - 2);
+          });
+        }
 
         // Bottom HUD Hint
         ctx.textAlign = 'left';
@@ -2895,11 +3524,29 @@
         };
       }
 
-      function renderLens3DViewport() {
+      function renderLens3DViewport(force = false) {
         const canvas = document.getElementById('canvasLens3d');
-        if (!canvas) return;
-        const { W, H, dpr } = resizeCanvasToDisplaySize(canvas);
+        if (!canvas || (state.monitorTab !== 'lens' && !force)) return;
+        let { W, H, dpr } = resizeCanvasToDisplaySize(canvas);
+        // The embedded parent hides the tutorial's monitor column, so the
+        // offscreen lens canvas can report a zero-sized rect. Keep rendering
+        // a real 16:9 frame for the parent A-Cam panel to copy.
+        if (force && (W < 2 || H < 2)) {
+          W = 640;
+          H = 360;
+          dpr = Math.min(window.devicePixelRatio || 1, 2);
+          const pixelWidth = Math.round(W * dpr);
+          const pixelHeight = Math.round(H * dpr);
+          if (canvas.width !== pixelWidth || canvas.height !== pixelHeight) {
+            canvas.width = pixelWidth;
+            canvas.height = pixelHeight;
+          }
+        }
         const ctx = canvas.getContext('2d');
+        // Reset transform/backing store so a failed render cannot leave the
+        // mirrored A-Cam permanently black.
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
         ctx.save();
         ctx.scale(dpr, dpr);
 
@@ -2908,7 +3555,7 @@
         const activeCam = getActiveCameraState();
         const axisState = computeAxisState(activeCam, actors);
 
-        populateSceneGeometry(renderer3D, scene, actors, activeCam, axisState, false, false, activeCam.id);
+        populateSceneGeometry(renderer3D, scene, actors, activeCam, axisState, false, false, '*');
         const fovDeg = (2 * Math.atan(18 / (activeCam.lensMm || 35)) * 180) / Math.PI;
         renderer3D.renderToCanvas(ctx, W, H, activeCam, fovDeg, scene.clearColor);
 
@@ -2969,7 +3616,231 @@
           fy + 16
         );
 
+        ctx.textAlign = 'left';
+        ctx.fillStyle = state.cameraEditMode ? 'rgba(52, 211, 153, 0.95)' : 'rgba(148, 163, 184, 0.8)';
+        ctx.font = '600 10px ui-monospace, monospace';
+        ctx.fillText(
+          state.cameraEditMode
+            ? 'EDIT CAMERA: Drag = Look • Shift-Drag = Move • Alt-Drag = Height • Wheel = Lens'
+            : 'A-CAM 3D LENS • Same camera as the active cut & reference frame',
+          fx + 10,
+          fy + fh - 8
+        );
+
         ctx.restore();
+      }
+
+      // Parent integration: the staging app draws the lens canvas into its
+      // A-Cam panel, which avoids posting encoded frames between windows.
+      window.__pixelStagingTutorial = {
+        renderLens: () => renderLens3DViewport(true),
+        saveSceneJson: () => document.getElementById('btnSaveSceneJson')?.click(),
+        saveAllScenesJson: () => document.getElementById('btnSaveAllScenesJson')?.click(),
+        exportJson: () => document.getElementById('btnExportJson')?.click(),
+        importJson: () => document.getElementById('btnImportJson')?.click(),
+        getLensCanvas: () => document.getElementById('canvasLens3d'),
+        setThirds: (checked) => {
+          const el = document.getElementById('chkThirds');
+          if (el) el.checked = !!checked;
+          renderLens3DViewport(true);
+        },
+        setSafe: (checked) => {
+          const el = document.getElementById('chkSafe');
+          if (el) el.checked = !!checked;
+          renderLens3DViewport(true);
+        },
+        setMask: (mask) => {
+          const el = document.getElementById('aspectSelect');
+          if (el && mask) el.value = mask;
+          renderLens3DViewport(true);
+        },
+        toggleCameraEdit: () => {
+          setCameraEditMode(!state.cameraEditMode);
+          scheduleTutorialParentPost(0);
+        },
+        setCutName: (name) => {
+          const cut = getActiveCut();
+          const next = String(name || '').trim();
+          if (!cut || !next) return;
+          cut.name = next;
+          syncUIForActiveCut(false);
+        },
+        setCutCamera: (cameraId) => {
+          const scene = getActiveScene();
+          const cut = getActiveCut();
+          if (!scene || !cut || !scene.cameras.some((camera) => camera.id === cameraId)) return;
+          cut.cameraId = cameraId;
+          state.selectedEntity = { type: 'camera', id: cameraId };
+          syncUIForActiveCut(false);
+        },
+        setCutMovement: (movement) => {
+          const scene = getActiveScene();
+          const cut = getActiveCut();
+          if (!scene || !cut) return;
+          const next = String(movement || 'STATIC').toUpperCase();
+          cut.movement = next;
+
+          if (next === 'STATIC') {
+            delete cut.camEnd;
+            delete cut.orbitArc;
+          } else if (!cut.camEnd) {
+            const camera = scene.cameras.find((entry) => entry.id === cut.cameraId) || scene.cameras[0];
+            const end = {
+              x: camera.x,
+              y: camera.y,
+              z: camera.z,
+              yaw: camera.yaw,
+              pitch: camera.pitch,
+              lensMm: camera.lensMm
+            };
+            const forwardX = Math.sin(camera.yaw);
+            const forwardZ = Math.cos(camera.yaw);
+            const rightX = Math.cos(camera.yaw);
+            const rightZ = -Math.sin(camera.yaw);
+
+            if (/PUSH|IN\b/.test(next) && !/PULL/.test(next)) {
+              end.x -= forwardX * 1.1;
+              end.z -= forwardZ * 1.1;
+            } else if (/PULL|OUT\b/.test(next)) {
+              end.x += forwardX * 1.1;
+              end.z += forwardZ * 1.1;
+            } else if (/TRACK LEFT/.test(next)) {
+              end.x -= rightX * 1.2;
+              end.z -= rightZ * 1.2;
+            } else if (/TRACK RIGHT/.test(next)) {
+              end.x += rightX * 1.2;
+              end.z += rightZ * 1.2;
+            } else if (/PAN LEFT/.test(next)) {
+              end.yaw += 0.38;
+            } else if (/PAN RIGHT/.test(next)) {
+              end.yaw -= 0.38;
+            } else if (/CRANE UP|BOOM UP/.test(next)) {
+              end.y += 0.8;
+              end.pitch -= 5;
+            } else if (/CRANE DOWN|BOOM DOWN/.test(next)) {
+              end.y = Math.max(0.2, end.y - 0.8);
+              end.pitch += 5;
+            } else if (/ZOOM IN/.test(next)) {
+              end.lensMm = Math.min(250, camera.lensMm * 1.6);
+            } else if (/ZOOM OUT/.test(next)) {
+              end.lensMm = Math.max(14, camera.lensMm / 1.6);
+            } else if (/CONTRA-ZOOM/.test(next)) {
+              end.x -= forwardX * 0.9;
+              end.z -= forwardZ * 0.9;
+              end.lensMm = Math.min(250, camera.lensMm * 1.8);
+            } else if (/ORBIT/.test(next)) {
+              cut.orbitArc = {
+                startAngle: camera.yaw,
+                endAngle: camera.yaw + Math.PI * 2,
+                radius: Math.max(1.2, Math.hypot(camera.x, camera.z))
+              };
+            }
+            if (!cut.orbitArc) cut.camEnd = end;
+          }
+          syncUIForActiveCut(false);
+        },
+        setCutDuration: (seconds) => {
+          const cut = getActiveCut();
+          if (!cut) return;
+          const duration = clamp(Number(seconds) || 0, 0.5, 120);
+          cut.duration = duration;
+          cut.outSec = (cut.inSec || 0) + duration;
+          state.cutElapsed = Math.min(state.cutElapsed || 0, duration);
+          syncUIForActiveCut(false);
+        },
+        setCutLens: (lensMm) => {
+          const scene = getActiveScene();
+          const cut = getActiveCut();
+          if (!scene || !cut) return;
+          const lens = clamp(Number(lensMm) || 35, 8, 300);
+          const camera = scene.cameras.find((entry) => entry.id === cut.cameraId);
+          if (camera) camera.lensMm = lens;
+          if (cut.camEnd) cut.camEnd.lensMm = lens;
+          syncUIForActiveCut(false);
+          renderLens3DViewport(true);
+        },
+        setScene: async (sceneId) => {
+          const index = state.scenes.findIndex((scene) => scene.id === sceneId);
+          if (index >= 0) await loadSceneByIndex(index);
+        },
+        selectCut: (index) => {
+          const target = Number(index);
+          if (!Number.isFinite(target)) return;
+          selectCut(target, true);
+          scheduleTutorialParentPost(0);
+        },
+        selectActor: (actorId) => {
+          const scene = getActiveScene();
+          if (!scene || !scene.actors.some((actor) => actor.id === actorId)) return;
+          state.selectedEntity = { type: 'actor', id: actorId };
+          syncUIForActiveCut(false);
+          scheduleTutorialParentPost(0);
+        },
+        selectCamera: (cameraId) => {
+          const scene = getActiveScene();
+          if (!scene || !scene.cameras.some((camera) => camera.id === cameraId)) return;
+          const cutIndex = scene.cuts.findIndex((entry) => entry.cameraId === cameraId);
+          if (cutIndex >= 0) {
+            selectCut(cutIndex, true);
+          } else {
+            state.selectedEntity = { type: 'camera', id: cameraId };
+            syncUIForActiveCut(false);
+          }
+          scheduleTutorialParentPost(0);
+        },
+        setFilmType: (aspect) => {
+          const scene = getActiveScene();
+          if (!scene || !aspect) return;
+          scene.aspectRatio = aspect;
+          const select = document.getElementById('aspectSelect');
+          if (select) select.value = aspect;
+          syncUIForActiveCut(false);
+          renderLens3DViewport(true);
+          scheduleTutorialParentPost(0);
+        },
+        getControls: () => ({
+          thirds: document.getElementById('chkThirds')?.checked ?? true,
+          safe: document.getElementById('chkSafe')?.checked ?? true,
+          mask: document.getElementById('aspectSelect')?.value || '2.39:1',
+          cameraEditMode: state.cameraEditMode
+        })
+      };
+
+      // Parent -> iframe commands. postMessage also works when the staging app
+      // is opened from file:// and direct contentWindow access is blocked.
+      window.addEventListener('message', (event) => {
+        if (event.source !== window.parent) return;
+        const data = event.data;
+        if (!data || data.type !== 'pixelstaging:tutorial-command') return;
+        const method = window.__pixelStagingTutorial?.[data.method];
+        if (typeof method !== 'function') return;
+        try {
+          const result = method(...(Array.isArray(data.args) ? data.args : []));
+          if (result?.catch) result.catch((error) => console.error('Tutorial command failed', error));
+        } catch (error) {
+          console.error('Tutorial command failed', error);
+        }
+      });
+
+      // Fallback A-Cam feed for browsers where the parent cannot read the
+      // iframe canvas directly. The staging app displays these frames in an img.
+      let tutorialFrameTimer = null;
+      function startTutorialFrameStream() {
+        if (!isEmbeddedTutorial() || tutorialFrameTimer) return;
+        tutorialFrameTimer = setInterval(() => {
+          try {
+            renderLens3DViewport(true);
+            const canvas = document.getElementById('canvasLens3d');
+            if (!canvas?.width || !canvas?.height) return;
+            const image = canvas.toDataURL('image/jpeg', 0.72);
+            window.parent.postMessage({
+              type: 'pixelstaging:tutorial-frame',
+              payload: { image }
+            }, '*');
+          } catch (error) {
+            // Keep trying on the next tick.
+          }
+        }, 200);
       }
 
       /* ============================================================================
@@ -3250,6 +4121,165 @@
         }
       }
 
+      /* ============================================================================
+         Parent bridge — mirror the tutorial monitor into the Pixel Staging right panel
+         ============================================================================ */
+      function isEmbeddedTutorial() {
+        return window.parent && window.parent !== window &&
+          new URLSearchParams(window.location.search).get('embed') === 'director';
+      }
+
+      let tutorialParentPostTimer = null;
+      let tutorialParentPostAt = 0;
+
+      function captureTutorialReferenceImage() {
+        const scene = getActiveScene();
+        const cut = getActiveCut();
+        const stillData = getCutStillData(scene, cut);
+
+        if (state.refMode === 'still') {
+          if (stillData && stillData.src) {
+            return { image: stillData.src, caption: stillData.caption || cut.name, sourceLabel: stillData.sourceLabel || 'FILM STILL' };
+          }
+          const storyboard = document.getElementById('canvasStoryboard');
+          if (storyboard && storyboard.width > 0) {
+            try {
+              return { image: storyboard.toDataURL('image/jpeg', 0.86), caption: cut.name, sourceLabel: 'STORYBOARD' };
+            } catch (error) { /* canvas may be tainted */ }
+          }
+        }
+
+        // Video mode: use a live local-video frame, otherwise the standby slate.
+        if (state.videoType === 'local') {
+          const video = document.getElementById('refVideoPlayer');
+          if (video && video.videoWidth > 0) {
+            try {
+              const canvas = document.createElement('canvas');
+              canvas.width = video.videoWidth;
+              canvas.height = video.videoHeight;
+              canvas.getContext('2d').drawImage(video, 0, 0, canvas.width, canvas.height);
+              return { image: canvas.toDataURL('image/jpeg', 0.82), caption: `${scene.shortTitle} • ${cut.name}`, sourceLabel: 'LOCAL VIDEO' };
+            } catch (error) { /* fall through */ }
+          }
+        }
+
+        const standby = document.getElementById('canvasStandbyFilm');
+        if (standby && standby.width > 0) {
+          try {
+            return {
+              image: standby.toDataURL('image/jpeg', 0.86),
+              caption: state.videoType === 'youtube' ? `${scene.shortTitle} • ${cut.name}` : `${scene.shortTitle} — Ready for Video Clip`,
+              sourceLabel: state.videoType === 'youtube' ? 'YOUTUBE EMBED' : 'STANDBY SLATE'
+            };
+          } catch (error) { /* canvas may be tainted */ }
+        }
+        return { image: '', caption: cut.name, sourceLabel: 'NO REFERENCE' };
+      }
+
+      function postTutorialStateToParent() {
+        if (!isEmbeddedTutorial()) return;
+        const scene = getActiveScene();
+        const cut = getActiveCut();
+        const activeCam = getActiveCameraState();
+
+        // The parent panel copies the tutorial's lens canvas directly, so no
+        // image encoding or large data URL is needed for the A-Cam preview.
+        const reference = captureTutorialReferenceImage();
+
+        const isHex = (value) => typeof value === 'string' && /^#[0-9a-f]{6}$/i.test(value);
+        const uniqueHex = (values) => [...new Set(values.filter(isHex).map((value) => value.toLowerCase()))];
+        const actorColors = [];
+        scene.actors.forEach((actor) => {
+          Object.values(actor.style || {}).forEach((value) => actorColors.push(value));
+        });
+        const setColors = uniqueHex([
+          scene.skyColor,
+          scene.clearColor,
+          scene.floorColor,
+          ...(scene.props || []).map((prop) => prop.color)
+        ]);
+        const palette = {
+          name: scene.shortTitle || scene.title || scene.id,
+          groups: [
+            { name: 'Actors', colors: uniqueHex(actorColors) },
+            { name: 'Set & Sky', colors: setColors },
+            { name: 'Camera & Axis', colors: ['#10b981', '#f43f5e', '#38bdf8', '#f59e0b', '#64748b'] }
+          ].filter((group) => group.colors.length > 0)
+        };
+
+        window.parent.postMessage({
+          type: 'pixelstaging:tutorial-state',
+          payload: {
+            sceneId: scene.id,
+            sceneTitle: scene.title || scene.shortTitle,
+            mode: state.mode,
+            cutIndex: state.cutIndex,
+            cutNumber: state.cutIndex + 1,
+            cutName: cut.name,
+            reference,
+            acam: {
+              label: activeCam.label,
+              lens: activeCam.lensMm,
+              meta: `Cut ${String(state.cutIndex + 1).padStart(2, '0')} • ${cut.name}`
+            },
+            controls: window.__pixelStagingTutorial?.getControls?.() || null,
+            scene: {
+              id: scene.id,
+              title: scene.title || scene.shortTitle,
+              shortTitle: scene.shortTitle,
+              director: scene.director,
+              aspectRatio: scene.aspectRatio || '1.85:1'
+            },
+            scenes: state.scenes.map((entry) => ({ id: entry.id, title: entry.title || entry.shortTitle })),
+            cameras: scene.cameras.map((camera) => ({
+              id: camera.id,
+              label: camera.label || camera.id,
+              lens: camera.lensMm,
+              position: { x: camera.x, y: camera.y, z: camera.z }
+            })),
+            cut: {
+              id: cut.id,
+              name: cut.name,
+              cameraId: cut.cameraId,
+              movement: cut.movement || 'STATIC',
+              cameraLens: cut.cameraLens || ''
+            },
+            actors: scene.actors.map((actor) => ({
+              id: actor.id,
+              name: actor.name || actor.id,
+              pose: actor.pose || 'standing',
+              color: actor.style?.suit || actor.style?.shirt || actor.style?.dress || '#f6b6b6',
+              style: actor.style || null
+            })),
+            props: scene.props.map((prop) => ({
+              id: prop.id,
+              type: prop.type || 'prop',
+              label: prop.label || prop.name || prop.type || 'Prop',
+              color: prop.color || null
+            })),
+            cuts: scene.cuts.map((entry) => ({
+              id: entry.id,
+              name: entry.name,
+              cameraId: entry.cameraId,
+              movement: entry.movement || 'STATIC',
+              lens: entry.lensMm || entry.lens || null,
+              duration: Math.max(0.1, (entry.outSec ?? 0) - (entry.inSec ?? 0)) || 4
+            })),
+            palette
+          }
+        }, '*');
+        tutorialParentPostAt = performance.now();
+      }
+
+      function scheduleTutorialParentPost(delay = 120) {
+        if (!isEmbeddedTutorial()) return;
+        if (tutorialParentPostTimer) clearTimeout(tutorialParentPostTimer);
+        tutorialParentPostTimer = setTimeout(() => {
+          tutorialParentPostTimer = null;
+          postTutorialStateToParent();
+        }, delay);
+      }
+
       function syncReferenceMonitorUI() {
         const scene = getActiveScene();
         const cut = getActiveCut();
@@ -3264,6 +4294,11 @@
         const ytEl = document.getElementById('refYoutubeFrame');
         const capEl = document.getElementById('refCaptionText');
         const srcBadge = document.getElementById('refSourceBadge');
+        const removeVideoBtn = document.getElementById('btnRemoveVideo');
+
+        if (removeVideoBtn) {
+          removeVideoBtn.style.display = state.videoType === 'none' ? 'none' : 'inline-flex';
+        }
 
         btnStill.classList.toggle('active', state.refMode === 'still');
         btnVideo.classList.toggle('active', state.refMode === 'video');
@@ -3311,6 +4346,41 @@
             capEl.textContent = `${scene.shortTitle} — Ready for Video Clip`;
           }
         }
+
+        scheduleTutorialParentPost();
+      }
+
+      function deleteCut(idx) {
+        const scene = getActiveScene();
+        if (!scene || idx < 0 || idx >= scene.cuts.length) return;
+        if (scene.cuts.length <= 1) {
+          showToast('A scene needs at least one cut — add a new cut before deleting the last one.');
+          return;
+        }
+
+        const [removed] = scene.cuts.splice(idx, 1);
+
+        // Remove the camera created for this cut if no remaining cut uses it.
+        const camStillUsed = scene.cuts.some((c) => c.cameraId === removed.cameraId);
+        if (!camStillUsed) {
+          const camIdx = scene.cameras.findIndex((c) => c.id === removed.cameraId);
+          if (camIdx !== -1 && scene.cameras.length > 1) scene.cameras.splice(camIdx, 1);
+        }
+
+        if (state.selectedEntity && state.selectedEntity.type === 'camera' && !camStillUsed) {
+          state.selectedEntity = null;
+        }
+
+        if (idx < state.cutIndex) {
+          state.cutIndex -= 1;
+        } else if (idx === state.cutIndex) {
+          state.cutIndex = Math.min(idx, scene.cuts.length - 1);
+          state.cutElapsed = 0;
+        }
+
+        rebuildCutsStrip();
+        syncUIForActiveCut(false);
+        showToast(`Deleted cut: ${removed.name}`);
       }
 
       function rebuildCutsStrip() {
@@ -3358,6 +4428,18 @@
           tcBadge.className = 'cut-tc-badge';
           tcBadge.textContent = `${formatTimeSec(cut.inSec)}–${formatTimeSec(cut.outSec)}`;
           thumbWrap.appendChild(tcBadge);
+
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.className = 'cut-delete-btn';
+          delBtn.title = `Delete ${cut.name}`;
+          delBtn.setAttribute('aria-label', `Delete cut ${idx + 1}`);
+          delBtn.textContent = '✕';
+          delBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            deleteCut(idx);
+          });
+          thumbWrap.appendChild(delBtn);
 
           const body = document.createElement('div');
           body.className = 'cut-card-body';
@@ -3470,16 +4552,33 @@
         syncUIForActiveCut(seekVideo);
       }
 
-      function loadSceneByIndex(idx) {
+      async function loadSceneByIndex(idx) {
+        const loadToken = ++state.sceneLoadToken;
         state.sceneIndex = clamp(idx, 0, state.scenes.length - 1);
         state.cutIndex = 0;
         state.cutElapsed = 0;
         state.isPlaying = false;
+
+        // A new example must never inherit the previous example's video.
+        clearLoadedVideo({ silent: true });
+        state.refMode = 'still';
+
         const scene = getActiveScene();
+        const sceneSelectEl = document.getElementById('sceneSelect');
+        if (sceneSelectEl) sceneSelectEl.value = String(state.sceneIndex);
         document.getElementById('aspectSelect').value = scene.aspectRatio || '1.85:1';
         state.selectedEntity = { type: 'camera', id: scene.cuts[0].cameraId };
         rebuildCutsStrip();
         syncUIForActiveCut(true);
+        syncReferenceMonitorUI();
+
+        // Load this example's clip from /videos if one exists.
+        const videoUrl = await resolveSceneVideoUrl(scene.id);
+        if (loadToken !== state.sceneLoadToken) return;
+        if (videoUrl) {
+          loadLocalVideoSource(videoUrl, { autoplay: false });
+          syncUIForActiveCut(true);
+        }
       }
 
       function togglePlayPause() {
@@ -3695,11 +4794,20 @@
         });
 
         // Mode Switcher
+        function syncSequenceBarMode() {
+          const bar = document.getElementById('sequenceBar');
+          const dialog = document.getElementById('sequenceDialog');
+          const show = state.mode === 'sandbox';
+          if (bar) bar.style.display = show ? 'flex' : 'none';
+          if (!show && dialog) dialog.style.display = 'none';
+        }
+
         document.getElementById('btnModeTutorial').addEventListener('click', () => {
           state.mode = 'tutorial';
           document.getElementById('btnModeTutorial').classList.add('active');
           document.getElementById('btnModeSandbox').classList.remove('active');
           syncUIForActiveCut(false);
+          syncSequenceBarMode();
         });
         document.getElementById('btnModeSandbox').addEventListener('click', () => {
           state.mode = 'sandbox';
@@ -3707,6 +4815,7 @@
           document.getElementById('btnModeSandbox').classList.add('active');
           document.getElementById('btnModeTutorial').classList.remove('active');
           syncUIForActiveCut(false);
+          syncSequenceBarMode();
           showToast('Sandbox 3D Mode: Click & drag actors or cameras on the 3D floor.');
         });
 
@@ -3720,9 +4829,9 @@
           root.classList.remove('layout-three', 'layout-split', 'layout-floating');
           root.classList.add(`layout-${mode}`);
 
-          document.getElementById('btnLayoutThree').classList.toggle('active', mode === 'three');
-          document.getElementById('btnLayoutFloating').classList.toggle('active', mode === 'floating');
-          document.getElementById('btnLayoutSplit').classList.toggle('active', mode === 'split');
+          document.getElementById('btnLayoutThree')?.classList.toggle('active', mode === 'three');
+          document.getElementById('btnLayoutFloating')?.classList.toggle('active', mode === 'floating');
+          document.getElementById('btnLayoutSplit')?.classList.toggle('active', mode === 'split');
 
           if (mode === 'floating') {
             refPanel.classList.add('is-floating');
@@ -3737,9 +4846,9 @@
           }
         }
 
-        document.getElementById('btnLayoutThree').addEventListener('click', () => setWorkspaceLayout('three'));
-        document.getElementById('btnLayoutFloating').addEventListener('click', () => setWorkspaceLayout('floating'));
-        document.getElementById('btnLayoutSplit').addEventListener('click', () => setWorkspaceLayout('split'));
+        document.getElementById('btnLayoutThree')?.addEventListener('click', () => setWorkspaceLayout('three'));
+        document.getElementById('btnLayoutFloating')?.addEventListener('click', () => setWorkspaceLayout('floating'));
+        document.getElementById('btnLayoutSplit')?.addEventListener('click', () => setWorkspaceLayout('split'));
         document.getElementById('btnDockFloating').addEventListener('click', () => setWorkspaceLayout('three'));
         document.getElementById('floatingOpacitySlider').addEventListener('input', (e) => {
           document.getElementById('refMonitorPanel').style.opacity = String(Number(e.target.value) / 100);
@@ -3789,7 +4898,9 @@
           updateSequenceReadoutUI();
         });
 
-        // Global Keyboard Shortcuts (Spacebar Play/Pause, Left/Right Cut Step)
+      syncSequenceBarMode();
+
+      // Global Keyboard Shortcuts (Spacebar Play/Pause, Left/Right Cut Step)
         window.addEventListener('keydown', (e) => {
           const tag = document.activeElement && document.activeElement.tagName;
           if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
@@ -3983,6 +5094,141 @@
           showToast('Added new custom cut to timeline!');
         });
 
+        // Combined Reference / A-Cam Lens tabs
+        function setMonitorTab(tab) {
+          state.monitorTab = tab === 'lens' ? 'lens' : 'ref';
+          const isRef = state.monitorTab === 'ref';
+          document.getElementById('refTabContent').style.display = isRef ? 'flex' : 'none';
+          document.getElementById('lensTabContent').style.display = isRef ? 'none' : 'flex';
+          document.getElementById('refHeaderTools').style.display = isRef ? 'flex' : 'none';
+          document.getElementById('lensHeaderTools').style.display = isRef ? 'none' : 'flex';
+          document.getElementById('lensHudBadge').style.display = isRef ? 'none' : 'inline-flex';
+          document.getElementById('monitorPanelDot').style.background = isRef ? '#f43f5e' : '#10b981';
+
+          const btnRef = document.getElementById('btnTabRef');
+          const btnLens = document.getElementById('btnTabLens');
+          btnRef.classList.toggle('active', isRef);
+          btnLens.classList.toggle('active', !isRef);
+          btnRef.setAttribute('aria-selected', String(isRef));
+          btnLens.setAttribute('aria-selected', String(!isRef));
+
+          if (!isRef) requestAnimationFrame(() => renderLens3DViewport());
+        }
+
+        document.getElementById('btnTabRef').addEventListener('click', () => setMonitorTab('ref'));
+        document.getElementById('btnTabLens').addEventListener('click', () => setMonitorTab('lens'));
+
+        // Camera Edit Mode (direct manipulation of the active cut camera)
+        function getEditableCamera() {
+          const scene = getActiveScene();
+          const cut = getActiveCut();
+          return scene.cameras.find((c) => c.id === cut.cameraId) || scene.cameras[0] || null;
+        }
+
+        function setCameraEditMode(enabled) {
+          state.cameraEditMode = !!enabled;
+          const btn = document.getElementById('btnEditCamera');
+          const wrap = document.getElementById('lensViewportWrap');
+          const hint = document.getElementById('lensEditHintBadge');
+          btn.classList.toggle('active', state.cameraEditMode);
+          btn.classList.toggle('btn-active-emerald', state.cameraEditMode);
+          wrap.classList.toggle('is-editing', state.cameraEditMode);
+          hint.textContent = state.cameraEditMode ? 'EDIT MODE • DRAG TO LOOK' : 'DRAG TO LOOK';
+
+          if (!state.cameraEditMode) {
+            syncUIForActiveCut(false);
+            return;
+          }
+
+          const cut = getActiveCut();
+          const cam = getEditableCamera();
+          const pose = getActiveCameraState();
+
+          // Bake the currently displayed pose into the cut's base camera so
+          // direct edits don't jump when an animated move is in progress.
+          if (cam) {
+            cam.x = pose.x;
+            cam.y = pose.y;
+            cam.z = pose.z;
+            cam.yaw = pose.yaw;
+            cam.pitch = pose.pitch;
+            cam.lensMm = pose.lensMm;
+          }
+          if (cut.orbitArc || cut.camEnd) {
+            delete cut.orbitArc;
+            delete cut.camEnd;
+            showToast('Camera motion converted to an editable static pose.');
+          }
+
+          state.mode = 'sandbox';
+          state.isPlaying = false;
+          document.getElementById('btnModeSandbox').classList.add('active');
+          document.getElementById('btnModeTutorial').classList.remove('active');
+          if (cam) state.selectedEntity = { type: 'camera', id: cam.id };
+          setMonitorTab('lens');
+          syncUIForActiveCut(false);
+          showToast('Camera Edit: drag to look • Shift-drag to move • Alt-drag height • wheel to zoom lens.');
+        }
+
+        document.getElementById('btnEditCamera').addEventListener('click', () => {
+          setCameraEditMode(!state.cameraEditMode);
+        });
+
+        // A-Cam viewfinder direct manipulation
+        const lensCanvas = document.getElementById('canvasLens3d');
+        let lensDrag = null;
+        lensCanvas.addEventListener('contextmenu', (e) => e.preventDefault());
+        lensCanvas.addEventListener('pointerdown', (e) => {
+          if (!state.cameraEditMode) return;
+          e.preventDefault();
+          lensCanvas.setPointerCapture(e.pointerId);
+          lensDrag = { x: e.clientX, y: e.clientY, mode: e.altKey ? 'height' : (e.shiftKey || e.button === 2) ? 'move' : 'look' };
+        });
+        lensCanvas.addEventListener('pointermove', (e) => {
+          if (!lensDrag || !state.cameraEditMode) return;
+          const cam = getEditableCamera();
+          if (!cam) return;
+          const dx = e.clientX - lensDrag.x;
+          const dy = e.clientY - lensDrag.y;
+          lensDrag.x = e.clientX;
+          lensDrag.y = e.clientY;
+
+          if (lensDrag.mode === 'height') {
+            cam.y = clamp(cam.y - dy * 0.012, 0.2, 6);
+          } else if (lensDrag.mode === 'move') {
+            const speed = e.shiftKey ? 0.018 : 0.012;
+            const fwdX = -Math.sin(cam.yaw);
+            const fwdZ = -Math.cos(cam.yaw);
+            const rightX = Math.cos(cam.yaw);
+            const rightZ = -Math.sin(cam.yaw);
+            cam.x += (rightX * dx - fwdX * dy) * speed;
+            cam.z += (rightZ * dx - fwdZ * dy) * speed;
+          } else {
+            cam.yaw -= dx * 0.006;
+            cam.pitch = clamp(cam.pitch - dy * 0.12, -60, 60);
+          }
+
+          const cut = getActiveCut();
+          if (cut.orbitArc || cut.camEnd) {
+            delete cut.orbitArc;
+            delete cut.camEnd;
+          }
+          state.selectedEntity = { type: 'camera', id: cam.id };
+          syncUIForActiveCut(false);
+        });
+        const endLensDrag = () => { lensDrag = null; };
+        lensCanvas.addEventListener('pointerup', endLensDrag);
+        lensCanvas.addEventListener('pointercancel', endLensDrag);
+
+        lensCanvas.addEventListener('wheel', (e) => {
+          if (!state.cameraEditMode) return;
+          e.preventDefault();
+          const cam = getEditableCamera();
+          if (!cam) return;
+          cam.lensMm = clamp(cam.lensMm - e.deltaY * 0.05, 8, 200);
+          syncUIForActiveCut(false);
+        }, { passive: false });
+
         // Reference Mode Switcher (Cut Still vs Video Clip)
         document.getElementById('btnRefModeStill').addEventListener('click', () => {
           state.refMode = 'still';
@@ -4110,13 +5356,14 @@
           const file = e.target.files && e.target.files[0];
           if (file) {
             const url = URL.createObjectURL(file);
-            vidEl.src = url;
-            state.videoType = 'local';
-            state.refMode = 'video';
-            syncReferenceMonitorUI();
+            loadLocalVideoSource(url, { objectUrl: true });
             showToast(`Loaded local video: ${file.name}`);
           }
           e.target.value = '';
+        });
+
+        document.getElementById('btnRemoveVideo').addEventListener('click', () => {
+          clearLoadedVideo();
         });
 
         let urlTargetMode = 'still';
@@ -4151,6 +5398,7 @@
               return;
             }
             const ytFrame = document.getElementById('refYoutubeFrame');
+            clearLoadedVideo({ silent: true });
             ytFrame.src = `https://www.youtube.com/embed/${ytId}?rel=0&modestbranding=1`;
             state.videoType = 'youtube';
             state.refMode = 'video';
@@ -4184,10 +5432,7 @@
           if (file.type.startsWith('image/')) {
             attachImageFileToCut(file, state.cutIndex);
           } else if (file.type.startsWith('video/')) {
-            vidEl.src = URL.createObjectURL(file);
-            state.videoType = 'local';
-            state.refMode = 'video';
-            syncReferenceMonitorUI();
+            loadLocalVideoSource(URL.createObjectURL(file), { objectUrl: true });
             showToast(`Loaded video: ${file.name}`);
           }
         });
@@ -4208,6 +5453,17 @@
         });
 
         // JSON Export / Import
+        document.getElementById('btnSaveSceneJson').addEventListener('click', async () => {
+          const scene = getActiveScene();
+          const saved = await saveSceneJson(scene);
+          if (saved) showToast(`Saved example JSON: ${sceneFileName(scene)}`);
+        });
+
+        document.getElementById('btnSaveAllScenesJson').addEventListener('click', async () => {
+          const count = await saveAllScenesJson();
+          if (count > 0) showToast(`Saved ${count} example JSON file${count === 1 ? '' : 's'} + index.json`);
+        });
+
         document.getElementById('btnExportJson').addEventListener('click', () => {
           const payload = {
             exportedAt: new Date().toISOString(),
@@ -4293,9 +5549,31 @@
         requestAnimationFrame(mainAnimationLoop);
       }
 
-      window.addEventListener('DOMContentLoaded', () => {
+      window.addEventListener('DOMContentLoaded', async () => {
+        await loadScenesFromJsonFiles();
+        await loadVideoLibrary();
         initEvents();
-        loadSceneByIndex(0);
+
+        // Allow the main Pixel Staging app to deep-link a tutorial example.
+        const params = new URLSearchParams(window.location.search);
+        const requestedScene = params.get('scene');
+        let startIndex = 0;
+        if (requestedScene) {
+          const found = state.scenes.findIndex((scene) => scene.id === requestedScene);
+          if (found !== -1) startIndex = found;
+        }
+        await loadSceneByIndex(startIndex);
+
+        if (params.get('tab') === 'lens') {
+          document.getElementById('btnTabLens').click();
+        }
+        const requestedCut = parseInt(params.get('cut') || '1', 10);
+        if (requestedCut > 1) {
+          const card = document.querySelectorAll('.cut-card')[requestedCut - 1];
+          if (card) card.click();
+        }
+
+        startTutorialFrameStream();
         requestAnimationFrame(mainAnimationLoop);
       });
     })();

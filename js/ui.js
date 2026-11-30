@@ -206,9 +206,13 @@ export class UI {
                 this.showNotification('Scene saved to browser!', 'success');
             }
         });
-        document.getElementById('btn-export').addEventListener('click', () => {
+        const openExport = () => {
+            const tutorialGroup = document.getElementById('export-tutorial-group');
+            const tutorialActive = !!this.app.tutorialExamples?.activeId;
+            if (tutorialGroup) tutorialGroup.style.display = tutorialActive ? 'flex' : 'none';
             document.getElementById('export-modal')?.classList.add('open');
-        });
+        };
+        document.getElementById('btn-export').addEventListener('click', openExport);
 
         const closeExport = () => document.getElementById('export-modal')?.classList.remove('open');
         document.getElementById('export-modal-close')?.addEventListener('click', closeExport);
@@ -232,6 +236,22 @@ export class UI {
         document.getElementById('export-scene-glb')?.addEventListener('click', async () => {
             closeExport();
             await this.app.fileManager.saveSceneGLB();
+        });
+        document.getElementById('export-tutorial-save')?.addEventListener('click', () => {
+            this.app.tutorialExamples?.saveTutorialExample?.();
+            closeExport();
+        });
+        document.getElementById('export-tutorial-save-all')?.addEventListener('click', () => {
+            this.app.tutorialExamples?.saveAllTutorialExamples?.();
+            closeExport();
+        });
+        document.getElementById('export-tutorial-json')?.addEventListener('click', () => {
+            this.app.tutorialExamples?.exportTutorialJson?.();
+            closeExport();
+        });
+        document.getElementById('export-tutorial-import')?.addEventListener('click', () => {
+            this.app.tutorialExamples?.importTutorialJson?.();
+            closeExport();
         });
         document.getElementById('btn-load').addEventListener('click', () => {
             document.getElementById('file-input').click();
@@ -1349,6 +1369,11 @@ export class UI {
 
         container.innerHTML = '';
 
+        if (this._tutorialScenePayload && this.app.tutorialExamples?.activeId) {
+            this.renderTutorialHierarchy(container, this._tutorialScenePayload);
+            return;
+        }
+
         if (!this.app.layerManager) return;
 
         // Use layer manager to render into the new hierarchy container
@@ -1356,6 +1381,474 @@ export class UI {
         this.app.layerManager.container = container;
         this.app.layerManager.render();
         this.app.layerManager.container = originalContainer;
+
+        this.renderHierarchyCameras(container);
+    }
+
+    renderHierarchyCameras(container) {
+        const rigs = this.app.staging?.cameras?.rigs || [];
+        if (!rigs.length) return;
+
+        const label = document.createElement('div');
+        label.className = 'hierarchy-section-label';
+        label.textContent = 'CAMERAS';
+        container.appendChild(label);
+
+        for (const rig of rigs) {
+            const row = document.createElement('div');
+            row.className = 'layer-item camera-layer-item';
+            row.dataset.rigId = rig.id;
+
+            const icon = document.createElement('i');
+            icon.className = 'fas fa-video layer-icon';
+            icon.style.color = `#${Number(rig.color || 0x00d9ff).toString(16).padStart(6, '0')}`;
+
+            const nameInput = document.createElement('input');
+            nameInput.type = 'text';
+            nameInput.className = 'layer-name';
+            nameInput.value = rig.name || 'Camera';
+            nameInput.title = 'Rename camera';
+            const saveName = () => {
+                const next = nameInput.value.trim();
+                if (!next) {
+                    nameInput.value = rig.name;
+                    return;
+                }
+                rig.name = next;
+                rig.group.name = `Camera ${next}`;
+                this.app.staging?.cameras?.refreshUI?.();
+                this.app.staging?.shotManager?.refreshUI?.();
+                if (this._cameraPropertiesRigId === rig.id) this.showCameraProperties(rig);
+            };
+            nameInput.addEventListener('change', saveName);
+            nameInput.addEventListener('click', (event) => event.stopPropagation());
+            nameInput.addEventListener('keydown', (event) => {
+                if (event.key === 'Enter') nameInput.blur();
+            });
+
+            const actions = document.createElement('div');
+            actions.className = 'layer-actions';
+            const meta = document.createElement('span');
+            meta.className = 'camera-layer-meta';
+            meta.textContent = `${Math.round(rig.lens?.focalLength ?? 35)}mm`;
+            actions.appendChild(meta);
+
+            row.append(icon, nameInput, actions);
+            row.addEventListener('click', (event) => {
+                if (event.target.closest('input')) return;
+                this.showCameraProperties(rig);
+            });
+            container.appendChild(row);
+        }
+    }
+
+    renderTutorialHierarchy(container, payload) {
+        const addSection = (title) => {
+            const label = document.createElement('div');
+            label.className = 'hierarchy-section-label';
+            label.textContent = title;
+            container.appendChild(label);
+        };
+
+        const addRow = (iconClass, label, meta = '', color = null) => {
+            const row = document.createElement('div');
+            row.className = 'layer-item tutorial-hierarchy-item';
+            const icon = document.createElement('i');
+            icon.className = `fas ${iconClass} layer-icon`;
+            if (color) icon.style.color = color;
+            const name = document.createElement('span');
+            name.className = 'tutorial-hierarchy-name';
+            name.textContent = label;
+            const info = document.createElement('span');
+            info.className = 'camera-layer-meta';
+            info.textContent = meta;
+            row.append(icon, name, info);
+            container.appendChild(row);
+        };
+
+        addSection('SCENE OBJECTS');
+        for (const prop of payload.props || []) {
+            const label = String(prop.type || 'Prop').replace(/_/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
+            addRow('fa-cube', label);
+        }
+        for (const actor of payload.actors || []) {
+            addRow('fa-user', actor.name || actor.id, actor.pose || '');
+        }
+
+        if (payload.cameras?.length) {
+            addSection('CAMERAS');
+            for (const camera of payload.cameras) {
+                const lens = camera.lens ? `${Math.round(camera.lens)}mm` : '';
+                addRow('fa-video', camera.label || camera.id, lens, '#00d9ff');
+            }
+        }
+    }
+
+    renderTutorialShotDesigner(payload) {
+        const list = document.getElementById('sd-tutorial-shots');
+        const section = document.getElementById('section-shot-designer');
+        if (!list || !section) return;
+
+        if (!payload?.cuts?.length) {
+            section.classList.remove('tutorial-shots-active');
+            list.style.display = 'none';
+            list.innerHTML = '';
+            return;
+        }
+
+        section.classList.add('tutorial-shots-active');
+        list.style.display = 'block';
+        list.innerHTML = '';
+
+        const sandbox = payload.mode === 'sandbox';
+
+        const heading = document.createElement('div');
+        heading.className = 'sd-tutorial-heading';
+        const title = document.createElement('div');
+        title.className = 'shot-designer-label';
+        title.textContent = 'Tutorial Shots';
+        const count = document.createElement('span');
+        count.className = 'sd-tutorial-count';
+        count.textContent = sandbox ? 'SANDBOX EDITABLE' : 'CLICK TO EDIT';
+        heading.append(title, count);
+        list.appendChild(heading);
+
+        payload.cuts.forEach((cut, index) => {
+            const camera = (payload.cameras || []).find((entry) => entry.id === cut.cameraId);
+            const wrap = document.createElement('div');
+            wrap.className = 'sd-tutorial-shot-wrap';
+
+            const card = document.createElement('button');
+            card.type = 'button';
+            card.className = 'sd-tutorial-shot' + (index === payload.cutIndex ? ' active' : '');
+            card.dataset.cutIndex = String(index);
+
+            const number = document.createElement('span');
+            number.className = 'sd-tutorial-shot-num';
+            number.textContent = String(index + 1).padStart(2, '0');
+
+            const copy = document.createElement('span');
+            copy.className = 'sd-tutorial-shot-copy';
+            const name = document.createElement('b');
+            name.textContent = cut.name || `Cut ${index + 1}`;
+            const meta = document.createElement('small');
+            const lens = cut.lens || camera?.lens;
+            meta.textContent = [
+                camera?.label || cut.cameraId || 'Camera',
+                lens ? `${Math.round(lens)}mm` : null,
+                `${Number(cut.duration || 4).toFixed(1)}s`,
+                cut.movement || 'STATIC'
+            ].filter(Boolean).join(' • ');
+            copy.append(name, meta);
+
+            card.append(number, copy);
+            card.addEventListener('click', () => {
+                this.app.tutorialExamples?.selectTutorialCut?.(index);
+            });
+            wrap.appendChild(card);
+
+            if (index === payload.cutIndex) {
+                wrap.appendChild(this.buildTutorialShotEditor(cut, payload, camera));
+            }
+
+            list.appendChild(wrap);
+        });
+
+        if (!sandbox) {
+            const hint = document.createElement('div');
+            hint.className = 'sd-tutorial-hint';
+            hint.textContent = 'Shot changes apply live. Open Sandbox 3D in the tutorial to drag actors or cameras around the set.';
+            list.appendChild(hint);
+        }
+    }
+
+    buildTutorialShotEditor(cut, payload, camera) {
+        const editor = document.createElement('div');
+        editor.className = 'sd-tutorial-editor';
+
+        const makeField = (labelText, control) => {
+            const row = document.createElement('label');
+            row.className = 'sd-tutorial-field';
+            const label = document.createElement('span');
+            label.textContent = labelText;
+            row.append(label, control);
+            return row;
+        };
+
+        const nameInput = document.createElement('input');
+        nameInput.type = 'text';
+        nameInput.className = 'sd-tutorial-input';
+        nameInput.value = cut.name || '';
+        nameInput.placeholder = 'Shot name';
+        nameInput.addEventListener('change', () => {
+            this.app.tutorialExamples?.setShotName?.(nameInput.value);
+        });
+        editor.appendChild(makeField('Shot name', nameInput));
+
+        const cameraSelect = document.createElement('select');
+        cameraSelect.className = 'sd-tutorial-input';
+        for (const entry of payload.cameras || []) {
+            const option = document.createElement('option');
+            option.value = entry.id;
+            option.textContent = entry.label || entry.id;
+            cameraSelect.appendChild(option);
+        }
+        cameraSelect.value = cut.cameraId;
+        cameraSelect.addEventListener('change', () => {
+            this.app.tutorialExamples?.setShotCamera?.(cameraSelect.value);
+        });
+        editor.appendChild(makeField('Camera', cameraSelect));
+
+        const movements = [
+            'STATIC',
+            'DOLLY PUSH-IN',
+            'DOLLY PULL-OUT',
+            'TRACK LEFT',
+            'TRACK RIGHT',
+            'PAN LEFT',
+            'PAN RIGHT',
+            'CRANE UP',
+            'CRANE DOWN',
+            'ZOOM IN',
+            'ZOOM OUT',
+            'CONTRA-ZOOM',
+            '360° ORBIT',
+            'STEADICAM'
+        ];
+        if (cut.movement && !movements.includes(cut.movement)) movements.unshift(cut.movement);
+        const movementSelect = document.createElement('select');
+        movementSelect.className = 'sd-tutorial-input';
+        for (const movement of movements) {
+            const option = document.createElement('option');
+            option.value = movement;
+            option.textContent = movement;
+            movementSelect.appendChild(option);
+        }
+        movementSelect.value = cut.movement || 'STATIC';
+        movementSelect.addEventListener('change', () => {
+            this.app.tutorialExamples?.setShotMovement?.(movementSelect.value);
+        });
+        editor.appendChild(makeField('Camera move', movementSelect));
+
+        const durationValue = Number(cut.duration || 4);
+        const durationInput = document.createElement('input');
+        durationInput.type = 'range';
+        durationInput.className = 'sd-tutorial-range';
+        durationInput.min = '0.5';
+        durationInput.max = '60';
+        durationInput.step = '0.5';
+        durationInput.value = String(durationValue);
+        const durationReadout = document.createElement('span');
+        durationReadout.className = 'sd-tutorial-value';
+        durationReadout.textContent = `${durationValue.toFixed(1)}s`;
+        const durationWrap = document.createElement('span');
+        durationWrap.className = 'sd-tutorial-range-wrap';
+        durationWrap.append(durationInput, durationReadout);
+        durationInput.addEventListener('input', () => {
+            durationReadout.textContent = `${Number(durationInput.value).toFixed(1)}s`;
+        });
+        durationInput.addEventListener('change', () => {
+            this.app.tutorialExamples?.setShotDuration?.(Number(durationInput.value));
+        });
+        editor.appendChild(makeField('Length', durationWrap));
+
+        const lensValue = Math.round(cut.lens || camera?.lens || 35);
+        const lensInput = document.createElement('input');
+        lensInput.type = 'range';
+        lensInput.className = 'sd-tutorial-range';
+        lensInput.min = '8';
+        lensInput.max = '250';
+        lensInput.step = '1';
+        lensInput.value = String(lensValue);
+        const lensReadout = document.createElement('span');
+        lensReadout.className = 'sd-tutorial-value';
+        lensReadout.textContent = `${lensValue}mm`;
+        const lensWrap = document.createElement('span');
+        lensWrap.className = 'sd-tutorial-range-wrap';
+        lensWrap.append(lensInput, lensReadout);
+        lensInput.addEventListener('input', () => {
+            lensReadout.textContent = `${Math.round(Number(lensInput.value))}mm`;
+        });
+        lensInput.addEventListener('change', () => {
+            this.app.tutorialExamples?.setShotLens?.(Number(lensInput.value));
+        });
+        editor.appendChild(makeField('Lens', lensWrap));
+
+        const editCameraBtn = document.createElement('button');
+        editCameraBtn.type = 'button';
+        editCameraBtn.className = 'sd-tutorial-input sd-tutorial-action';
+        editCameraBtn.textContent = 'Edit Camera Pose';
+        editCameraBtn.addEventListener('click', () => {
+            this.app.tutorialExamples?.editTutorialCamera?.();
+        });
+        editor.appendChild(makeField('Camera pose', editCameraBtn));
+
+        const note = document.createElement('div');
+        note.className = 'sd-tutorial-editor-note';
+        note.textContent = 'Changes update the tutorial live. Use Save Example JSON to keep them.';
+        editor.appendChild(note);
+
+        return editor;
+    }
+
+    renderTutorialSceneSettings(payload) {
+        const content = document.getElementById('scene-content');
+        const summary = document.getElementById('tutorial-scene-summary');
+        if (!content || !summary) return;
+
+        if (!payload) {
+            content.classList.remove('tutorial-scene-active');
+            summary.style.display = 'none';
+            summary.innerHTML = '';
+            return;
+        }
+
+        content.classList.add('tutorial-scene-active');
+        summary.style.display = 'block';
+        summary.innerHTML = '';
+
+        const card = document.createElement('div');
+        card.className = 'tutorial-scene-card';
+
+        const badge = document.createElement('div');
+        badge.className = 'tutorial-scene-badge';
+        badge.textContent = 'TUTORIAL SCENE';
+
+        const title = document.createElement('h3');
+        title.textContent = payload.scene.title || payload.scene.shortTitle || payload.scene.id;
+
+        const meta = document.createElement('div');
+        meta.className = 'tutorial-scene-meta';
+        meta.textContent = `${payload.scene.director || 'Tutorial example'} · ${payload.scene.aspectRatio || '1.85:1'}`;
+
+        const stats = document.createElement('div');
+        stats.className = 'tutorial-scene-stats';
+        stats.innerHTML = `
+            <span><b>${payload.actors?.length || 0}</b> actors</span>
+            <span><b>${payload.props?.length || 0}</b> props</span>
+            <span><b>${payload.cameras?.length || 0}</b> cameras</span>
+            <span><b>${payload.cuts?.length || 0}</b> cuts</span>
+        `;
+
+        const cameraList = document.createElement('div');
+        cameraList.className = 'tutorial-scene-cameras';
+        for (const camera of payload.cameras || []) {
+            const row = document.createElement('div');
+            const label = document.createElement('span');
+            label.textContent = camera.label || camera.id;
+            const lens = document.createElement('code');
+            lens.textContent = camera.lens ? `${Math.round(camera.lens)}mm` : '';
+            row.append(label, lens);
+            cameraList.appendChild(row);
+        }
+
+        card.append(badge, title, meta, stats, cameraList);
+        summary.appendChild(card);
+    }
+
+    showCameraProperties(rig) {
+        if (!rig) return;
+        this._cameraPropertiesRigId = rig.id;
+        document.querySelector('.right-tab[data-right-tab="object-properties"]')?.click();
+        const content = this.propsContent;
+        if (!content) return;
+        content.innerHTML = '';
+
+        const header = document.createElement('div');
+        header.className = 'property-group property-name-group';
+        const nameInput = document.createElement('input');
+        nameInput.type = 'text';
+        nameInput.className = 'property-name-input';
+        nameInput.value = rig.name || 'Camera';
+        nameInput.title = 'Edit camera name';
+        nameInput.addEventListener('change', () => {
+            const next = nameInput.value.trim();
+            if (!next) {
+                nameInput.value = rig.name;
+                return;
+            }
+            rig.name = next;
+            rig.group.name = `Camera ${next}`;
+            this.app.staging?.cameras?.refreshUI?.();
+            this.app.staging?.shotManager?.refreshUI?.();
+            this.renderHierarchyPanel();
+        });
+        nameInput.addEventListener('keydown', (event) => {
+            if (event.key === 'Enter') nameInput.blur();
+        });
+        header.appendChild(nameInput);
+        content.appendChild(header);
+
+        const group = document.createElement('div');
+        group.className = 'property-group';
+        const title = document.createElement('div');
+        title.className = 'property-label';
+        title.textContent = 'Camera Properties';
+        group.appendChild(title);
+
+        const makeRow = (label, control) => {
+            const row = document.createElement('label');
+            row.className = 'camera-props-row';
+            const span = document.createElement('span');
+            span.textContent = label;
+            row.append(span, control);
+            group.appendChild(row);
+        };
+
+        const lens = document.createElement('select');
+        lens.className = 'camera-preset-select';
+        lens.innerHTML = [12, 16, 24, 35, 50, 85, 135].map(value =>
+            `<option value="${value}"${value === rig.lens.focalLength ? ' selected' : ''}>${value}mm</option>`
+        ).join('');
+        lens.onchange = () => {
+            this.app.staging.cameras.setLens(rig, parseFloat(lens.value), null);
+            this.showCameraProperties(rig);
+        };
+        makeRow('Lens', lens);
+
+        const sensor = document.createElement('select');
+        sensor.className = 'camera-preset-select';
+        sensor.innerHTML = Object.entries({ fullFrame: 'Full Frame', super35: 'Super 35', mft: 'MFT' })
+            .map(([value, label]) => `<option value="${value}"${value === rig.lens.sensor ? ' selected' : ''}>${label}</option>`).join('');
+        sensor.onchange = () => {
+            this.app.staging.cameras.setLens(rig, null, sensor.value);
+            this.showCameraProperties(rig);
+        };
+        makeRow('Sensor', sensor);
+
+        const aspect = document.createElement('select');
+        aspect.className = 'camera-preset-select';
+        aspect.innerHTML = Object.keys({ '16:9': 1, '2.39:1': 1, '1.85:1': 1, '4:3': 1, '1:1': 1 })
+            .map(value => `<option value="${value}"${value === rig.aspect ? ' selected' : ''}>${value}</option>`).join('');
+        aspect.onchange = () => {
+            this.app.staging.cameras.setAspect(rig, aspect.value);
+            this.showCameraProperties(rig);
+        };
+        makeRow('Aspect', aspect);
+
+        if (!rig.isDefault) {
+            const actions = document.createElement('div');
+            actions.className = 'camera-props-actions';
+            const remove = document.createElement('button');
+            remove.type = 'button';
+            remove.className = 'btn sm';
+            remove.textContent = 'Delete';
+            remove.onclick = () => {
+                this.app.staging.cameras.removeRig(rig.id);
+                this._cameraPropertiesRigId = null;
+                this.renderPropertiesPanel(this.app.selectedObject);
+                this.renderHierarchyPanel();
+            };
+            actions.appendChild(remove);
+            group.appendChild(actions);
+        }
+
+        const meta = document.createElement('div');
+        meta.className = 'tutorial-shot-property-info';
+        meta.textContent = `${rig.isDefault ? 'Default camera' : 'Scene camera'} · ${Math.round(rig.lens.focalLength)}mm ${rig.lens.sensor} · ${rig.aspect}`;
+        group.appendChild(meta);
+
+        content.appendChild(group);
     }
 
     generateMaterialPreview(colorHex, metalness = 0.2, roughness = 0.3, opacity = 1, clearcoat = 0, transmission = 0, sheen = 0, alpha = 1, size = 96, layers = null) {
@@ -1781,17 +2274,21 @@ export class UI {
         // Handle new tab structure
         const colorsContent = document.getElementById('asset-colors');
         const modelsContent = document.getElementById('asset-models');
+        const camerasContent = document.getElementById('asset-cameras');
         const assetsList = document.getElementById('assets-list');
 
         // Show/hide appropriate content
         if (colorsContent) colorsContent.style.display = tab === 'colors' ? 'flex' : 'none';
         if (modelsContent) modelsContent.style.display = tab === 'models' ? 'flex' : 'none';
+        if (camerasContent) camerasContent.style.display = tab === 'cameras' ? 'flex' : 'none';
         if (assetsList) assetsList.style.display = 'none'; // Hide old assets list
 
         if (tab === 'colors') {
             this.renderPalette();
         } else if (tab === 'models') {
             this.renderSceneModelAssets();
+        } else if (tab === 'cameras') {
+            this.renderCameraAssets();
         }
     }
 
@@ -1968,15 +2465,26 @@ export class UI {
 
     applySceneView(view) {
         this.exitPreviewForEditorNavigation();
+
+        if (view === 'reset' || view === 'home') {
+            this.applyCameraNudge('home');
+            return;
+        }
+
         const camera = this.app.camera;
         const target = this.app.orbit?.target || new THREE.Vector3(0, 1.5, 0);
         const distance = Math.max(1, camera.position.distanceTo(target));
         const offset = new THREE.Vector3();
+
         if (view === 'front') offset.set(0, 0, distance);
         else if (view === 'side') offset.set(distance, 0, 0);
         else if (view === 'back') offset.set(0, 0, -distance);
         else if (view === 'top') offset.set(0, distance, 0.001);
-        else return;
+        else if (view === 'iso') offset.set(distance * 0.62, distance * 0.68, distance * 0.72);
+        else if (view === 'eye') offset.set(distance * 0.82, 1.65 - target.y, distance * 0.82);
+        else if (view === 'reverse') {
+            offset.copy(camera.position).sub(target).applyAxisAngle(new THREE.Vector3(0, 1, 0), Math.PI);
+        } else return;
 
         camera.up.set(0, 1, 0);
         if (view === 'top') camera.up.set(0, 0, -1);
@@ -1989,9 +2497,201 @@ export class UI {
         }
     }
 
+    renderCameraAssets() {
+        const container = document.getElementById('scene-camera-assets');
+        if (!container) return;
+        if (this._tutorialScenePayload && this.app.tutorialExamples?.activeId) {
+            this.renderTutorialCameraAssets(container, this._tutorialScenePayload);
+            return;
+        }
+        const rigs = this.app.staging?.cameras?.rigs || [];
+        if (!rigs.length) {
+            container.innerHTML = '<div class="scene-model-empty">No cameras in the scene yet.</div>';
+            return;
+        }
+
+        container.innerHTML = '';
+        for (const rig of rigs) {
+            const card = document.createElement('div');
+            card.className = 'scene-model-card scene-camera-card';
+            card.dataset.cameraId = rig.id;
+
+            const head = document.createElement('div');
+            head.className = 'scene-model-card-head';
+            const icon = document.createElement('i');
+            icon.className = 'fas fa-video';
+            const copy = document.createElement('span');
+            const name = document.createElement('b');
+            name.textContent = rig.name || 'Camera';
+            const meta = document.createElement('small');
+            const lens = Math.round(rig.lens?.focalLength ?? 35);
+            meta.textContent = `${lens}mm • ${rig.aspect || '16:9'}${rig.isDefault ? ' • default' : ''}`;
+            copy.append(name, meta);
+            head.append(icon, copy);
+
+            const row = document.createElement('div');
+            row.className = 'scene-model-card-colour';
+            const swatch = document.createElement('span');
+            swatch.className = 'scene-camera-swatch';
+            const hex = `#${Number(rig.color || 0x00d9ff).toString(16).padStart(6, '0')}`;
+            swatch.style.background = hex;
+            const code = document.createElement('code');
+            code.textContent = rig.isDefault ? 'DEFAULT' : hex.toUpperCase();
+            const select = document.createElement('button');
+            select.type = 'button';
+            select.textContent = 'Select';
+            select.addEventListener('click', () => this.selectCameraAsset(rig));
+            row.append(swatch, code, select);
+
+            card.append(head, row);
+            card.addEventListener('click', (event) => {
+                if (event.target.closest('button, input')) return;
+                this.selectCameraAsset(rig);
+            });
+            container.appendChild(card);
+        }
+    }
+
+    renderTutorialCameraAssets(container, payload) {
+        const cameras = payload?.cameras || [];
+        if (!cameras.length) {
+            container.innerHTML = '<div class="scene-model-empty">No cameras in this tutorial scene.</div>';
+            return;
+        }
+
+        container.innerHTML = '';
+        for (const camera of cameras) {
+            const card = document.createElement('div');
+            card.className = 'scene-model-card scene-camera-card';
+            card.dataset.cameraId = camera.id;
+
+            const head = document.createElement('div');
+            head.className = 'scene-model-card-head';
+            const icon = document.createElement('i');
+            icon.className = 'fas fa-video';
+            const copy = document.createElement('span');
+            const name = document.createElement('b');
+            name.textContent = camera.label || camera.id;
+            const meta = document.createElement('small');
+            const shotCount = (payload.cuts || []).filter((cut) => cut.cameraId === camera.id).length;
+            meta.textContent = `${Math.round(camera.lens || 35)}mm • ${shotCount} shot${shotCount === 1 ? '' : 's'}`;
+            copy.append(name, meta);
+            head.append(icon, copy);
+
+            const row = document.createElement('div');
+            row.className = 'scene-model-card-colour';
+            const swatch = document.createElement('span');
+            swatch.className = 'scene-camera-swatch';
+            swatch.style.background = '#38bdf8';
+            const code = document.createElement('code');
+            code.textContent = 'TUTORIAL';
+            const select = document.createElement('button');
+            select.type = 'button';
+            select.textContent = 'Select';
+            select.addEventListener('click', () => {
+                this.app.tutorialExamples?.selectTutorialCamera?.(camera.id);
+            });
+            row.append(swatch, code, select);
+
+            card.append(head, row);
+            card.addEventListener('click', (event) => {
+                if (event.target.closest('button, input')) return;
+                this.app.tutorialExamples?.selectTutorialCamera?.(camera.id);
+            });
+            container.appendChild(card);
+        }
+    }
+
+    selectCameraAsset(rig) {
+        if (!rig) return;
+        this.showCameraProperties(rig);
+    }
+
+    renderTutorialModelAssets(container, payload) {
+        const actors = payload?.actors || [];
+        const props = payload?.props || [];
+        if (!actors.length && !props.length) {
+            container.innerHTML = '<div class="scene-model-empty">No set pieces or actors in this tutorial scene.</div>';
+            return;
+        }
+
+        container.innerHTML = '';
+
+        const addCard = ({ iconClass, name, metaText, colour, codeText, onSelect, clickable }) => {
+            const card = document.createElement('div');
+            card.className = 'scene-model-card';
+
+            const head = document.createElement('div');
+            head.className = 'scene-model-card-head';
+            const icon = document.createElement('i');
+            icon.className = iconClass;
+            const copy = document.createElement('span');
+            const nameEl = document.createElement('b');
+            nameEl.textContent = name;
+            const meta = document.createElement('small');
+            meta.textContent = metaText;
+            copy.append(nameEl, meta);
+            head.append(icon, copy);
+
+            const row = document.createElement('div');
+            row.className = 'scene-model-card-colour';
+            const swatch = document.createElement('span');
+            swatch.className = 'scene-camera-swatch';
+            swatch.style.background = colour || '#64748b';
+            const code = document.createElement('code');
+            code.textContent = codeText;
+            row.append(swatch, code);
+
+            if (onSelect) {
+                const select = document.createElement('button');
+                select.type = 'button';
+                select.textContent = 'Select';
+                select.addEventListener('click', onSelect);
+                row.appendChild(select);
+            }
+
+            card.append(head, row);
+            if (clickable && onSelect) {
+                card.addEventListener('click', (event) => {
+                    if (event.target.closest('button, input')) return;
+                    onSelect();
+                });
+            }
+            container.appendChild(card);
+        };
+
+        for (const actor of actors) {
+            addCard({
+                iconClass: 'fas fa-user',
+                name: actor.name || actor.id,
+                metaText: `Actor • ${actor.pose || 'standing'}`,
+                colour: actor.color,
+                codeText: String(actor.color || 'ACTOR').toUpperCase(),
+                onSelect: () => this.app.tutorialExamples?.selectTutorialActor?.(actor.id),
+                clickable: true
+            });
+        }
+
+        for (const prop of props) {
+            addCard({
+                iconClass: 'fas fa-cube',
+                name: prop.label || prop.type || prop.id,
+                metaText: `Set prop • ${prop.type || 'prop'}`,
+                colour: prop.color || '#64748b',
+                codeText: prop.color ? String(prop.color).toUpperCase() : 'PROP',
+                onSelect: null,
+                clickable: false
+            });
+        }
+    }
+
     renderSceneModelAssets() {
         const container = document.getElementById('scene-model-assets');
         if (!container) return;
+        if (this._tutorialScenePayload && this.app.tutorialExamples?.activeId) {
+            this.renderTutorialModelAssets(container, this._tutorialScenePayload);
+            return;
+        }
 
         const objects = this.app.getAllObjects ? this.app.getAllObjects() : this.app.objects;
         const seenObjects = new Set();
@@ -2324,6 +3024,53 @@ export class UI {
         });
     }
 
+    getCameraTypePresets() {
+        return {
+            wide: {
+                name: 'Wide',
+                position: new THREE.Vector3(11, 4.2, 15),
+                target: new THREE.Vector3(0, 1.2, 0),
+                lens: 24,
+                aspect: '2.39:1'
+            },
+            twoShot: {
+                name: 'Two-Shot',
+                position: new THREE.Vector3(8, 2.6, 11),
+                target: new THREE.Vector3(0, 1.25, 0),
+                lens: 35,
+                aspect: '1.85:1'
+            },
+            medium: {
+                name: 'Medium',
+                position: new THREE.Vector3(5.5, 2.1, 7.5),
+                target: new THREE.Vector3(0, 1.35, 0),
+                lens: 50,
+                aspect: '1.85:1'
+            },
+            ots: {
+                name: 'OTS',
+                position: new THREE.Vector3(3.2, 1.85, 4.4),
+                target: new THREE.Vector3(0, 1.4, 0),
+                lens: 50,
+                aspect: '1.85:1'
+            },
+            closeUp: {
+                name: 'Close-Up',
+                position: new THREE.Vector3(2.1, 1.65, 2.9),
+                target: new THREE.Vector3(0, 1.45, 0),
+                lens: 85,
+                aspect: '2.39:1'
+            },
+            pov: {
+                name: 'POV',
+                position: new THREE.Vector3(0, 1.68, 2.6),
+                target: new THREE.Vector3(0, 1.38, -4),
+                lens: 24,
+                aspect: '1.85:1'
+            }
+        };
+    }
+
     setupCameraTab() {
         // Initialize camera rig controls in the right panel
         const cameras = this.app.staging?.cameras;
@@ -2364,7 +3111,17 @@ export class UI {
         if (addBtn && !addBtn.dataset.wired) {
             addBtn.dataset.wired = 'true';
             addBtn.addEventListener('click', () => {
-                const rig = cameras.addRig();
+                const presetId = document.getElementById('camera-rig-preset')?.value || 'custom';
+                const presets = this.getCameraTypePresets();
+                const preset = presets[presetId];
+                const rig = preset
+                    ? cameras.addRig(preset.name, preset.position, {
+                        target: preset.target,
+                        lens: { focalLength: preset.lens, sensor: 'super35' },
+                        aspect: preset.aspect
+                    })
+                    : cameras.addRig();
+                if (rig) rig.presetType = preset ? presetId : 'custom';
                 this._openCameraRigId = rig?.id || null;
                 this.refreshCameraRigList();
             });
@@ -2413,6 +3170,24 @@ export class UI {
 
         // Refresh camera rig list
         this.refreshCameraRigList();
+    }
+
+    refreshShotDesignerCameraOptions() {
+        const cameras = this.app.staging?.cameras;
+        const select = document.getElementById('sd-camera-select');
+        if (!cameras || !select) return;
+        const current = select.value;
+        select.innerHTML = '<option value="">-- Select Camera --</option>';
+        cameras.rigs.forEach((rig) => {
+            const option = document.createElement('option');
+            option.value = rig.id;
+            option.textContent = rig.isDefault ? 'Default Camera' : `Cam ${rig.name}`;
+            select.appendChild(option);
+        });
+        const shot = this.app.staging?.shotManager?.selectedShot;
+        select.value = cameras.get(current)
+            ? current
+            : (shot?.cameraId || cameras.defaultRig?.id || '');
     }
 
     refreshCameraRigList() {
@@ -2549,6 +3324,11 @@ export class UI {
 
             listDiv.appendChild(item);
         });
+
+        this.refreshShotDesignerCameraOptions();
+        if (document.getElementById('sd-shots-list') && this._shotDesignerOpenIndex != null) {
+            this.renderShotDesignerList();
+        }
     }
 
     // =============================================
@@ -2563,8 +3343,6 @@ export class UI {
         const sensorSelect = document.getElementById('floating-camera-sensor');
         const aspectSelect = document.getElementById('floating-camera-aspect');
         const closeBtn = document.getElementById('floating-camera-close');
-        const viewBtn = document.getElementById('floating-camera-view');
-        const frameBtn = document.getElementById('floating-camera-frame');
         const deleteBtn = document.getElementById('floating-camera-delete');
 
         // Populate lens presets
@@ -2619,24 +3397,6 @@ export class UI {
             };
         }
 
-        // View through camera
-        if (viewBtn) {
-            viewBtn.onclick = () => {
-                cameras.viewingRigId = cameras.selectedRig?.id || null;
-                if (this.app.orbit) this.app.orbit.enabled = !cameras.viewingRigId;
-                this.refreshCameraRigList();
-                this.updateFloatingCameraControls(cameras.selectedRig);
-            };
-        }
-
-        // Frame camera from view
-        if (frameBtn) {
-            frameBtn.onclick = () => {
-                cameras.frameCameraFromView();
-                this.refreshCameraRigList();
-            };
-        }
-
         // Delete camera
         if (deleteBtn) {
             deleteBtn.onclick = () => {
@@ -2668,7 +3428,6 @@ export class UI {
         const lensSelect = document.getElementById('floating-camera-lens');
         const sensorSelect = document.getElementById('floating-camera-sensor');
         const aspectSelect = document.getElementById('floating-camera-aspect');
-        const viewBtn = document.getElementById('floating-camera-view');
 
         if (!rig) return;
 
@@ -2680,11 +3439,6 @@ export class UI {
         }
         if (aspectSelect && document.activeElement !== aspectSelect) {
             aspectSelect.value = rig.aspect;
-        }
-        if (viewBtn) {
-            const isViewing = this.app.staging.cameras.viewingRigId === rig.id;
-            viewBtn.textContent = isViewing ? 'Exit View' : 'View';
-            viewBtn.classList.toggle('active', isViewing);
         }
     }
 
@@ -2703,13 +3457,7 @@ export class UI {
         if (!shotManager || !cameras || !cameraSelect || !shotsList) return;
         if (details) details.style.display = 'none';
 
-        cameraSelect.innerHTML = '<option value="">-- Select Camera --</option>';
-        cameras.rigs.forEach(rig => {
-            const option = document.createElement('option');
-            option.value = rig.id;
-            option.textContent = rig.isDefault ? 'Default Camera' : `Cam ${rig.name}`;
-            cameraSelect.appendChild(option);
-        });
+        this.refreshShotDesignerCameraOptions();
         cameraSelect.value = shotManager.selectedShot?.cameraId || cameras.defaultRig?.id || '';
 
         const addBtn = document.getElementById('sd-add-shot');
@@ -2855,6 +3603,40 @@ export class UI {
         cameraSelect.innerHTML = cameras.rigs.map(cam => `<option value="${cam.id}"${cam.id === shot.cameraId ? ' selected' : ''}>${cam.isDefault ? 'Default Camera' : `Cam ${cam.name}`}</option>`).join('');
         cameraSelect.onchange = () => { shot.cameraId = cameraSelect.value; this.renderShotDesignerList(); };
 
+        const activeRig = cameras.get(shot.cameraId);
+        const cameraTypeSelect = document.createElement('select');
+        cameraTypeSelect.className = 'shot-designer-select';
+        cameraTypeSelect.innerHTML = [
+            ['custom', 'Custom / Current'],
+            ['wide', 'Wide / Establishing'],
+            ['twoShot', 'Two-Shot'],
+            ['medium', 'Medium Single'],
+            ['ots', 'Over-the-Shoulder'],
+            ['closeUp', 'Close-Up'],
+            ['pov', 'POV']
+        ].map(([value, label]) => `<option value="${value}"${(activeRig?.presetType || 'custom') === value ? ' selected' : ''}>${label}</option>`).join('');
+        cameraTypeSelect.onchange = () => {
+            const type = cameraTypeSelect.value;
+            const rig = cameras.get(shot.cameraId);
+            if (!rig) return;
+            if (type === 'custom') {
+                rig.presetType = 'custom';
+                this.renderShotDesignerList();
+                return;
+            }
+            const preset = this.getCameraTypePresets()[type];
+            if (!preset) return;
+            rig.group.position.copy(preset.position);
+            cameras.aimAt(rig, preset.target);
+            cameras.setLens(rig, preset.lens, 'super35');
+            cameras.setAspect(rig, preset.aspect);
+            rig.presetType = type;
+            cameras.refreshUI?.();
+            shotManager.refreshUI?.();
+            this.renderShotDesignerList();
+            this.showNotification?.(`Camera type applied: ${preset.name}`, 'success');
+        };
+
         const moveSelect = document.createElement('select');
         moveSelect.className = 'shot-designer-select';
         moveSelect.innerHTML = shotManager.getMoveOptions(shot.move);
@@ -2881,6 +3663,7 @@ export class UI {
 
         body.append(
             row('Camera', cameraSelect),
+            row('Camera type', cameraTypeSelect),
             row('Camera move', moveSelect),
             durationRow,
             row('Speed', speedWrap)
@@ -3253,6 +4036,10 @@ export class UI {
     renderPalette() {
         const container = document.getElementById('palette-container');
         if (!container) return;
+        if (this._tutorialPalette && this.app.tutorialExamples?.activeId) {
+            this.renderTutorialPalette(container, this._tutorialPalette);
+            return;
+        }
         this.ensurePaletteGroups();
         container.innerHTML = '';
 
@@ -3365,6 +4152,43 @@ export class UI {
                 colorsContainer.appendChild(swatch);
             });
 
+            groupContainer.appendChild(colorsContainer);
+            container.appendChild(groupContainer);
+        });
+    }
+
+    renderTutorialPalette(container, palette) {
+        container.innerHTML = '';
+        const groups = palette?.groups?.length
+            ? palette.groups
+            : [{ name: palette?.name || 'Tutorial', colors: [] }];
+
+        groups.forEach((group, groupIndex) => {
+            const groupContainer = document.createElement('div');
+            groupContainer.className = `palette-group${groupIndex === 0 ? ' active-palette' : ''}`;
+
+            const header = document.createElement('div');
+            header.className = 'palette-group-header';
+            header.innerHTML = `
+                <span class="palette-group-toggle">▼</span>
+                <span class="palette-group-name">${group.name}</span>
+                ${groupIndex === 0 ? '<span class="palette-active-badge">Tutorial</span>' : ''}
+            `;
+            groupContainer.appendChild(header);
+
+            const colorsContainer = document.createElement('div');
+            colorsContainer.className = 'palette-group-colors';
+            for (const color of group.colors || []) {
+                const swatch = document.createElement('div');
+                swatch.className = 'swatch';
+                swatch.style.backgroundColor = color;
+                swatch.title = `${color} — click to apply`;
+                swatch.addEventListener('click', (event) => {
+                    event.stopPropagation();
+                    this.setPaletteColor(color);
+                });
+                colorsContainer.appendChild(swatch);
+            }
             groupContainer.appendChild(colorsContainer);
             container.appendChild(groupContainer);
         });
@@ -5787,7 +6611,142 @@ export class UI {
         return wrap;
     }
 
+    showTutorialShotProperties(payload) {
+        if (!this.app.tutorialExamples?.activeId || !payload?.cut || !payload?.scene) return;
+        const key = `${payload.scene.id}:${payload.cutIndex}`;
+        if (this._lastTutorialCutKey !== key) {
+            this._lastTutorialCutKey = key;
+            // Selecting a shot from the Shot Designer should keep that panel
+            // open so its inline editor stays visible.
+            const activeTab = document.querySelector('.right-tab.active')?.dataset.rightTab;
+            if (activeTab !== 'shot-designer') {
+                document.querySelector('.right-tab[data-right-tab="object-properties"]')?.click();
+            }
+        }
+        this._tutorialShotPayload = payload;
+        this._tutorialScenePayload = payload;
+        this._tutorialPalette = payload.palette || null;
+        this.renderTutorialShotProperties(payload);
+        this.renderTutorialShotDesigner(payload);
+        this.renderTutorialSceneSettings(payload);
+        this.renderSceneModelAssets();
+        this.renderCameraAssets();
+        this.renderHierarchyPanel();
+        this.renderPalette();
+    }
+
+    clearTutorialShotProperties() {
+        this._tutorialShotPayload = null;
+        this._tutorialScenePayload = null;
+        this._tutorialPalette = null;
+        this._lastTutorialCutKey = null;
+        this.renderTutorialShotDesigner(null);
+        this.renderTutorialSceneSettings(null);
+        this.renderSceneModelAssets();
+        this.renderCameraAssets();
+        this.renderPalette();
+        this.renderHierarchyPanel();
+        if (this.propsContent) this.renderPropertiesPanel(this.app.selectedObject);
+    }
+
+    renderTutorialShotProperties(payload) {
+        const content = this.propsContent;
+        if (!content) return;
+        content.innerHTML = '';
+
+        const header = document.createElement('div');
+        header.className = 'property-group property-name-group';
+        const nameInput = document.createElement('input');
+        nameInput.type = 'text';
+        nameInput.className = 'property-name-input';
+        nameInput.value = payload.cut.name || '';
+        nameInput.placeholder = 'Shot name';
+        nameInput.title = 'Edit this shot name';
+        nameInput.addEventListener('change', () => {
+            const next = nameInput.value.trim();
+            if (next) this.app.tutorialExamples?.setShotName?.(next);
+        });
+        nameInput.addEventListener('keydown', (event) => {
+            if (event.key === 'Enter') {
+                event.preventDefault();
+                nameInput.blur();
+            }
+        });
+        header.appendChild(nameInput);
+        content.appendChild(header);
+
+        const group = document.createElement('div');
+        group.className = 'property-group';
+        const groupTitle = document.createElement('div');
+        groupTitle.className = 'property-label';
+        groupTitle.textContent = 'Shot Properties';
+        group.appendChild(groupTitle);
+
+        const makeRow = (label, control) => {
+            const row = document.createElement('div');
+            row.className = 'tutorial-shot-property-row';
+            const span = document.createElement('span');
+            span.textContent = label;
+            row.append(span, control);
+            group.appendChild(row);
+        };
+
+        const sceneSelect = document.createElement('select');
+        sceneSelect.className = 'tutorial-shot-property-select';
+        for (const scene of payload.scenes || []) {
+            const option = document.createElement('option');
+            option.value = scene.id;
+            option.textContent = scene.title || scene.id;
+            option.selected = scene.id === payload.scene.id;
+            sceneSelect.appendChild(option);
+        }
+        sceneSelect.addEventListener('change', () => {
+            this.app.tutorialExamples?.setShotScene?.(sceneSelect.value);
+        });
+        makeRow('Scene', sceneSelect);
+
+        const cameraSelect = document.createElement('select');
+        cameraSelect.className = 'tutorial-shot-property-select';
+        for (const camera of payload.cameras || []) {
+            const option = document.createElement('option');
+            option.value = camera.id;
+            option.textContent = `${camera.label || camera.id}${camera.lens ? ` · ${Math.round(camera.lens)}mm` : ''}`;
+            option.selected = camera.id === payload.cut.cameraId;
+            cameraSelect.appendChild(option);
+        }
+        cameraSelect.addEventListener('change', () => {
+            this.app.tutorialExamples?.setShotCamera?.(cameraSelect.value);
+        });
+        makeRow('Camera', cameraSelect);
+
+        const filmSelect = document.createElement('select');
+        filmSelect.className = 'tutorial-shot-property-select';
+        for (const aspect of ['2.39:1', '1.85:1', '1.66:1', '1.37:1', '16:9']) {
+            const option = document.createElement('option');
+            option.value = aspect;
+            option.textContent = aspect;
+            option.selected = aspect === payload.scene.aspectRatio;
+            filmSelect.appendChild(option);
+        }
+        filmSelect.addEventListener('change', () => {
+            this.app.tutorialExamples?.setShotFilmType?.(filmSelect.value);
+        });
+        makeRow('Film type', filmSelect);
+
+        const info = document.createElement('div');
+        info.className = 'tutorial-shot-property-info';
+        info.textContent = `Cut ${String((payload.cutIndex ?? 0) + 1).padStart(2, '0')} · ${payload.cut.movement || 'STATIC'}${payload.cut.cameraLens ? ` · ${payload.cut.cameraLens}` : ''}`;
+        group.appendChild(info);
+
+        content.appendChild(group);
+    }
+
     renderPropertiesPanel(selectedObject) {
+        this._cameraPropertiesRigId = null;
+        if (this._tutorialShotPayload && this.app.tutorialExamples?.activeId) {
+            this.renderTutorialShotProperties(this._tutorialShotPayload);
+            return;
+        }
         this.propsContent.innerHTML = '';
 
         if (!selectedObject) {
@@ -5838,10 +6797,46 @@ export class UI {
             }
         }
 
-        // Header
+        // Header — the selected object's label is editable here.
+        const labelTarget = isCharacter ? characterModel : obj;
+        const canEditLabel = !isFigurePart && (isCharacter ? obj === characterModel : true);
         const header = document.createElement('div');
-        header.className = 'property-group';
-        header.innerHTML = `<div style="font-weight:bold; color:var(--accent-primary); border-bottom:1px solid #333; padding-bottom:5px;">${title}</div>`;
+        header.className = 'property-group property-name-group';
+
+        if (canEditLabel) {
+            const nameInput = document.createElement('input');
+            nameInput.type = 'text';
+            nameInput.className = 'property-name-input';
+            nameInput.value = labelTarget.userData.name || (isCharacter ? title : labelTarget.name || title);
+            nameInput.placeholder = 'Object label';
+            nameInput.title = 'Edit this object\'s label';
+            nameInput.setAttribute('aria-label', 'Object label');
+
+            const applyName = () => {
+                const next = nameInput.value.trim();
+                if (!next) {
+                    nameInput.value = labelTarget.userData.name || labelTarget.name || title;
+                    return;
+                }
+                labelTarget.userData.name = next;
+                if (labelTarget === obj || isCharacter) obj.name = next;
+                this.renderHierarchyPanel();
+            };
+
+            nameInput.addEventListener('change', applyName);
+            nameInput.addEventListener('keydown', (event) => {
+                if (event.key === 'Enter') {
+                    event.preventDefault();
+                    nameInput.blur();
+                }
+            });
+            header.appendChild(nameInput);
+        } else {
+            const heading = document.createElement('div');
+            heading.className = 'property-object-title';
+            heading.textContent = title;
+            header.appendChild(heading);
+        }
         this.propsContent.appendChild(header);
 
         // JOINT CONTROLS
@@ -6664,34 +7659,6 @@ export class UI {
         btnRow.className = 'input-row';
         btnRow.style.gap = '8px';
         btnRow.style.marginTop = '8px';
-
-        const viewBtn = document.createElement('button');
-        viewBtn.className = 'btn primary';
-        viewBtn.style.flex = '1';
-        viewBtn.style.fontSize = '0.75rem';
-        viewBtn.textContent = this.app.staging.cameras.viewingRigId === rig.id ? 'Exit View' : 'View Through';
-        viewBtn.onclick = () => {
-            if (this.app.staging.cameras.viewingRigId === rig.id) {
-                this.app.staging.cameras.cycleViewThrough(); // Exit to layout
-            } else {
-                this.app.staging.cameras.viewingRigId = rig.id;
-                if (this.app.orbit) this.app.orbit.enabled = false;
-                this.app.ui?.showNotification(`Viewing through Camera ${rig.name}`, 'info');
-            }
-            this.renderPropertiesPanel(this.app.selectedObject);
-        };
-        btnRow.appendChild(viewBtn);
-
-        const frameBtn = document.createElement('button');
-        frameBtn.className = 'btn';
-        frameBtn.style.flex = '1';
-        frameBtn.style.fontSize = '0.75rem';
-        frameBtn.textContent = 'Frame from View';
-        frameBtn.onclick = () => {
-            this.app.staging.cameras.setFromCurrentView(rig);
-            this.app.ui?.showNotification(`Camera ${rig.name} framed from current view`, 'success');
-        };
-        btnRow.appendChild(frameBtn);
 
         const deleteBtn = document.createElement('button');
         deleteBtn.className = 'btn';

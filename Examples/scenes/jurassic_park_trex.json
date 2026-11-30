@@ -1,0 +1,258 @@
+{
+  "id": "jurassic_park_trex",
+  "title": "Jurassic Park (1993) — T-Rex Paddock (Scale, Sightlines & Geography)",
+  "shortTitle": "Isla Nublar T-Rex Paddock — 1993",
+  "director": "Steven Spielberg • DP Dean Cundey",
+  "filmGrabQuery": "Jurassic Park",
+  "youtubeSearchQuery": "Jurassic Park 1993 T Rex breakout flare scene",
+  "aspectRatio": "1.85:1",
+  "floorTheme": "paddock_road",
+  "skyColor": "#0f172a",
+  "clearColor": "#06090f",
+  "axis": {
+    "actorA": "grant",
+    "actorB": "trex",
+    "validSide": 1
+  },
+  "props": [
+    {
+      "id": "jp_fence",
+      "type": "paddock_fence",
+      "x": 0,
+      "y": 0,
+      "z": -1.2,
+      "yaw": 0
+    },
+    {
+      "id": "jp_car_4",
+      "type": "ford_explorer",
+      "x": -2.15,
+      "y": 0,
+      "z": 1.55,
+      "yaw": 1.5707963267948966
+    },
+    {
+      "id": "jp_car_5",
+      "type": "ford_explorer",
+      "x": 1.95,
+      "y": 0,
+      "z": 1.55,
+      "yaw": 1.5707963267948966
+    },
+    {
+      "id": "jp_palm_1",
+      "type": "jungle_palm",
+      "x": -4.2,
+      "y": 0,
+      "z": -2.8,
+      "yaw": 0
+    },
+    {
+      "id": "jp_palm_2",
+      "type": "jungle_palm",
+      "x": 4.1,
+      "y": 0,
+      "z": -2.6,
+      "yaw": 0
+    }
+  ],
+  "actors": [
+    {
+      "id": "trex",
+      "name": "Tyrannosaurus Rex",
+      "pose": "trex",
+      "style": {
+        "skin": "#44403c"
+      },
+      "start": {
+        "x": -0.25,
+        "y": 0,
+        "z": -2.65,
+        "yaw": 0.15
+      },
+      "end": {
+        "x": -0.15,
+        "y": 0,
+        "z": -0.45,
+        "yaw": 0.05
+      }
+    },
+    {
+      "id": "grant",
+      "name": "Dr. Alan Grant (Flare)",
+      "pose": "standing",
+      "style": {
+        "suit": "#0284c7",
+        "shirt": "#38bdf8",
+        "pants": "#78350f",
+        "hair": "#92400e",
+        "skin": "#fed7aa",
+        "hat": "safari"
+      },
+      "start": {
+        "x": -2.85,
+        "y": 0,
+        "z": 2.35,
+        "yaw": 2.35
+      },
+      "end": {
+        "x": -3.55,
+        "y": 0,
+        "z": 2.65,
+        "yaw": 2.15
+      }
+    },
+    {
+      "id": "lex_tim",
+      "name": "Lex & Tim (Car 05)",
+      "pose": "seated",
+      "style": {
+        "suit": "#eab308",
+        "shirt": "#fef08a",
+        "pants": "#1e3a8a",
+        "hair": "#b45309",
+        "skin": "#ffedd5"
+      },
+      "start": {
+        "x": 1.95,
+        "y": 0.35,
+        "z": 1.55,
+        "yaw": -2.3
+      },
+      "end": {
+        "x": 1.95,
+        "y": 0.35,
+        "z": 1.55,
+        "yaw": -2.3
+      }
+    }
+  ],
+  "cameras": [
+    {
+      "id": "cam_low_trex",
+      "label": "CAM A (24mm LOW)",
+      "x": 2.45,
+      "y": 0.65,
+      "z": 3.35,
+      "yaw": -0.58,
+      "pitch": 24,
+      "lensMm": 24
+    },
+    {
+      "id": "cam_road",
+      "label": "CAM B (ROAD WIDE)",
+      "x": -4.45,
+      "y": 1.45,
+      "z": 3.45,
+      "yaw": -0.78,
+      "pitch": -4,
+      "lensMm": 28
+    },
+    {
+      "id": "cam_grant",
+      "label": "CAM C (FLARE)",
+      "x": -1.45,
+      "y": 1.25,
+      "z": 3.45,
+      "yaw": -0.82,
+      "pitch": -2,
+      "lensMm": 40
+    },
+    {
+      "id": "cam_kids",
+      "label": "CAM D (CAR 05)",
+      "x": 3.15,
+      "y": 1.28,
+      "z": 2.65,
+      "yaw": 0.85,
+      "pitch": -2,
+      "lensMm": 50
+    }
+  ],
+  "cuts": [
+    {
+      "id": "jp_cut_1",
+      "name": "Low-Angle 24mm Reveal Over Car 05",
+      "cameraId": "cam_low_trex",
+      "shotSize": "24mm LOW HERO WIDE",
+      "movement": "STATIC",
+      "inSec": 0,
+      "outSec": 15,
+      "duration": 4,
+      "tStart": 0,
+      "tEnd": 0.3,
+      "still": {
+        "type": "storyboard",
+        "src": "",
+        "caption": "Cut 01 — Spielberg 24mm Low-Angle Reveal Towering Over the Ford Explorer",
+        "sourceLabel": "REFERENCE STORYBOARD"
+      },
+      "geometry": "Camera placed low beside Car 05 (y=0.65m) tilted upward (+24°) uses the Ford Explorer as a human-scale yardstick beneath the 4.5m T-Rex.",
+      "cameraLens": "24mm wide-angle lens exaggerates vertical height and looming scale.",
+      "editorial": "Classic Spielberg scale staging: never show a giant creature in isolation—always anchor it against familiar vehicles."
+    },
+    {
+      "id": "jp_cut_2",
+      "name": "Tour Road Spatial Geography Master",
+      "cameraId": "cam_road",
+      "shotSize": "28mm GEOGRAPHY WIDE",
+      "movement": "STATIC",
+      "inSec": 15,
+      "outSec": 30,
+      "duration": 4,
+      "tStart": 0.3,
+      "tEnd": 0.6,
+      "still": {
+        "type": "storyboard",
+        "src": "",
+        "caption": "Cut 02 — 28mm Tour Road Master Showing Car 04, Breached Fence, T-Rex & Car 05",
+        "sourceLabel": "REFERENCE STORYBOARD"
+      },
+      "geometry": "Frames all four spatial landmarks left-to-right: Grant by Car 04, the snapped paddock fence, the T-Rex stepping onto the road, and Car 05.",
+      "cameraLens": "28mm lens keeps every spatial relationship crystal clear during nighttime rain.",
+      "editorial": "Establishes the exact distance Grant must lure the T-Rex away from the children’s Explorer."
+    },
+    {
+      "id": "jp_cut_3",
+      "name": "Grant Road Flare Lure Medium",
+      "cameraId": "cam_grant",
+      "shotSize": "40mm FLARE LURE",
+      "movement": "STATIC",
+      "inSec": 30,
+      "outSec": 42,
+      "duration": 3.5,
+      "tStart": 0.6,
+      "tEnd": 0.8,
+      "still": {
+        "type": "storyboard",
+        "src": "",
+        "caption": "Cut 03 — 40mm Medium on Dr. Grant Waving the Red Road Flare",
+        "sourceLabel": "REFERENCE STORYBOARD"
+      },
+      "geometry": "Grant steps clear of Car 04 along his green blocking path to draw the T-Rex’s eyeline westward.",
+      "cameraLens": "40mm lens keeps Grant’s eyeline locked toward the T-Rex screen-right.",
+      "editorial": "Clean eyeline matching connects Grant’s flare directly to the T-Rex’s head turn."
+    },
+    {
+      "id": "jp_cut_4",
+      "name": "Lex & Tim Inside Car 05 Reaction",
+      "cameraId": "cam_kids",
+      "shotSize": "50mm CAR INTERIOR",
+      "movement": "STATIC",
+      "inSec": 42,
+      "outSec": 54,
+      "duration": 3.5,
+      "tStart": 0.8,
+      "tEnd": 1,
+      "still": {
+        "type": "storyboard",
+        "src": "",
+        "caption": "Cut 04 — 50mm Tight Reaction Inside Car 05 Looking Toward the T-Rex",
+        "sourceLabel": "REFERENCE STORYBOARD"
+      },
+      "geometry": "CAM D stays on the valid south side of the 180° axis plane so Lex & Tim inside Car 05 look directly toward the T-Rex behind their Explorer.",
+      "cameraLens": "50mm tight shot isolates the children inside the rain-streaked Explorer.",
+      "editorial": "Strict 180° axis discipline ensures the audience always knows where the kids are relative to Grant and the T-Rex."
+    }
+  ]
+}

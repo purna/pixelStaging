@@ -7596,7 +7596,7 @@
       }
     }
   }
-  var REVISION, MOUSE, TOUCH, CullFaceNone, CullFaceBack, CullFaceFront, PCFShadowMap, PCFSoftShadowMap, VSMShadowMap, FrontSide, BackSide, DoubleSide, NoBlending, NormalBlending, AdditiveBlending, SubtractiveBlending, MultiplyBlending, CustomBlending, AddEquation, SubtractEquation, ReverseSubtractEquation, MinEquation, MaxEquation, ZeroFactor, OneFactor, SrcColorFactor, OneMinusSrcColorFactor, SrcAlphaFactor, OneMinusSrcAlphaFactor, DstAlphaFactor, OneMinusDstAlphaFactor, DstColorFactor, OneMinusDstColorFactor, SrcAlphaSaturateFactor, ConstantColorFactor, OneMinusConstantColorFactor, ConstantAlphaFactor, OneMinusConstantAlphaFactor, NeverDepth, AlwaysDepth, LessDepth, LessEqualDepth, EqualDepth, GreaterEqualDepth, GreaterDepth, NotEqualDepth, MultiplyOperation, MixOperation, AddOperation, NoToneMapping, LinearToneMapping, ReinhardToneMapping, CineonToneMapping, ACESFilmicToneMapping, CustomToneMapping, AgXToneMapping, AttachedBindMode, DetachedBindMode, UVMapping, CubeReflectionMapping, CubeRefractionMapping, EquirectangularReflectionMapping, EquirectangularRefractionMapping, CubeUVReflectionMapping, RepeatWrapping, ClampToEdgeWrapping, MirroredRepeatWrapping, NearestFilter, NearestMipmapNearestFilter, NearestMipmapLinearFilter, LinearFilter, LinearMipmapNearestFilter, LinearMipmapLinearFilter, UnsignedByteType, ByteType, ShortType, UnsignedShortType, IntType, UnsignedIntType, FloatType, HalfFloatType, UnsignedShort4444Type, UnsignedShort5551Type, UnsignedInt248Type, AlphaFormat, RGBAFormat, LuminanceFormat, LuminanceAlphaFormat, DepthFormat, DepthStencilFormat, RedFormat, RedIntegerFormat, RGFormat, RGIntegerFormat, RGBAIntegerFormat, RGB_S3TC_DXT1_Format, RGBA_S3TC_DXT1_Format, RGBA_S3TC_DXT3_Format, RGBA_S3TC_DXT5_Format, RGB_PVRTC_4BPPV1_Format, RGB_PVRTC_2BPPV1_Format, RGBA_PVRTC_4BPPV1_Format, RGBA_PVRTC_2BPPV1_Format, RGB_ETC1_Format, RGB_ETC2_Format, RGBA_ETC2_EAC_Format, RGBA_ASTC_4x4_Format, RGBA_ASTC_5x4_Format, RGBA_ASTC_5x5_Format, RGBA_ASTC_6x5_Format, RGBA_ASTC_6x6_Format, RGBA_ASTC_8x5_Format, RGBA_ASTC_8x6_Format, RGBA_ASTC_8x8_Format, RGBA_ASTC_10x5_Format, RGBA_ASTC_10x6_Format, RGBA_ASTC_10x8_Format, RGBA_ASTC_10x10_Format, RGBA_ASTC_12x10_Format, RGBA_ASTC_12x12_Format, RGBA_BPTC_Format, RGB_BPTC_SIGNED_Format, RGB_BPTC_UNSIGNED_Format, RED_RGTC1_Format, SIGNED_RED_RGTC1_Format, RED_GREEN_RGTC2_Format, SIGNED_RED_GREEN_RGTC2_Format, LoopOnce, LoopRepeat, LoopPingPong, InterpolateDiscrete, InterpolateLinear, InterpolateSmooth, ZeroCurvatureEnding, ZeroSlopeEnding, WrapAroundEnding, NormalAnimationBlendMode, AdditiveAnimationBlendMode, TrianglesDrawMode, TriangleStripDrawMode, TriangleFanDrawMode, LinearEncoding, sRGBEncoding, BasicDepthPacking, RGBADepthPacking, TangentSpaceNormalMap, ObjectSpaceNormalMap, NoColorSpace, SRGBColorSpace, LinearSRGBColorSpace, DisplayP3ColorSpace, LinearDisplayP3ColorSpace, LinearTransfer, SRGBTransfer, Rec709Primaries, P3Primaries, KeepStencilOp, AlwaysStencilFunc, NeverCompare, LessCompare, EqualCompare, LessEqualCompare, GreaterCompare, NotEqualCompare, GreaterEqualCompare, AlwaysCompare, StaticDrawUsage, GLSL3, _SRGBAFormat, WebGLCoordinateSystem, WebGPUCoordinateSystem, EventDispatcher, _lut, _seed, DEG2RAD, RAD2DEG, MathUtils, Vector2, Matrix3, _m3, _cache, LINEAR_SRGB_TO_LINEAR_DISPLAY_P3, LINEAR_DISPLAY_P3_TO_LINEAR_SRGB, COLOR_SPACES, SUPPORTED_WORKING_COLOR_SPACES, ColorManagement, _canvas, ImageUtils, _sourceId, Source, _textureId, Texture, Vector4, RenderTarget, WebGLRenderTarget, DataArrayTexture, Data3DTexture, Quaternion, Vector3, _vector$c, _quaternion$4, Box3, _points, _vector$b, _box$4, _v0$2, _v1$7, _v2$4, _f0, _f1, _f2, _center, _extents, _triangleNormal, _testAxis, _box$3, _v1$6, _v2$3, Sphere, _vector$a, _segCenter, _segDir, _diff, _edge1, _edge2, _normal$1, Ray, Matrix4, _v1$5, _m1$2, _zero, _one, _x, _y, _z, _matrix$1, _quaternion$3, Euler, Layers, _object3DId, _v1$4, _q1, _m1$1, _target, _position$3, _scale$2, _quaternion$2, _xAxis, _yAxis, _zAxis, _addedEvent, _removedEvent, Object3D, _v0$1, _v1$3, _v2$2, _v3$1, _vab, _vac, _vbc, _vap, _vbp, _vcp, warnedGetUV, Triangle, _colorKeywords, _hslA, _hslB, Color, _color, _materialId, Material, MeshBasicMaterial, _vector$9, _vector2$1, BufferAttribute, Uint16BufferAttribute, Uint32BufferAttribute, Float32BufferAttribute, _id$2, _m1, _obj, _offset, _box$2, _boxMorphTargets, _vector$8, BufferGeometry, _inverseMatrix$3, _ray$3, _sphere$6, _sphereHitAt, _vA$1, _vB$1, _vC$1, _tempA, _morphA, _uvA$1, _uvB$1, _uvC$1, _normalA, _normalB, _normalC, _intersectionPoint, _intersectionPointWorld, Mesh, BoxGeometry, UniformsUtils, default_vertex, default_fragment, ShaderMaterial, Camera, PerspectiveCamera, fov, aspect, CubeCamera, CubeTexture, WebGLCubeRenderTarget, _vector1, _vector2, _normalMatrix, Plane, _sphere$5, _vector$7, Frustum, PlaneGeometry, alphahash_fragment, alphahash_pars_fragment, alphamap_fragment, alphamap_pars_fragment, alphatest_fragment, alphatest_pars_fragment, aomap_fragment, aomap_pars_fragment, batching_pars_vertex, batching_vertex, begin_vertex, beginnormal_vertex, bsdfs, iridescence_fragment, bumpmap_pars_fragment, clipping_planes_fragment, clipping_planes_pars_fragment, clipping_planes_pars_vertex, clipping_planes_vertex, color_fragment, color_pars_fragment, color_pars_vertex, color_vertex, common, cube_uv_reflection_fragment, defaultnormal_vertex, displacementmap_pars_vertex, displacementmap_vertex, emissivemap_fragment, emissivemap_pars_fragment, colorspace_fragment, colorspace_pars_fragment, envmap_fragment, envmap_common_pars_fragment, envmap_pars_fragment, envmap_pars_vertex, envmap_vertex, fog_vertex, fog_pars_vertex, fog_fragment, fog_pars_fragment, gradientmap_pars_fragment, lightmap_fragment, lightmap_pars_fragment, lights_lambert_fragment, lights_lambert_pars_fragment, lights_pars_begin, envmap_physical_pars_fragment, lights_toon_fragment, lights_toon_pars_fragment, lights_phong_fragment, lights_phong_pars_fragment, lights_physical_fragment, lights_physical_pars_fragment, lights_fragment_begin, lights_fragment_maps, lights_fragment_end, logdepthbuf_fragment, logdepthbuf_pars_fragment, logdepthbuf_pars_vertex, logdepthbuf_vertex, map_fragment, map_pars_fragment, map_particle_fragment, map_particle_pars_fragment, metalnessmap_fragment, metalnessmap_pars_fragment, morphcolor_vertex, morphnormal_vertex, morphtarget_pars_vertex, morphtarget_vertex, normal_fragment_begin, normal_fragment_maps, normal_pars_fragment, normal_pars_vertex, normal_vertex, normalmap_pars_fragment, clearcoat_normal_fragment_begin, clearcoat_normal_fragment_maps, clearcoat_pars_fragment, iridescence_pars_fragment, opaque_fragment, packing, premultiplied_alpha_fragment, project_vertex, dithering_fragment, dithering_pars_fragment, roughnessmap_fragment, roughnessmap_pars_fragment, shadowmap_pars_fragment, shadowmap_pars_vertex, shadowmap_vertex, shadowmask_pars_fragment, skinbase_vertex, skinning_pars_vertex, skinning_vertex, skinnormal_vertex, specularmap_fragment, specularmap_pars_fragment, tonemapping_fragment, tonemapping_pars_fragment, transmission_fragment, transmission_pars_fragment, uv_pars_fragment, uv_pars_vertex, uv_vertex, worldpos_vertex, vertex$h, fragment$h, vertex$g, fragment$g, vertex$f, fragment$f, vertex$e, fragment$e, vertex$d, fragment$d, vertex$c, fragment$c, vertex$b, fragment$b, vertex$a, fragment$a, vertex$9, fragment$9, vertex$8, fragment$8, vertex$7, fragment$7, vertex$6, fragment$6, vertex$5, fragment$5, vertex$4, fragment$4, vertex$3, fragment$3, vertex$2, fragment$2, vertex$1, fragment$1, ShaderChunk, UniformsLib, ShaderLib, _rgb, OrthographicCamera, LOD_MIN, EXTRA_LOD_SIGMA, MAX_SAMPLES, _flatCamera, _clearColor, _oldTarget, _oldActiveCubeFace, _oldActiveMipmapLevel, PHI, INV_PHI, _axisDirections, PMREMGenerator, DepthTexture, emptyTexture, emptyShadowTexture, emptyArrayTexture, empty3dTexture, emptyCubeTexture, arrayCacheF32, arrayCacheI32, mat4array, mat3array, mat2array, SingleUniform, PureArrayUniform, StructuredUniform, RePathPart, WebGLUniforms, COMPLETION_STATUS_KHR, programIdCount, includePattern, shaderChunkMap, unrollLoopPattern, _id$1, WebGLShaderCache, WebGLShaderStage, nextVersion, MeshDepthMaterial, MeshDistanceMaterial, vertex, fragment, ArrayCamera, Group, _moveEvent, WebXRController, WebXRManager, WebGLRenderer, WebGL1Renderer, Fog, Scene, InterleavedBuffer, _vector$6, InterleavedBufferAttribute, _basePosition, _skinIndex, _skinWeight, _vector3, _matrix4, _vertex, _sphere$4, _inverseMatrix$2, _ray$2, SkinnedMesh, Bone, DataTexture, _offsetMatrix, _identityMatrix$1, Skeleton, InstancedBufferAttribute, _instanceLocalMatrix, _instanceWorldMatrix, _instanceIntersects, _box3, _identity, _mesh$1, _sphere$3, InstancedMesh, LineBasicMaterial, _start$1, _end$1, _inverseMatrix$1, _ray$1, _sphere$1, Line, _start, _end, LineSegments, LineLoop, PointsMaterial, _inverseMatrix, _ray, _sphere, _position$2, Points, CompressedTexture, CanvasTexture, Curve, EllipseCurve, ArcCurve, tmp, px, py, pz, CatmullRomCurve3, CubicBezierCurve, CubicBezierCurve3, LineCurve, LineCurve3, QuadraticBezierCurve, QuadraticBezierCurve3, SplineCurve, Curves, CurvePath, Path, LatheGeometry, CapsuleGeometry, CircleGeometry, CylinderGeometry, ConeGeometry, PolyhedronGeometry, DodecahedronGeometry, _v0, _v1$1, _normal, _triangle, EdgesGeometry, Shape, Earcut, ShapeUtils, ExtrudeGeometry, WorldUVGenerator, IcosahedronGeometry, OctahedronGeometry, ShapeGeometry, SphereGeometry, TetrahedronGeometry, TorusGeometry, TorusKnotGeometry, MeshStandardMaterial, MeshPhysicalMaterial, Interpolant, CubicInterpolant, LinearInterpolant, DiscreteInterpolant, KeyframeTrack, BooleanKeyframeTrack, ColorKeyframeTrack, NumberKeyframeTrack, QuaternionLinearInterpolant, QuaternionKeyframeTrack, StringKeyframeTrack, VectorKeyframeTrack, AnimationClip, Cache, LoadingManager, DefaultLoadingManager, Loader, loading, HttpError, FileLoader, ImageLoader, TextureLoader, Light, HemisphereLight, _projScreenMatrix$1, _lightPositionWorld$1, _lookTarget$1, LightShadow, SpotLightShadow, SpotLight, _projScreenMatrix, _lightPositionWorld, _lookTarget, PointLightShadow, PointLight, DirectionalLightShadow, DirectionalLight, AmbientLight, LoaderUtils, ImageBitmapLoader, Clock, PropertyMixer, _RESERVED_CHARS_RE, _reservedRe, _wordChar, _wordCharOrDot, _directoryRe, _nodeRe, _objectRe, _propertyRe, _trackRe, _supportedObjectNames, Composite, PropertyBinding, AnimationAction, _controlInterpolantsResultBuffer, AnimationMixer, Uniform, Raycaster, Spherical, _vector$3, SpotLightHelper, PointLightHelper, _vector$1, _color1, _color2, HemisphereLightHelper, GridHelper, _v1, _v2, _v3, DirectionalLightHelper, _box, BoxHelper, AxesHelper;
+  var REVISION, MOUSE, TOUCH, CullFaceNone, CullFaceBack, CullFaceFront, PCFShadowMap, PCFSoftShadowMap, VSMShadowMap, FrontSide, BackSide, DoubleSide, NoBlending, NormalBlending, AdditiveBlending, SubtractiveBlending, MultiplyBlending, CustomBlending, AddEquation, SubtractEquation, ReverseSubtractEquation, MinEquation, MaxEquation, ZeroFactor, OneFactor, SrcColorFactor, OneMinusSrcColorFactor, SrcAlphaFactor, OneMinusSrcAlphaFactor, DstAlphaFactor, OneMinusDstAlphaFactor, DstColorFactor, OneMinusDstColorFactor, SrcAlphaSaturateFactor, ConstantColorFactor, OneMinusConstantColorFactor, ConstantAlphaFactor, OneMinusConstantAlphaFactor, NeverDepth, AlwaysDepth, LessDepth, LessEqualDepth, EqualDepth, GreaterEqualDepth, GreaterDepth, NotEqualDepth, MultiplyOperation, MixOperation, AddOperation, NoToneMapping, LinearToneMapping, ReinhardToneMapping, CineonToneMapping, ACESFilmicToneMapping, CustomToneMapping, AgXToneMapping, AttachedBindMode, DetachedBindMode, UVMapping, CubeReflectionMapping, CubeRefractionMapping, EquirectangularReflectionMapping, EquirectangularRefractionMapping, CubeUVReflectionMapping, RepeatWrapping, ClampToEdgeWrapping, MirroredRepeatWrapping, NearestFilter, NearestMipmapNearestFilter, NearestMipmapLinearFilter, LinearFilter, LinearMipmapNearestFilter, LinearMipmapLinearFilter, UnsignedByteType, ByteType, ShortType, UnsignedShortType, IntType, UnsignedIntType, FloatType, HalfFloatType, UnsignedShort4444Type, UnsignedShort5551Type, UnsignedInt248Type, AlphaFormat, RGBAFormat, LuminanceFormat, LuminanceAlphaFormat, DepthFormat, DepthStencilFormat, RedFormat, RedIntegerFormat, RGFormat, RGIntegerFormat, RGBAIntegerFormat, RGB_S3TC_DXT1_Format, RGBA_S3TC_DXT1_Format, RGBA_S3TC_DXT3_Format, RGBA_S3TC_DXT5_Format, RGB_PVRTC_4BPPV1_Format, RGB_PVRTC_2BPPV1_Format, RGBA_PVRTC_4BPPV1_Format, RGBA_PVRTC_2BPPV1_Format, RGB_ETC1_Format, RGB_ETC2_Format, RGBA_ETC2_EAC_Format, RGBA_ASTC_4x4_Format, RGBA_ASTC_5x4_Format, RGBA_ASTC_5x5_Format, RGBA_ASTC_6x5_Format, RGBA_ASTC_6x6_Format, RGBA_ASTC_8x5_Format, RGBA_ASTC_8x6_Format, RGBA_ASTC_8x8_Format, RGBA_ASTC_10x5_Format, RGBA_ASTC_10x6_Format, RGBA_ASTC_10x8_Format, RGBA_ASTC_10x10_Format, RGBA_ASTC_12x10_Format, RGBA_ASTC_12x12_Format, RGBA_BPTC_Format, RGB_BPTC_SIGNED_Format, RGB_BPTC_UNSIGNED_Format, RED_RGTC1_Format, SIGNED_RED_RGTC1_Format, RED_GREEN_RGTC2_Format, SIGNED_RED_GREEN_RGTC2_Format, LoopOnce, LoopRepeat, LoopPingPong, InterpolateDiscrete, InterpolateLinear, InterpolateSmooth, ZeroCurvatureEnding, ZeroSlopeEnding, WrapAroundEnding, NormalAnimationBlendMode, AdditiveAnimationBlendMode, TrianglesDrawMode, TriangleStripDrawMode, TriangleFanDrawMode, LinearEncoding, sRGBEncoding, BasicDepthPacking, RGBADepthPacking, TangentSpaceNormalMap, ObjectSpaceNormalMap, NoColorSpace, SRGBColorSpace, LinearSRGBColorSpace, DisplayP3ColorSpace, LinearDisplayP3ColorSpace, LinearTransfer, SRGBTransfer, Rec709Primaries, P3Primaries, KeepStencilOp, AlwaysStencilFunc, NeverCompare, LessCompare, EqualCompare, LessEqualCompare, GreaterCompare, NotEqualCompare, GreaterEqualCompare, AlwaysCompare, StaticDrawUsage, GLSL3, _SRGBAFormat, WebGLCoordinateSystem, WebGPUCoordinateSystem, EventDispatcher, _lut, _seed, DEG2RAD, RAD2DEG, MathUtils, Vector2, Matrix3, _m3, _cache, LINEAR_SRGB_TO_LINEAR_DISPLAY_P3, LINEAR_DISPLAY_P3_TO_LINEAR_SRGB, COLOR_SPACES, SUPPORTED_WORKING_COLOR_SPACES, ColorManagement, _canvas, ImageUtils, _sourceId, Source, _textureId, Texture, Vector4, RenderTarget, WebGLRenderTarget, DataArrayTexture, Data3DTexture, Quaternion, Vector3, _vector$c, _quaternion$4, Box3, _points, _vector$b, _box$4, _v0$2, _v1$7, _v2$4, _f0, _f1, _f2, _center, _extents, _triangleNormal, _testAxis, _box$3, _v1$6, _v2$3, Sphere, _vector$a, _segCenter, _segDir, _diff, _edge1, _edge2, _normal$1, Ray, Matrix4, _v1$5, _m1$2, _zero, _one, _x, _y, _z, _matrix$1, _quaternion$3, Euler, Layers, _object3DId, _v1$4, _q1, _m1$1, _target, _position$3, _scale$2, _quaternion$2, _xAxis, _yAxis, _zAxis, _addedEvent, _removedEvent, Object3D, _v0$1, _v1$3, _v2$2, _v3$1, _vab, _vac, _vbc, _vap, _vbp, _vcp, warnedGetUV, Triangle, _colorKeywords, _hslA, _hslB, Color, _color, _materialId, Material, MeshBasicMaterial, _vector$9, _vector2$1, BufferAttribute, Uint16BufferAttribute, Uint32BufferAttribute, Float32BufferAttribute, _id$2, _m1, _obj, _offset, _box$2, _boxMorphTargets, _vector$8, BufferGeometry, _inverseMatrix$3, _ray$3, _sphere$6, _sphereHitAt, _vA$1, _vB$1, _vC$1, _tempA, _morphA, _uvA$1, _uvB$1, _uvC$1, _normalA, _normalB, _normalC, _intersectionPoint, _intersectionPointWorld, Mesh, BoxGeometry, UniformsUtils, default_vertex, default_fragment, ShaderMaterial, Camera, PerspectiveCamera, fov, aspect, CubeCamera, CubeTexture, WebGLCubeRenderTarget, _vector1, _vector2, _normalMatrix, Plane, _sphere$5, _vector$7, Frustum, PlaneGeometry, alphahash_fragment, alphahash_pars_fragment, alphamap_fragment, alphamap_pars_fragment, alphatest_fragment, alphatest_pars_fragment, aomap_fragment, aomap_pars_fragment, batching_pars_vertex, batching_vertex, begin_vertex, beginnormal_vertex, bsdfs, iridescence_fragment, bumpmap_pars_fragment, clipping_planes_fragment, clipping_planes_pars_fragment, clipping_planes_pars_vertex, clipping_planes_vertex, color_fragment, color_pars_fragment, color_pars_vertex, color_vertex, common, cube_uv_reflection_fragment, defaultnormal_vertex, displacementmap_pars_vertex, displacementmap_vertex, emissivemap_fragment, emissivemap_pars_fragment, colorspace_fragment, colorspace_pars_fragment, envmap_fragment, envmap_common_pars_fragment, envmap_pars_fragment, envmap_pars_vertex, envmap_vertex, fog_vertex, fog_pars_vertex, fog_fragment, fog_pars_fragment, gradientmap_pars_fragment, lightmap_fragment, lightmap_pars_fragment, lights_lambert_fragment, lights_lambert_pars_fragment, lights_pars_begin, envmap_physical_pars_fragment, lights_toon_fragment, lights_toon_pars_fragment, lights_phong_fragment, lights_phong_pars_fragment, lights_physical_fragment, lights_physical_pars_fragment, lights_fragment_begin, lights_fragment_maps, lights_fragment_end, logdepthbuf_fragment, logdepthbuf_pars_fragment, logdepthbuf_pars_vertex, logdepthbuf_vertex, map_fragment, map_pars_fragment, map_particle_fragment, map_particle_pars_fragment, metalnessmap_fragment, metalnessmap_pars_fragment, morphcolor_vertex, morphnormal_vertex, morphtarget_pars_vertex, morphtarget_vertex, normal_fragment_begin, normal_fragment_maps, normal_pars_fragment, normal_pars_vertex, normal_vertex, normalmap_pars_fragment, clearcoat_normal_fragment_begin, clearcoat_normal_fragment_maps, clearcoat_pars_fragment, iridescence_pars_fragment, opaque_fragment, packing, premultiplied_alpha_fragment, project_vertex, dithering_fragment, dithering_pars_fragment, roughnessmap_fragment, roughnessmap_pars_fragment, shadowmap_pars_fragment, shadowmap_pars_vertex, shadowmap_vertex, shadowmask_pars_fragment, skinbase_vertex, skinning_pars_vertex, skinning_vertex, skinnormal_vertex, specularmap_fragment, specularmap_pars_fragment, tonemapping_fragment, tonemapping_pars_fragment, transmission_fragment, transmission_pars_fragment, uv_pars_fragment, uv_pars_vertex, uv_vertex, worldpos_vertex, vertex$h, fragment$h, vertex$g, fragment$g, vertex$f, fragment$f, vertex$e, fragment$e, vertex$d, fragment$d, vertex$c, fragment$c, vertex$b, fragment$b, vertex$a, fragment$a, vertex$9, fragment$9, vertex$8, fragment$8, vertex$7, fragment$7, vertex$6, fragment$6, vertex$5, fragment$5, vertex$4, fragment$4, vertex$3, fragment$3, vertex$2, fragment$2, vertex$1, fragment$1, ShaderChunk, UniformsLib, ShaderLib, _rgb, OrthographicCamera, LOD_MIN, EXTRA_LOD_SIGMA, MAX_SAMPLES, _flatCamera, _clearColor, _oldTarget, _oldActiveCubeFace, _oldActiveMipmapLevel, PHI, INV_PHI, _axisDirections, PMREMGenerator, DepthTexture, emptyTexture, emptyShadowTexture, emptyArrayTexture, empty3dTexture, emptyCubeTexture, arrayCacheF32, arrayCacheI32, mat4array, mat3array, mat2array, SingleUniform, PureArrayUniform, StructuredUniform, RePathPart, WebGLUniforms, COMPLETION_STATUS_KHR, programIdCount, includePattern, shaderChunkMap, unrollLoopPattern, _id$1, WebGLShaderCache, WebGLShaderStage, nextVersion, MeshDepthMaterial, MeshDistanceMaterial, vertex, fragment, ArrayCamera, Group, _moveEvent, WebXRController, WebXRManager, WebGLRenderer, WebGL1Renderer, Fog, Scene, InterleavedBuffer, _vector$6, InterleavedBufferAttribute, _basePosition, _skinIndex, _skinWeight, _vector3, _matrix4, _vertex, _sphere$4, _inverseMatrix$2, _ray$2, SkinnedMesh, Bone, DataTexture, _offsetMatrix, _identityMatrix$1, Skeleton, InstancedBufferAttribute, _instanceLocalMatrix, _instanceWorldMatrix, _instanceIntersects, _box3, _identity, _mesh$1, _sphere$3, InstancedMesh, LineBasicMaterial, _start$1, _end$1, _inverseMatrix$1, _ray$1, _sphere$1, Line, _start, _end, LineSegments, LineLoop, PointsMaterial, _inverseMatrix, _ray, _sphere, _position$2, Points, CompressedTexture, CanvasTexture, Curve, EllipseCurve, ArcCurve, tmp, px, py, pz, CatmullRomCurve3, CubicBezierCurve, CubicBezierCurve3, LineCurve, LineCurve3, QuadraticBezierCurve, QuadraticBezierCurve3, SplineCurve, Curves, CurvePath, Path, LatheGeometry, CapsuleGeometry, CircleGeometry, CylinderGeometry, ConeGeometry, PolyhedronGeometry, DodecahedronGeometry, _v0, _v1$1, _normal, _triangle, EdgesGeometry, Shape, Earcut, ShapeUtils, ExtrudeGeometry, WorldUVGenerator, IcosahedronGeometry, OctahedronGeometry, ShapeGeometry, SphereGeometry, TetrahedronGeometry, TorusGeometry, TorusKnotGeometry, MeshStandardMaterial, MeshPhysicalMaterial, LineDashedMaterial, Interpolant, CubicInterpolant, LinearInterpolant, DiscreteInterpolant, KeyframeTrack, BooleanKeyframeTrack, ColorKeyframeTrack, NumberKeyframeTrack, QuaternionLinearInterpolant, QuaternionKeyframeTrack, StringKeyframeTrack, VectorKeyframeTrack, AnimationClip, Cache, LoadingManager, DefaultLoadingManager, Loader, loading, HttpError, FileLoader, ImageLoader, TextureLoader, Light, HemisphereLight, _projScreenMatrix$1, _lightPositionWorld$1, _lookTarget$1, LightShadow, SpotLightShadow, SpotLight, _projScreenMatrix, _lightPositionWorld, _lookTarget, PointLightShadow, PointLight, DirectionalLightShadow, DirectionalLight, AmbientLight, LoaderUtils, ImageBitmapLoader, Clock, PropertyMixer, _RESERVED_CHARS_RE, _reservedRe, _wordChar, _wordCharOrDot, _directoryRe, _nodeRe, _objectRe, _propertyRe, _trackRe, _supportedObjectNames, Composite, PropertyBinding, AnimationAction, _controlInterpolantsResultBuffer, AnimationMixer, Uniform, Raycaster, Spherical, _vector$3, SpotLightHelper, PointLightHelper, _vector$1, _color1, _color2, HemisphereLightHelper, GridHelper, _v1, _v2, _v3, DirectionalLightHelper, _box, BoxHelper, AxesHelper;
   var init_three_module = __esm({
     "node_modules/three/build/three.module.js"() {
       REVISION = "160";
@@ -22347,6 +22347,24 @@
           return this;
         }
       };
+      LineDashedMaterial = class extends LineBasicMaterial {
+        constructor(parameters) {
+          super();
+          this.isLineDashedMaterial = true;
+          this.type = "LineDashedMaterial";
+          this.scale = 1;
+          this.dashSize = 3;
+          this.gapSize = 1;
+          this.setValues(parameters);
+        }
+        copy(source) {
+          super.copy(source);
+          this.scale = source.scale;
+          this.dashSize = source.dashSize;
+          this.gapSize = source.gapSize;
+          return this;
+        }
+      };
       Interpolant = class {
         constructor(parameterPositions, sampleValues, sampleSize, resultBuffer) {
           this.parameterPositions = parameterPositions;
@@ -33256,9 +33274,13 @@
           this.showNotification("Scene saved to browser!", "success");
         }
       });
-      document.getElementById("btn-export").addEventListener("click", () => {
+      const openExport = () => {
+        const tutorialGroup = document.getElementById("export-tutorial-group");
+        const tutorialActive = !!this.app.tutorialExamples?.activeId;
+        if (tutorialGroup) tutorialGroup.style.display = tutorialActive ? "flex" : "none";
         document.getElementById("export-modal")?.classList.add("open");
-      });
+      };
+      document.getElementById("btn-export").addEventListener("click", openExport);
       const closeExport = () => document.getElementById("export-modal")?.classList.remove("open");
       document.getElementById("export-modal-close")?.addEventListener("click", closeExport);
       document.getElementById("export-modal-cancel")?.addEventListener("click", closeExport);
@@ -33281,6 +33303,22 @@
       document.getElementById("export-scene-glb")?.addEventListener("click", async () => {
         closeExport();
         await this.app.fileManager.saveSceneGLB();
+      });
+      document.getElementById("export-tutorial-save")?.addEventListener("click", () => {
+        this.app.tutorialExamples?.saveTutorialExample?.();
+        closeExport();
+      });
+      document.getElementById("export-tutorial-save-all")?.addEventListener("click", () => {
+        this.app.tutorialExamples?.saveAllTutorialExamples?.();
+        closeExport();
+      });
+      document.getElementById("export-tutorial-json")?.addEventListener("click", () => {
+        this.app.tutorialExamples?.exportTutorialJson?.();
+        closeExport();
+      });
+      document.getElementById("export-tutorial-import")?.addEventListener("click", () => {
+        this.app.tutorialExamples?.importTutorialJson?.();
+        closeExport();
       });
       document.getElementById("btn-load").addEventListener("click", () => {
         document.getElementById("file-input").click();
@@ -34185,11 +34223,426 @@
       const container = document.getElementById("hierarchy-list");
       if (!container) return;
       container.innerHTML = "";
+      if (this._tutorialScenePayload && this.app.tutorialExamples?.activeId) {
+        this.renderTutorialHierarchy(container, this._tutorialScenePayload);
+        return;
+      }
       if (!this.app.layerManager) return;
       const originalContainer = this.app.layerManager.container;
       this.app.layerManager.container = container;
       this.app.layerManager.render();
       this.app.layerManager.container = originalContainer;
+      this.renderHierarchyCameras(container);
+    }
+    renderHierarchyCameras(container) {
+      const rigs = this.app.staging?.cameras?.rigs || [];
+      if (!rigs.length) return;
+      const label = document.createElement("div");
+      label.className = "hierarchy-section-label";
+      label.textContent = "CAMERAS";
+      container.appendChild(label);
+      for (const rig of rigs) {
+        const row = document.createElement("div");
+        row.className = "layer-item camera-layer-item";
+        row.dataset.rigId = rig.id;
+        const icon = document.createElement("i");
+        icon.className = "fas fa-video layer-icon";
+        icon.style.color = `#${Number(rig.color || 55807).toString(16).padStart(6, "0")}`;
+        const nameInput = document.createElement("input");
+        nameInput.type = "text";
+        nameInput.className = "layer-name";
+        nameInput.value = rig.name || "Camera";
+        nameInput.title = "Rename camera";
+        const saveName = () => {
+          const next = nameInput.value.trim();
+          if (!next) {
+            nameInput.value = rig.name;
+            return;
+          }
+          rig.name = next;
+          rig.group.name = `Camera ${next}`;
+          this.app.staging?.cameras?.refreshUI?.();
+          this.app.staging?.shotManager?.refreshUI?.();
+          if (this._cameraPropertiesRigId === rig.id) this.showCameraProperties(rig);
+        };
+        nameInput.addEventListener("change", saveName);
+        nameInput.addEventListener("click", (event) => event.stopPropagation());
+        nameInput.addEventListener("keydown", (event) => {
+          if (event.key === "Enter") nameInput.blur();
+        });
+        const actions = document.createElement("div");
+        actions.className = "layer-actions";
+        const meta = document.createElement("span");
+        meta.className = "camera-layer-meta";
+        meta.textContent = `${Math.round(rig.lens?.focalLength ?? 35)}mm`;
+        actions.appendChild(meta);
+        row.append(icon, nameInput, actions);
+        row.addEventListener("click", (event) => {
+          if (event.target.closest("input")) return;
+          this.showCameraProperties(rig);
+        });
+        container.appendChild(row);
+      }
+    }
+    renderTutorialHierarchy(container, payload) {
+      const addSection = (title) => {
+        const label = document.createElement("div");
+        label.className = "hierarchy-section-label";
+        label.textContent = title;
+        container.appendChild(label);
+      };
+      const addRow = (iconClass, label, meta = "", color = null) => {
+        const row = document.createElement("div");
+        row.className = "layer-item tutorial-hierarchy-item";
+        const icon = document.createElement("i");
+        icon.className = `fas ${iconClass} layer-icon`;
+        if (color) icon.style.color = color;
+        const name = document.createElement("span");
+        name.className = "tutorial-hierarchy-name";
+        name.textContent = label;
+        const info = document.createElement("span");
+        info.className = "camera-layer-meta";
+        info.textContent = meta;
+        row.append(icon, name, info);
+        container.appendChild(row);
+      };
+      addSection("SCENE OBJECTS");
+      for (const prop of payload.props || []) {
+        const label = String(prop.type || "Prop").replace(/_/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
+        addRow("fa-cube", label);
+      }
+      for (const actor of payload.actors || []) {
+        addRow("fa-user", actor.name || actor.id, actor.pose || "");
+      }
+      if (payload.cameras?.length) {
+        addSection("CAMERAS");
+        for (const camera of payload.cameras) {
+          const lens = camera.lens ? `${Math.round(camera.lens)}mm` : "";
+          addRow("fa-video", camera.label || camera.id, lens, "#00d9ff");
+        }
+      }
+    }
+    renderTutorialShotDesigner(payload) {
+      const list = document.getElementById("sd-tutorial-shots");
+      const section = document.getElementById("section-shot-designer");
+      if (!list || !section) return;
+      if (!payload?.cuts?.length) {
+        section.classList.remove("tutorial-shots-active");
+        list.style.display = "none";
+        list.innerHTML = "";
+        return;
+      }
+      section.classList.add("tutorial-shots-active");
+      list.style.display = "block";
+      list.innerHTML = "";
+      const sandbox = payload.mode === "sandbox";
+      const heading = document.createElement("div");
+      heading.className = "sd-tutorial-heading";
+      const title = document.createElement("div");
+      title.className = "shot-designer-label";
+      title.textContent = "Tutorial Shots";
+      const count = document.createElement("span");
+      count.className = "sd-tutorial-count";
+      count.textContent = sandbox ? "SANDBOX EDITABLE" : "CLICK TO EDIT";
+      heading.append(title, count);
+      list.appendChild(heading);
+      payload.cuts.forEach((cut, index) => {
+        const camera = (payload.cameras || []).find((entry) => entry.id === cut.cameraId);
+        const wrap3 = document.createElement("div");
+        wrap3.className = "sd-tutorial-shot-wrap";
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = "sd-tutorial-shot" + (index === payload.cutIndex ? " active" : "");
+        card.dataset.cutIndex = String(index);
+        const number = document.createElement("span");
+        number.className = "sd-tutorial-shot-num";
+        number.textContent = String(index + 1).padStart(2, "0");
+        const copy = document.createElement("span");
+        copy.className = "sd-tutorial-shot-copy";
+        const name = document.createElement("b");
+        name.textContent = cut.name || `Cut ${index + 1}`;
+        const meta = document.createElement("small");
+        const lens = cut.lens || camera?.lens;
+        meta.textContent = [
+          camera?.label || cut.cameraId || "Camera",
+          lens ? `${Math.round(lens)}mm` : null,
+          `${Number(cut.duration || 4).toFixed(1)}s`,
+          cut.movement || "STATIC"
+        ].filter(Boolean).join(" \u2022 ");
+        copy.append(name, meta);
+        card.append(number, copy);
+        card.addEventListener("click", () => {
+          this.app.tutorialExamples?.selectTutorialCut?.(index);
+        });
+        wrap3.appendChild(card);
+        if (index === payload.cutIndex) {
+          wrap3.appendChild(this.buildTutorialShotEditor(cut, payload, camera));
+        }
+        list.appendChild(wrap3);
+      });
+      if (!sandbox) {
+        const hint = document.createElement("div");
+        hint.className = "sd-tutorial-hint";
+        hint.textContent = "Shot changes apply live. Open Sandbox 3D in the tutorial to drag actors or cameras around the set.";
+        list.appendChild(hint);
+      }
+    }
+    buildTutorialShotEditor(cut, payload, camera) {
+      const editor = document.createElement("div");
+      editor.className = "sd-tutorial-editor";
+      const makeField = (labelText, control) => {
+        const row = document.createElement("label");
+        row.className = "sd-tutorial-field";
+        const label = document.createElement("span");
+        label.textContent = labelText;
+        row.append(label, control);
+        return row;
+      };
+      const nameInput = document.createElement("input");
+      nameInput.type = "text";
+      nameInput.className = "sd-tutorial-input";
+      nameInput.value = cut.name || "";
+      nameInput.placeholder = "Shot name";
+      nameInput.addEventListener("change", () => {
+        this.app.tutorialExamples?.setShotName?.(nameInput.value);
+      });
+      editor.appendChild(makeField("Shot name", nameInput));
+      const cameraSelect = document.createElement("select");
+      cameraSelect.className = "sd-tutorial-input";
+      for (const entry of payload.cameras || []) {
+        const option = document.createElement("option");
+        option.value = entry.id;
+        option.textContent = entry.label || entry.id;
+        cameraSelect.appendChild(option);
+      }
+      cameraSelect.value = cut.cameraId;
+      cameraSelect.addEventListener("change", () => {
+        this.app.tutorialExamples?.setShotCamera?.(cameraSelect.value);
+      });
+      editor.appendChild(makeField("Camera", cameraSelect));
+      const movements = [
+        "STATIC",
+        "DOLLY PUSH-IN",
+        "DOLLY PULL-OUT",
+        "TRACK LEFT",
+        "TRACK RIGHT",
+        "PAN LEFT",
+        "PAN RIGHT",
+        "CRANE UP",
+        "CRANE DOWN",
+        "ZOOM IN",
+        "ZOOM OUT",
+        "CONTRA-ZOOM",
+        "360\xB0 ORBIT",
+        "STEADICAM"
+      ];
+      if (cut.movement && !movements.includes(cut.movement)) movements.unshift(cut.movement);
+      const movementSelect = document.createElement("select");
+      movementSelect.className = "sd-tutorial-input";
+      for (const movement of movements) {
+        const option = document.createElement("option");
+        option.value = movement;
+        option.textContent = movement;
+        movementSelect.appendChild(option);
+      }
+      movementSelect.value = cut.movement || "STATIC";
+      movementSelect.addEventListener("change", () => {
+        this.app.tutorialExamples?.setShotMovement?.(movementSelect.value);
+      });
+      editor.appendChild(makeField("Camera move", movementSelect));
+      const durationValue = Number(cut.duration || 4);
+      const durationInput = document.createElement("input");
+      durationInput.type = "range";
+      durationInput.className = "sd-tutorial-range";
+      durationInput.min = "0.5";
+      durationInput.max = "60";
+      durationInput.step = "0.5";
+      durationInput.value = String(durationValue);
+      const durationReadout = document.createElement("span");
+      durationReadout.className = "sd-tutorial-value";
+      durationReadout.textContent = `${durationValue.toFixed(1)}s`;
+      const durationWrap = document.createElement("span");
+      durationWrap.className = "sd-tutorial-range-wrap";
+      durationWrap.append(durationInput, durationReadout);
+      durationInput.addEventListener("input", () => {
+        durationReadout.textContent = `${Number(durationInput.value).toFixed(1)}s`;
+      });
+      durationInput.addEventListener("change", () => {
+        this.app.tutorialExamples?.setShotDuration?.(Number(durationInput.value));
+      });
+      editor.appendChild(makeField("Length", durationWrap));
+      const lensValue = Math.round(cut.lens || camera?.lens || 35);
+      const lensInput = document.createElement("input");
+      lensInput.type = "range";
+      lensInput.className = "sd-tutorial-range";
+      lensInput.min = "8";
+      lensInput.max = "250";
+      lensInput.step = "1";
+      lensInput.value = String(lensValue);
+      const lensReadout = document.createElement("span");
+      lensReadout.className = "sd-tutorial-value";
+      lensReadout.textContent = `${lensValue}mm`;
+      const lensWrap = document.createElement("span");
+      lensWrap.className = "sd-tutorial-range-wrap";
+      lensWrap.append(lensInput, lensReadout);
+      lensInput.addEventListener("input", () => {
+        lensReadout.textContent = `${Math.round(Number(lensInput.value))}mm`;
+      });
+      lensInput.addEventListener("change", () => {
+        this.app.tutorialExamples?.setShotLens?.(Number(lensInput.value));
+      });
+      editor.appendChild(makeField("Lens", lensWrap));
+      const editCameraBtn = document.createElement("button");
+      editCameraBtn.type = "button";
+      editCameraBtn.className = "sd-tutorial-input sd-tutorial-action";
+      editCameraBtn.textContent = "Edit Camera Pose";
+      editCameraBtn.addEventListener("click", () => {
+        this.app.tutorialExamples?.editTutorialCamera?.();
+      });
+      editor.appendChild(makeField("Camera pose", editCameraBtn));
+      const note = document.createElement("div");
+      note.className = "sd-tutorial-editor-note";
+      note.textContent = "Changes update the tutorial live. Use Save Example JSON to keep them.";
+      editor.appendChild(note);
+      return editor;
+    }
+    renderTutorialSceneSettings(payload) {
+      const content = document.getElementById("scene-content");
+      const summary = document.getElementById("tutorial-scene-summary");
+      if (!content || !summary) return;
+      if (!payload) {
+        content.classList.remove("tutorial-scene-active");
+        summary.style.display = "none";
+        summary.innerHTML = "";
+        return;
+      }
+      content.classList.add("tutorial-scene-active");
+      summary.style.display = "block";
+      summary.innerHTML = "";
+      const card = document.createElement("div");
+      card.className = "tutorial-scene-card";
+      const badge = document.createElement("div");
+      badge.className = "tutorial-scene-badge";
+      badge.textContent = "TUTORIAL SCENE";
+      const title = document.createElement("h3");
+      title.textContent = payload.scene.title || payload.scene.shortTitle || payload.scene.id;
+      const meta = document.createElement("div");
+      meta.className = "tutorial-scene-meta";
+      meta.textContent = `${payload.scene.director || "Tutorial example"} \xB7 ${payload.scene.aspectRatio || "1.85:1"}`;
+      const stats = document.createElement("div");
+      stats.className = "tutorial-scene-stats";
+      stats.innerHTML = `
+            <span><b>${payload.actors?.length || 0}</b> actors</span>
+            <span><b>${payload.props?.length || 0}</b> props</span>
+            <span><b>${payload.cameras?.length || 0}</b> cameras</span>
+            <span><b>${payload.cuts?.length || 0}</b> cuts</span>
+        `;
+      const cameraList = document.createElement("div");
+      cameraList.className = "tutorial-scene-cameras";
+      for (const camera of payload.cameras || []) {
+        const row = document.createElement("div");
+        const label = document.createElement("span");
+        label.textContent = camera.label || camera.id;
+        const lens = document.createElement("code");
+        lens.textContent = camera.lens ? `${Math.round(camera.lens)}mm` : "";
+        row.append(label, lens);
+        cameraList.appendChild(row);
+      }
+      card.append(badge, title, meta, stats, cameraList);
+      summary.appendChild(card);
+    }
+    showCameraProperties(rig) {
+      if (!rig) return;
+      this._cameraPropertiesRigId = rig.id;
+      document.querySelector('.right-tab[data-right-tab="object-properties"]')?.click();
+      const content = this.propsContent;
+      if (!content) return;
+      content.innerHTML = "";
+      const header = document.createElement("div");
+      header.className = "property-group property-name-group";
+      const nameInput = document.createElement("input");
+      nameInput.type = "text";
+      nameInput.className = "property-name-input";
+      nameInput.value = rig.name || "Camera";
+      nameInput.title = "Edit camera name";
+      nameInput.addEventListener("change", () => {
+        const next = nameInput.value.trim();
+        if (!next) {
+          nameInput.value = rig.name;
+          return;
+        }
+        rig.name = next;
+        rig.group.name = `Camera ${next}`;
+        this.app.staging?.cameras?.refreshUI?.();
+        this.app.staging?.shotManager?.refreshUI?.();
+        this.renderHierarchyPanel();
+      });
+      nameInput.addEventListener("keydown", (event) => {
+        if (event.key === "Enter") nameInput.blur();
+      });
+      header.appendChild(nameInput);
+      content.appendChild(header);
+      const group = document.createElement("div");
+      group.className = "property-group";
+      const title = document.createElement("div");
+      title.className = "property-label";
+      title.textContent = "Camera Properties";
+      group.appendChild(title);
+      const makeRow = (label, control) => {
+        const row = document.createElement("label");
+        row.className = "camera-props-row";
+        const span = document.createElement("span");
+        span.textContent = label;
+        row.append(span, control);
+        group.appendChild(row);
+      };
+      const lens = document.createElement("select");
+      lens.className = "camera-preset-select";
+      lens.innerHTML = [12, 16, 24, 35, 50, 85, 135].map(
+        (value) => `<option value="${value}"${value === rig.lens.focalLength ? " selected" : ""}>${value}mm</option>`
+      ).join("");
+      lens.onchange = () => {
+        this.app.staging.cameras.setLens(rig, parseFloat(lens.value), null);
+        this.showCameraProperties(rig);
+      };
+      makeRow("Lens", lens);
+      const sensor = document.createElement("select");
+      sensor.className = "camera-preset-select";
+      sensor.innerHTML = Object.entries({ fullFrame: "Full Frame", super35: "Super 35", mft: "MFT" }).map(([value, label]) => `<option value="${value}"${value === rig.lens.sensor ? " selected" : ""}>${label}</option>`).join("");
+      sensor.onchange = () => {
+        this.app.staging.cameras.setLens(rig, null, sensor.value);
+        this.showCameraProperties(rig);
+      };
+      makeRow("Sensor", sensor);
+      const aspect2 = document.createElement("select");
+      aspect2.className = "camera-preset-select";
+      aspect2.innerHTML = Object.keys({ "16:9": 1, "2.39:1": 1, "1.85:1": 1, "4:3": 1, "1:1": 1 }).map((value) => `<option value="${value}"${value === rig.aspect ? " selected" : ""}>${value}</option>`).join("");
+      aspect2.onchange = () => {
+        this.app.staging.cameras.setAspect(rig, aspect2.value);
+        this.showCameraProperties(rig);
+      };
+      makeRow("Aspect", aspect2);
+      if (!rig.isDefault) {
+        const actions = document.createElement("div");
+        actions.className = "camera-props-actions";
+        const remove = document.createElement("button");
+        remove.type = "button";
+        remove.className = "btn sm";
+        remove.textContent = "Delete";
+        remove.onclick = () => {
+          this.app.staging.cameras.removeRig(rig.id);
+          this._cameraPropertiesRigId = null;
+          this.renderPropertiesPanel(this.app.selectedObject);
+          this.renderHierarchyPanel();
+        };
+        actions.appendChild(remove);
+        group.appendChild(actions);
+      }
+      const meta = document.createElement("div");
+      meta.className = "tutorial-shot-property-info";
+      meta.textContent = `${rig.isDefault ? "Default camera" : "Scene camera"} \xB7 ${Math.round(rig.lens.focalLength)}mm ${rig.lens.sensor} \xB7 ${rig.aspect}`;
+      group.appendChild(meta);
+      content.appendChild(group);
     }
     generateMaterialPreview(colorHex, metalness = 0.2, roughness = 0.3, opacity = 1, clearcoat = 0, transmission = 0, sheen = 0, alpha = 1, size = 96, layers = null) {
       const canvas = document.createElement("canvas");
@@ -34603,14 +35056,18 @@
     renderAssetsPanel(tab = "colors", searchQuery = "") {
       const colorsContent = document.getElementById("asset-colors");
       const modelsContent = document.getElementById("asset-models");
+      const camerasContent = document.getElementById("asset-cameras");
       const assetsList = document.getElementById("assets-list");
       if (colorsContent) colorsContent.style.display = tab === "colors" ? "flex" : "none";
       if (modelsContent) modelsContent.style.display = tab === "models" ? "flex" : "none";
+      if (camerasContent) camerasContent.style.display = tab === "cameras" ? "flex" : "none";
       if (assetsList) assetsList.style.display = "none";
       if (tab === "colors") {
         this.renderPalette();
       } else if (tab === "models") {
         this.renderSceneModelAssets();
+      } else if (tab === "cameras") {
+        this.renderCameraAssets();
       }
     }
     setupCameraNudge() {
@@ -34774,6 +35231,10 @@
     }
     applySceneView(view) {
       this.exitPreviewForEditorNavigation();
+      if (view === "reset" || view === "home") {
+        this.applyCameraNudge("home");
+        return;
+      }
       const camera = this.app.camera;
       const target = this.app.orbit?.target || new Vector3(0, 1.5, 0);
       const distance = Math.max(1, camera.position.distanceTo(target));
@@ -34782,7 +35243,11 @@
       else if (view === "side") offset.set(distance, 0, 0);
       else if (view === "back") offset.set(0, 0, -distance);
       else if (view === "top") offset.set(0, distance, 1e-3);
-      else return;
+      else if (view === "iso") offset.set(distance * 0.62, distance * 0.68, distance * 0.72);
+      else if (view === "eye") offset.set(distance * 0.82, 1.65 - target.y, distance * 0.82);
+      else if (view === "reverse") {
+        offset.copy(camera.position).sub(target).applyAxisAngle(new Vector3(0, 1, 0), Math.PI);
+      } else return;
       camera.up.set(0, 1, 0);
       if (view === "top") camera.up.set(0, 0, -1);
       camera.position.copy(target).add(offset);
@@ -34793,9 +35258,181 @@
         this.app.orbit.update();
       }
     }
+    renderCameraAssets() {
+      const container = document.getElementById("scene-camera-assets");
+      if (!container) return;
+      if (this._tutorialScenePayload && this.app.tutorialExamples?.activeId) {
+        this.renderTutorialCameraAssets(container, this._tutorialScenePayload);
+        return;
+      }
+      const rigs = this.app.staging?.cameras?.rigs || [];
+      if (!rigs.length) {
+        container.innerHTML = '<div class="scene-model-empty">No cameras in the scene yet.</div>';
+        return;
+      }
+      container.innerHTML = "";
+      for (const rig of rigs) {
+        const card = document.createElement("div");
+        card.className = "scene-model-card scene-camera-card";
+        card.dataset.cameraId = rig.id;
+        const head = document.createElement("div");
+        head.className = "scene-model-card-head";
+        const icon = document.createElement("i");
+        icon.className = "fas fa-video";
+        const copy = document.createElement("span");
+        const name = document.createElement("b");
+        name.textContent = rig.name || "Camera";
+        const meta = document.createElement("small");
+        const lens = Math.round(rig.lens?.focalLength ?? 35);
+        meta.textContent = `${lens}mm \u2022 ${rig.aspect || "16:9"}${rig.isDefault ? " \u2022 default" : ""}`;
+        copy.append(name, meta);
+        head.append(icon, copy);
+        const row = document.createElement("div");
+        row.className = "scene-model-card-colour";
+        const swatch = document.createElement("span");
+        swatch.className = "scene-camera-swatch";
+        const hex = `#${Number(rig.color || 55807).toString(16).padStart(6, "0")}`;
+        swatch.style.background = hex;
+        const code = document.createElement("code");
+        code.textContent = rig.isDefault ? "DEFAULT" : hex.toUpperCase();
+        const select = document.createElement("button");
+        select.type = "button";
+        select.textContent = "Select";
+        select.addEventListener("click", () => this.selectCameraAsset(rig));
+        row.append(swatch, code, select);
+        card.append(head, row);
+        card.addEventListener("click", (event) => {
+          if (event.target.closest("button, input")) return;
+          this.selectCameraAsset(rig);
+        });
+        container.appendChild(card);
+      }
+    }
+    renderTutorialCameraAssets(container, payload) {
+      const cameras = payload?.cameras || [];
+      if (!cameras.length) {
+        container.innerHTML = '<div class="scene-model-empty">No cameras in this tutorial scene.</div>';
+        return;
+      }
+      container.innerHTML = "";
+      for (const camera of cameras) {
+        const card = document.createElement("div");
+        card.className = "scene-model-card scene-camera-card";
+        card.dataset.cameraId = camera.id;
+        const head = document.createElement("div");
+        head.className = "scene-model-card-head";
+        const icon = document.createElement("i");
+        icon.className = "fas fa-video";
+        const copy = document.createElement("span");
+        const name = document.createElement("b");
+        name.textContent = camera.label || camera.id;
+        const meta = document.createElement("small");
+        const shotCount = (payload.cuts || []).filter((cut) => cut.cameraId === camera.id).length;
+        meta.textContent = `${Math.round(camera.lens || 35)}mm \u2022 ${shotCount} shot${shotCount === 1 ? "" : "s"}`;
+        copy.append(name, meta);
+        head.append(icon, copy);
+        const row = document.createElement("div");
+        row.className = "scene-model-card-colour";
+        const swatch = document.createElement("span");
+        swatch.className = "scene-camera-swatch";
+        swatch.style.background = "#38bdf8";
+        const code = document.createElement("code");
+        code.textContent = "TUTORIAL";
+        const select = document.createElement("button");
+        select.type = "button";
+        select.textContent = "Select";
+        select.addEventListener("click", () => {
+          this.app.tutorialExamples?.selectTutorialCamera?.(camera.id);
+        });
+        row.append(swatch, code, select);
+        card.append(head, row);
+        card.addEventListener("click", (event) => {
+          if (event.target.closest("button, input")) return;
+          this.app.tutorialExamples?.selectTutorialCamera?.(camera.id);
+        });
+        container.appendChild(card);
+      }
+    }
+    selectCameraAsset(rig) {
+      if (!rig) return;
+      this.showCameraProperties(rig);
+    }
+    renderTutorialModelAssets(container, payload) {
+      const actors = payload?.actors || [];
+      const props = payload?.props || [];
+      if (!actors.length && !props.length) {
+        container.innerHTML = '<div class="scene-model-empty">No set pieces or actors in this tutorial scene.</div>';
+        return;
+      }
+      container.innerHTML = "";
+      const addCard = ({ iconClass, name, metaText, colour, codeText, onSelect, clickable }) => {
+        const card = document.createElement("div");
+        card.className = "scene-model-card";
+        const head = document.createElement("div");
+        head.className = "scene-model-card-head";
+        const icon = document.createElement("i");
+        icon.className = iconClass;
+        const copy = document.createElement("span");
+        const nameEl = document.createElement("b");
+        nameEl.textContent = name;
+        const meta = document.createElement("small");
+        meta.textContent = metaText;
+        copy.append(nameEl, meta);
+        head.append(icon, copy);
+        const row = document.createElement("div");
+        row.className = "scene-model-card-colour";
+        const swatch = document.createElement("span");
+        swatch.className = "scene-camera-swatch";
+        swatch.style.background = colour || "#64748b";
+        const code = document.createElement("code");
+        code.textContent = codeText;
+        row.append(swatch, code);
+        if (onSelect) {
+          const select = document.createElement("button");
+          select.type = "button";
+          select.textContent = "Select";
+          select.addEventListener("click", onSelect);
+          row.appendChild(select);
+        }
+        card.append(head, row);
+        if (clickable && onSelect) {
+          card.addEventListener("click", (event) => {
+            if (event.target.closest("button, input")) return;
+            onSelect();
+          });
+        }
+        container.appendChild(card);
+      };
+      for (const actor of actors) {
+        addCard({
+          iconClass: "fas fa-user",
+          name: actor.name || actor.id,
+          metaText: `Actor \u2022 ${actor.pose || "standing"}`,
+          colour: actor.color,
+          codeText: String(actor.color || "ACTOR").toUpperCase(),
+          onSelect: () => this.app.tutorialExamples?.selectTutorialActor?.(actor.id),
+          clickable: true
+        });
+      }
+      for (const prop of props) {
+        addCard({
+          iconClass: "fas fa-cube",
+          name: prop.label || prop.type || prop.id,
+          metaText: `Set prop \u2022 ${prop.type || "prop"}`,
+          colour: prop.color || "#64748b",
+          codeText: prop.color ? String(prop.color).toUpperCase() : "PROP",
+          onSelect: null,
+          clickable: false
+        });
+      }
+    }
     renderSceneModelAssets() {
       const container = document.getElementById("scene-model-assets");
       if (!container) return;
+      if (this._tutorialScenePayload && this.app.tutorialExamples?.activeId) {
+        this.renderTutorialModelAssets(container, this._tutorialScenePayload);
+        return;
+      }
       const objects = this.app.getAllObjects ? this.app.getAllObjects() : this.app.objects;
       const seenObjects = /* @__PURE__ */ new Set();
       const groups = /* @__PURE__ */ new Map();
@@ -35091,6 +35728,52 @@
         if (event.target === modal) this.closePoseEditor();
       });
     }
+    getCameraTypePresets() {
+      return {
+        wide: {
+          name: "Wide",
+          position: new Vector3(11, 4.2, 15),
+          target: new Vector3(0, 1.2, 0),
+          lens: 24,
+          aspect: "2.39:1"
+        },
+        twoShot: {
+          name: "Two-Shot",
+          position: new Vector3(8, 2.6, 11),
+          target: new Vector3(0, 1.25, 0),
+          lens: 35,
+          aspect: "1.85:1"
+        },
+        medium: {
+          name: "Medium",
+          position: new Vector3(5.5, 2.1, 7.5),
+          target: new Vector3(0, 1.35, 0),
+          lens: 50,
+          aspect: "1.85:1"
+        },
+        ots: {
+          name: "OTS",
+          position: new Vector3(3.2, 1.85, 4.4),
+          target: new Vector3(0, 1.4, 0),
+          lens: 50,
+          aspect: "1.85:1"
+        },
+        closeUp: {
+          name: "Close-Up",
+          position: new Vector3(2.1, 1.65, 2.9),
+          target: new Vector3(0, 1.45, 0),
+          lens: 85,
+          aspect: "2.39:1"
+        },
+        pov: {
+          name: "POV",
+          position: new Vector3(0, 1.68, 2.6),
+          target: new Vector3(0, 1.38, -4),
+          lens: 24,
+          aspect: "1.85:1"
+        }
+      };
+    }
     setupCameraTab() {
       const cameras = this.app.staging?.cameras;
       if (!cameras) return;
@@ -35122,7 +35805,15 @@
       if (addBtn && !addBtn.dataset.wired) {
         addBtn.dataset.wired = "true";
         addBtn.addEventListener("click", () => {
-          const rig = cameras.addRig();
+          const presetId = document.getElementById("camera-rig-preset")?.value || "custom";
+          const presets = this.getCameraTypePresets();
+          const preset = presets[presetId];
+          const rig = preset ? cameras.addRig(preset.name, preset.position, {
+            target: preset.target,
+            lens: { focalLength: preset.lens, sensor: "super35" },
+            aspect: preset.aspect
+          }) : cameras.addRig();
+          if (rig) rig.presetType = preset ? presetId : "custom";
           this._openCameraRigId = rig?.id || null;
           this.refreshCameraRigList();
         });
@@ -35163,6 +35854,21 @@
         timelineBtn.addEventListener("click", () => this.app.staging.shotManager.toggleUI());
       }
       this.refreshCameraRigList();
+    }
+    refreshShotDesignerCameraOptions() {
+      const cameras = this.app.staging?.cameras;
+      const select = document.getElementById("sd-camera-select");
+      if (!cameras || !select) return;
+      const current = select.value;
+      select.innerHTML = '<option value="">-- Select Camera --</option>';
+      cameras.rigs.forEach((rig) => {
+        const option = document.createElement("option");
+        option.value = rig.id;
+        option.textContent = rig.isDefault ? "Default Camera" : `Cam ${rig.name}`;
+        select.appendChild(option);
+      });
+      const shot = this.app.staging?.shotManager?.selectedShot;
+      select.value = cameras.get(current) ? current : shot?.cameraId || cameras.defaultRig?.id || "";
     }
     refreshCameraRigList() {
       const cameras = this.app.staging?.cameras;
@@ -35279,6 +35985,10 @@
         }
         listDiv.appendChild(item);
       });
+      this.refreshShotDesignerCameraOptions();
+      if (document.getElementById("sd-shots-list") && this._shotDesignerOpenIndex != null) {
+        this.renderShotDesignerList();
+      }
     }
     // =============================================
     // FLOATING CAMERA CONTROLS
@@ -35290,8 +36000,6 @@
       const sensorSelect = document.getElementById("floating-camera-sensor");
       const aspectSelect = document.getElementById("floating-camera-aspect");
       const closeBtn = document.getElementById("floating-camera-close");
-      const viewBtn = document.getElementById("floating-camera-view");
-      const frameBtn = document.getElementById("floating-camera-frame");
       const deleteBtn = document.getElementById("floating-camera-delete");
       if (lensSelect) {
         lensSelect.innerHTML = "";
@@ -35337,20 +36045,6 @@
           document.getElementById("floating-camera-controls").classList.add("hidden");
         };
       }
-      if (viewBtn) {
-        viewBtn.onclick = () => {
-          cameras.viewingRigId = cameras.selectedRig?.id || null;
-          if (this.app.orbit) this.app.orbit.enabled = !cameras.viewingRigId;
-          this.refreshCameraRigList();
-          this.updateFloatingCameraControls(cameras.selectedRig);
-        };
-      }
-      if (frameBtn) {
-        frameBtn.onclick = () => {
-          cameras.frameCameraFromView();
-          this.refreshCameraRigList();
-        };
-      }
       if (deleteBtn) {
         deleteBtn.onclick = () => {
           cameras.deleteSelectedRig();
@@ -35378,7 +36072,6 @@
       const lensSelect = document.getElementById("floating-camera-lens");
       const sensorSelect = document.getElementById("floating-camera-sensor");
       const aspectSelect = document.getElementById("floating-camera-aspect");
-      const viewBtn = document.getElementById("floating-camera-view");
       if (!rig) return;
       if (lensSelect && document.activeElement !== lensSelect) {
         lensSelect.value = rig.lens.focalLength;
@@ -35388,11 +36081,6 @@
       }
       if (aspectSelect && document.activeElement !== aspectSelect) {
         aspectSelect.value = rig.aspect;
-      }
-      if (viewBtn) {
-        const isViewing = this.app.staging.cameras.viewingRigId === rig.id;
-        viewBtn.textContent = isViewing ? "Exit View" : "View";
-        viewBtn.classList.toggle("active", isViewing);
       }
     }
     // =============================================
@@ -35407,13 +36095,7 @@
       const emptyState = document.getElementById("sd-empty");
       if (!shotManager || !cameras || !cameraSelect || !shotsList) return;
       if (details) details.style.display = "none";
-      cameraSelect.innerHTML = '<option value="">-- Select Camera --</option>';
-      cameras.rigs.forEach((rig) => {
-        const option = document.createElement("option");
-        option.value = rig.id;
-        option.textContent = rig.isDefault ? "Default Camera" : `Cam ${rig.name}`;
-        cameraSelect.appendChild(option);
-      });
+      this.refreshShotDesignerCameraOptions();
       cameraSelect.value = shotManager.selectedShot?.cameraId || cameras.defaultRig?.id || "";
       const addBtn = document.getElementById("sd-add-shot");
       if (addBtn) addBtn.onclick = () => {
@@ -35548,6 +36230,39 @@
         shot.cameraId = cameraSelect.value;
         this.renderShotDesignerList();
       };
+      const activeRig = cameras.get(shot.cameraId);
+      const cameraTypeSelect = document.createElement("select");
+      cameraTypeSelect.className = "shot-designer-select";
+      cameraTypeSelect.innerHTML = [
+        ["custom", "Custom / Current"],
+        ["wide", "Wide / Establishing"],
+        ["twoShot", "Two-Shot"],
+        ["medium", "Medium Single"],
+        ["ots", "Over-the-Shoulder"],
+        ["closeUp", "Close-Up"],
+        ["pov", "POV"]
+      ].map(([value, label]) => `<option value="${value}"${(activeRig?.presetType || "custom") === value ? " selected" : ""}>${label}</option>`).join("");
+      cameraTypeSelect.onchange = () => {
+        const type = cameraTypeSelect.value;
+        const rig = cameras.get(shot.cameraId);
+        if (!rig) return;
+        if (type === "custom") {
+          rig.presetType = "custom";
+          this.renderShotDesignerList();
+          return;
+        }
+        const preset = this.getCameraTypePresets()[type];
+        if (!preset) return;
+        rig.group.position.copy(preset.position);
+        cameras.aimAt(rig, preset.target);
+        cameras.setLens(rig, preset.lens, "super35");
+        cameras.setAspect(rig, preset.aspect);
+        rig.presetType = type;
+        cameras.refreshUI?.();
+        shotManager.refreshUI?.();
+        this.renderShotDesignerList();
+        this.showNotification?.(`Camera type applied: ${preset.name}`, "success");
+      };
       const moveSelect = document.createElement("select");
       moveSelect.className = "shot-designer-select";
       moveSelect.innerHTML = shotManager.getMoveOptions(shot.move);
@@ -35580,6 +36295,7 @@
       speedWrap.append(minus, speedValue, plus);
       body.append(
         row("Camera", cameraSelect),
+        row("Camera type", cameraTypeSelect),
         row("Camera move", moveSelect),
         durationRow,
         row("Speed", speedWrap)
@@ -35932,6 +36648,10 @@
     renderPalette() {
       const container = document.getElementById("palette-container");
       if (!container) return;
+      if (this._tutorialPalette && this.app.tutorialExamples?.activeId) {
+        this.renderTutorialPalette(container, this._tutorialPalette);
+        return;
+      }
       this.ensurePaletteGroups();
       container.innerHTML = "";
       this.assets.paletteGroups.forEach((group, groupIndex) => {
@@ -36033,6 +36753,37 @@
           });
           colorsContainer.appendChild(swatch);
         });
+        groupContainer.appendChild(colorsContainer);
+        container.appendChild(groupContainer);
+      });
+    }
+    renderTutorialPalette(container, palette) {
+      container.innerHTML = "";
+      const groups = palette?.groups?.length ? palette.groups : [{ name: palette?.name || "Tutorial", colors: [] }];
+      groups.forEach((group, groupIndex) => {
+        const groupContainer = document.createElement("div");
+        groupContainer.className = `palette-group${groupIndex === 0 ? " active-palette" : ""}`;
+        const header = document.createElement("div");
+        header.className = "palette-group-header";
+        header.innerHTML = `
+                <span class="palette-group-toggle">\u25BC</span>
+                <span class="palette-group-name">${group.name}</span>
+                ${groupIndex === 0 ? '<span class="palette-active-badge">Tutorial</span>' : ""}
+            `;
+        groupContainer.appendChild(header);
+        const colorsContainer = document.createElement("div");
+        colorsContainer.className = "palette-group-colors";
+        for (const color of group.colors || []) {
+          const swatch = document.createElement("div");
+          swatch.className = "swatch";
+          swatch.style.backgroundColor = color;
+          swatch.title = `${color} \u2014 click to apply`;
+          swatch.addEventListener("click", (event) => {
+            event.stopPropagation();
+            this.setPaletteColor(color);
+          });
+          colorsContainer.appendChild(swatch);
+        }
         groupContainer.appendChild(colorsContainer);
         container.appendChild(groupContainer);
       });
@@ -38360,7 +39111,129 @@
       wrap3.appendChild(customRow);
       return wrap3;
     }
+    showTutorialShotProperties(payload) {
+      if (!this.app.tutorialExamples?.activeId || !payload?.cut || !payload?.scene) return;
+      const key = `${payload.scene.id}:${payload.cutIndex}`;
+      if (this._lastTutorialCutKey !== key) {
+        this._lastTutorialCutKey = key;
+        const activeTab = document.querySelector(".right-tab.active")?.dataset.rightTab;
+        if (activeTab !== "shot-designer") {
+          document.querySelector('.right-tab[data-right-tab="object-properties"]')?.click();
+        }
+      }
+      this._tutorialShotPayload = payload;
+      this._tutorialScenePayload = payload;
+      this._tutorialPalette = payload.palette || null;
+      this.renderTutorialShotProperties(payload);
+      this.renderTutorialShotDesigner(payload);
+      this.renderTutorialSceneSettings(payload);
+      this.renderSceneModelAssets();
+      this.renderCameraAssets();
+      this.renderHierarchyPanel();
+      this.renderPalette();
+    }
+    clearTutorialShotProperties() {
+      this._tutorialShotPayload = null;
+      this._tutorialScenePayload = null;
+      this._tutorialPalette = null;
+      this._lastTutorialCutKey = null;
+      this.renderTutorialShotDesigner(null);
+      this.renderTutorialSceneSettings(null);
+      this.renderSceneModelAssets();
+      this.renderCameraAssets();
+      this.renderPalette();
+      this.renderHierarchyPanel();
+      if (this.propsContent) this.renderPropertiesPanel(this.app.selectedObject);
+    }
+    renderTutorialShotProperties(payload) {
+      const content = this.propsContent;
+      if (!content) return;
+      content.innerHTML = "";
+      const header = document.createElement("div");
+      header.className = "property-group property-name-group";
+      const nameInput = document.createElement("input");
+      nameInput.type = "text";
+      nameInput.className = "property-name-input";
+      nameInput.value = payload.cut.name || "";
+      nameInput.placeholder = "Shot name";
+      nameInput.title = "Edit this shot name";
+      nameInput.addEventListener("change", () => {
+        const next = nameInput.value.trim();
+        if (next) this.app.tutorialExamples?.setShotName?.(next);
+      });
+      nameInput.addEventListener("keydown", (event) => {
+        if (event.key === "Enter") {
+          event.preventDefault();
+          nameInput.blur();
+        }
+      });
+      header.appendChild(nameInput);
+      content.appendChild(header);
+      const group = document.createElement("div");
+      group.className = "property-group";
+      const groupTitle = document.createElement("div");
+      groupTitle.className = "property-label";
+      groupTitle.textContent = "Shot Properties";
+      group.appendChild(groupTitle);
+      const makeRow = (label, control) => {
+        const row = document.createElement("div");
+        row.className = "tutorial-shot-property-row";
+        const span = document.createElement("span");
+        span.textContent = label;
+        row.append(span, control);
+        group.appendChild(row);
+      };
+      const sceneSelect = document.createElement("select");
+      sceneSelect.className = "tutorial-shot-property-select";
+      for (const scene of payload.scenes || []) {
+        const option = document.createElement("option");
+        option.value = scene.id;
+        option.textContent = scene.title || scene.id;
+        option.selected = scene.id === payload.scene.id;
+        sceneSelect.appendChild(option);
+      }
+      sceneSelect.addEventListener("change", () => {
+        this.app.tutorialExamples?.setShotScene?.(sceneSelect.value);
+      });
+      makeRow("Scene", sceneSelect);
+      const cameraSelect = document.createElement("select");
+      cameraSelect.className = "tutorial-shot-property-select";
+      for (const camera of payload.cameras || []) {
+        const option = document.createElement("option");
+        option.value = camera.id;
+        option.textContent = `${camera.label || camera.id}${camera.lens ? ` \xB7 ${Math.round(camera.lens)}mm` : ""}`;
+        option.selected = camera.id === payload.cut.cameraId;
+        cameraSelect.appendChild(option);
+      }
+      cameraSelect.addEventListener("change", () => {
+        this.app.tutorialExamples?.setShotCamera?.(cameraSelect.value);
+      });
+      makeRow("Camera", cameraSelect);
+      const filmSelect = document.createElement("select");
+      filmSelect.className = "tutorial-shot-property-select";
+      for (const aspect2 of ["2.39:1", "1.85:1", "1.66:1", "1.37:1", "16:9"]) {
+        const option = document.createElement("option");
+        option.value = aspect2;
+        option.textContent = aspect2;
+        option.selected = aspect2 === payload.scene.aspectRatio;
+        filmSelect.appendChild(option);
+      }
+      filmSelect.addEventListener("change", () => {
+        this.app.tutorialExamples?.setShotFilmType?.(filmSelect.value);
+      });
+      makeRow("Film type", filmSelect);
+      const info = document.createElement("div");
+      info.className = "tutorial-shot-property-info";
+      info.textContent = `Cut ${String((payload.cutIndex ?? 0) + 1).padStart(2, "0")} \xB7 ${payload.cut.movement || "STATIC"}${payload.cut.cameraLens ? ` \xB7 ${payload.cut.cameraLens}` : ""}`;
+      group.appendChild(info);
+      content.appendChild(group);
+    }
     renderPropertiesPanel(selectedObject) {
+      this._cameraPropertiesRigId = null;
+      if (this._tutorialShotPayload && this.app.tutorialExamples?.activeId) {
+        this.renderTutorialShotProperties(this._tutorialShotPayload);
+        return;
+      }
       this.propsContent.innerHTML = "";
       if (!selectedObject) {
         this.propsContent.innerHTML = '<div class="empty-state"> <p>Click on an object to edit properties</p><br> <p>Right click to deselect an object</p></div>';
@@ -38409,9 +39282,42 @@
           title = "Staging Object";
         }
       }
+      const labelTarget = isCharacter ? characterModel : obj;
+      const canEditLabel = !isFigurePart && (isCharacter ? obj === characterModel : true);
       const header = document.createElement("div");
-      header.className = "property-group";
-      header.innerHTML = `<div style="font-weight:bold; color:var(--accent-primary); border-bottom:1px solid #333; padding-bottom:5px;">${title}</div>`;
+      header.className = "property-group property-name-group";
+      if (canEditLabel) {
+        const nameInput = document.createElement("input");
+        nameInput.type = "text";
+        nameInput.className = "property-name-input";
+        nameInput.value = labelTarget.userData.name || (isCharacter ? title : labelTarget.name || title);
+        nameInput.placeholder = "Object label";
+        nameInput.title = "Edit this object's label";
+        nameInput.setAttribute("aria-label", "Object label");
+        const applyName = () => {
+          const next = nameInput.value.trim();
+          if (!next) {
+            nameInput.value = labelTarget.userData.name || labelTarget.name || title;
+            return;
+          }
+          labelTarget.userData.name = next;
+          if (labelTarget === obj || isCharacter) obj.name = next;
+          this.renderHierarchyPanel();
+        };
+        nameInput.addEventListener("change", applyName);
+        nameInput.addEventListener("keydown", (event) => {
+          if (event.key === "Enter") {
+            event.preventDefault();
+            nameInput.blur();
+          }
+        });
+        header.appendChild(nameInput);
+      } else {
+        const heading = document.createElement("div");
+        heading.className = "property-object-title";
+        heading.textContent = title;
+        header.appendChild(heading);
+      }
       this.propsContent.appendChild(header);
       if (isFigurePart) {
         const jointGroup = document.createElement("div");
@@ -39130,32 +40036,6 @@
       btnRow.className = "input-row";
       btnRow.style.gap = "8px";
       btnRow.style.marginTop = "8px";
-      const viewBtn = document.createElement("button");
-      viewBtn.className = "btn primary";
-      viewBtn.style.flex = "1";
-      viewBtn.style.fontSize = "0.75rem";
-      viewBtn.textContent = this.app.staging.cameras.viewingRigId === rig.id ? "Exit View" : "View Through";
-      viewBtn.onclick = () => {
-        if (this.app.staging.cameras.viewingRigId === rig.id) {
-          this.app.staging.cameras.cycleViewThrough();
-        } else {
-          this.app.staging.cameras.viewingRigId = rig.id;
-          if (this.app.orbit) this.app.orbit.enabled = false;
-          this.app.ui?.showNotification(`Viewing through Camera ${rig.name}`, "info");
-        }
-        this.renderPropertiesPanel(this.app.selectedObject);
-      };
-      btnRow.appendChild(viewBtn);
-      const frameBtn = document.createElement("button");
-      frameBtn.className = "btn";
-      frameBtn.style.flex = "1";
-      frameBtn.style.fontSize = "0.75rem";
-      frameBtn.textContent = "Frame from View";
-      frameBtn.onclick = () => {
-        this.app.staging.cameras.setFromCurrentView(rig);
-        this.app.ui?.showNotification(`Camera ${rig.name} framed from current view`, "success");
-      };
-      btnRow.appendChild(frameBtn);
       const deleteBtn = document.createElement("button");
       deleteBtn.className = "btn";
       deleteBtn.style.flex = "1";
@@ -46905,9 +47785,19 @@ void main(){
     const geometry = new BufferGeometry();
     const material = new LineBasicMaterial({ color, transparent: true, opacity: 0.9 });
     const lines = new LineSegments(geometry, material);
+    const volumeGeometry = new BufferGeometry();
+    const volumeMaterial = new MeshBasicMaterial({
+      color,
+      transparent: true,
+      opacity: 0.09,
+      side: DoubleSide,
+      depthWrite: false
+    });
+    const volume = new Mesh(volumeGeometry, volumeMaterial);
+    volume.renderOrder = 3;
     const group = new Group();
     group.name = "frustum";
-    group.add(lines);
+    group.add(volume, lines);
     function update(vFovDeg, aspect2, depth = 2.5) {
       const vHalf = Math.tan(MathUtils.degToRad(vFovDeg) / 2) * depth;
       const hHalf = vHalf * aspect2;
@@ -46918,18 +47808,23 @@ void main(){
         [-hHalf, vHalf, -depth]
       ];
       const verts = [];
+      const volumeVerts = [];
       corners.forEach((p, i) => {
         const n = corners[(i + 1) % 4];
         verts.push(0, 0, 0, ...p);
         verts.push(...p, ...n);
+        volumeVerts.push(0, 0, 0, ...p, ...n);
       });
       geometry.setFromPoints(verts.map((v) => new Vector3(v[0], v[1], v[2])));
+      volumeGeometry.setAttribute("position", new Float32BufferAttribute(volumeVerts, 3));
+      volumeGeometry.computeVertexNormals();
     }
     function setVisible(v) {
       group.visible = v;
     }
     function setColor(hex) {
       material.color.setHex(hex);
+      volumeMaterial.color.setHex(hex);
     }
     return { group, update, setVisible, setColor };
   }
@@ -46947,6 +47842,10 @@ void main(){
     "4:3": 4 / 3,
     "1:1": 1
   };
+  function aimCameraGroup(group, target) {
+    const matrix = new Matrix4().lookAt(group.position, target, group.up);
+    group.quaternion.setFromRotationMatrix(matrix);
+  }
   var RIG_COLORS = [58879, 16752412, 12058434, 16735940, 10316799, 4381183];
   var CameraRigManager = class _CameraRigManager {
     constructor(app) {
@@ -46955,6 +47854,7 @@ void main(){
       this.viewingRigId = null;
       this.activeIndex = 0;
       this.defaultRigId = null;
+      this.showFrustums = false;
     }
     /** Every scene must have a camera that cannot be deleted. */
     ensureDefaultRig() {
@@ -46996,7 +47896,7 @@ void main(){
       if (options.rotation) {
         group.rotation.fromArray(options.rotation);
       } else {
-        group.lookAt(target);
+        aimCameraGroup(group, target);
       }
       const lens = options.lens ? { ...options.lens } : { focalLength: 50, sensor: "fullFrame" };
       const aspect2 = options.aspect || "16:9";
@@ -47095,7 +47995,7 @@ void main(){
     }
     aimAt(rig, target) {
       rig.target.set(target.x, target.y, target.z);
-      rig.group.lookAt(rig.target);
+      aimCameraGroup(rig.group, rig.target);
       rig.camera.updateMatrixWorld(true);
     }
     /** Copy the current editing-camera view into a rig ("lock framing"). */
@@ -47121,6 +48021,15 @@ void main(){
       if (!rig) return null;
       rig.camera.updateMatrixWorld(true);
       return rig.camera;
+    }
+    setViewThrough(rigId) {
+      const rig = this.get(rigId);
+      if (!rig) return false;
+      this.viewingRigId = rig.id;
+      if (this.app.orbit) this.app.orbit.enabled = false;
+      this.refreshUI();
+      this.app.ui?.showNotification?.(`Viewing through ${rig.name}`, "info");
+      return true;
     }
     /** Enter camera view / cycle through rigs / exit back to layout. */
     cycleViewThrough() {
@@ -47155,11 +48064,16 @@ void main(){
       }
       return { x: (W - vw) / 2, y: (H - vh) / 2, width: vw, height: vh };
     }
-    /** Per-frame updates: frustum visibility (hide the rig being viewed). */
+    setShowFrustums(visible) {
+      this.showFrustums = !!visible;
+      this.update();
+    }
+    /** Per-frame updates: POV cones can be shown as editor-only helpers. */
     update() {
       for (const rig of this.rigs) {
-        rig.group.visible = false;
-        rig.frustum.setVisible(false);
+        const show = this.showFrustums && !this.viewingRigId;
+        rig.group.visible = show;
+        rig.frustum.setVisible(show);
       }
     }
     /** Build UI for camera rig controls - now handled by right panel Camera tab. */
@@ -47462,6 +48376,16 @@ void main(){
     }
     get selectedShot() {
       return this.shots[this.selectedShotIndex] || null;
+    }
+    selectShotByOffset(delta) {
+      if (!this.shots.length) return null;
+      const count = this.shots.length;
+      const index = ((this.selectedShotIndex + delta) % count + count) % count;
+      this.playing = false;
+      this.selectedShotIndex = index;
+      this.seek(this.getShotStartTime(index));
+      this.refreshUI();
+      return this.shots[index];
     }
     createShot(cameraId, options = {}) {
       const cameras = this.app.staging?.cameras;
@@ -48064,7 +48988,7 @@ void main(){
         updateScrubber: () => {
           if (label) label.textContent = `${formatTime(this.currentTime)} / ${formatTime(this.duration)}`;
           if (pauseBtn) {
-            pauseBtn.style.display = "inline-block";
+            pauseBtn.style.display = "inline-flex";
             pauseBtn.classList.toggle("active", this.playing);
           }
           const indicator = document.getElementById("shot-time-indicator");
@@ -48095,7 +49019,7 @@ void main(){
     }
     buildTimelineUI() {
       if (this.ui.pauseBtn) {
-        this.ui.pauseBtn.style.display = "inline-block";
+        this.ui.pauseBtn.style.display = "inline-flex";
         this.ui.pauseBtn.classList.toggle("active", this.playing);
       }
       this.buildTimelineTrack(document.querySelector(".shot-timeline-track"));
@@ -49021,7 +49945,9 @@ void main(){
           name: def.name,
           isDefault: !!def.isDefault,
           target: def.target,
-          rotation: def.rotation,
+          // Ignore legacy saved rotation: older builds stored the
+          // group's +Z orientation, which pointed the POV cone backwards.
+          // The target is authoritative, so the rig re-aims correctly.
           lens: def.lens,
           aspect: def.aspect,
           color: def.color
@@ -49903,6 +50829,827 @@ ${xrefOffset}
     setTimeout(() => URL.revokeObjectURL(blobUrl), 6e4);
   }
 
+  // js/tutorialExamples.js
+  var EXAMPLES = [
+    {
+      id: "pulp_fiction_diner",
+      title: "Pulp Fiction \u2014 Diner Opening",
+      subtitle: "Shot-reverse-shot, eyelines and the 180\xB0 axis.",
+      tags: ["Axis", "OTS", "2.39:1"]
+    },
+    {
+      id: "godfather_restaurant",
+      title: "The Godfather \u2014 Louis\u2019 Restaurant",
+      subtitle: "Slow dolly push-in and escalating tension.",
+      tags: ["Dolly", "Lens", "Tension"]
+    },
+    {
+      id: "reservoir_dogs_table",
+      title: "Reservoir Dogs \u2014 Table Debate",
+      subtitle: "A continuous 360\xB0 orbital camera around six men.",
+      tags: ["Orbit", "Ensemble", "360\xB0"]
+    },
+    {
+      id: "citizen_kane_boarding",
+      title: "Citizen Kane \u2014 Boarding House",
+      subtitle: "Deep-focus Z-axis staging across three planes.",
+      tags: ["Deep Focus", "Z-Axis", "1.37:1"]
+    },
+    {
+      id: "jurassic_park_trex",
+      title: "Jurassic Park \u2014 T-Rex Paddock",
+      subtitle: "Scale, sightlines and spatial geography.",
+      tags: ["Scale", "Low Angle", "Night"]
+    },
+    {
+      id: "twelve_angry_men_jury",
+      title: "12 Angry Men \u2014 Jury Room",
+      subtitle: "The lens plot: widening from wide to telephoto.",
+      tags: ["Lens Plot", "Telephoto", "1.66:1"]
+    },
+    {
+      id: "vertigo_bell_tower",
+      title: "Vertigo \u2014 Mission Bell Tower",
+      subtitle: "Contra-zoom / dolly-zoom in a stairwell.",
+      tags: ["Dolly Zoom", "Vertigo", "Stairwell"]
+    },
+    {
+      id: "shining_gold_room",
+      title: "The Shining \u2014 Gold Room",
+      subtitle: "One-point symmetry and an axis flip.",
+      tags: ["Symmetry", "Axis Flip", "Wide"]
+    },
+    {
+      id: "goodfellas_copacabana",
+      title: "Goodfellas \u2014 Copacabana",
+      subtitle: "A continuous Steadicam glide through the club.",
+      tags: ["Steadicam", "Tracking", "Continuous"]
+    },
+    {
+      id: "parasite_living_room",
+      title: "Parasite \u2014 Park House",
+      subtitle: "Vertical class blocking in a modern living room.",
+      tags: ["Blocking", "Vertical", "Wide"]
+    }
+  ];
+  var TutorialExamples = class {
+    constructor(app) {
+      this.app = app;
+      this.host = document.getElementById("tutorial-canvas-host");
+      this.iframe = document.getElementById("tutorial-studio-iframe");
+      this.backBtn = document.getElementById("tutorial-canvas-back");
+      this.titleEl = document.getElementById("tutorial-canvas-title");
+      this.list = document.getElementById("tutorial-examples-list");
+      this.activeId = null;
+      this._onKeyDown = this._onKeyDown.bind(this);
+      this._onMessage = this._onMessage.bind(this);
+      this.init();
+    }
+    init() {
+      this.renderList();
+      if (this.backBtn) this.backBtn.addEventListener("click", () => this.close());
+      window.addEventListener("keydown", this._onKeyDown);
+      window.addEventListener("message", this._onMessage);
+    }
+    renderList() {
+      if (!this.list) return;
+      this.list.innerHTML = EXAMPLES.map((example, index) => `
+            <button type="button" class="tutorial-example-card" data-example-id="${example.id}">
+                <span class="tutorial-example-index">${String(index + 1).padStart(2, "0")}</span>
+                <span class="tutorial-example-copy">
+                    <span class="tutorial-example-title">${example.title}</span>
+                    <span class="tutorial-example-sub">${example.subtitle}</span>
+                    <span class="tutorial-example-tags">
+                        ${example.tags.map((tag) => `<span class="tutorial-example-tag">${tag}</span>`).join("")}
+                    </span>
+                </span>
+            </button>
+        `).join("");
+      this.list.querySelectorAll("[data-example-id]").forEach((button) => {
+        button.addEventListener("click", () => this.open(button.dataset.exampleId));
+      });
+    }
+    urlFor(id, tab = "ref") {
+      return `Examples/examples.html?scene=${encodeURIComponent(id)}&tab=${tab}&embed=director&v=${Date.now()}`;
+    }
+    open(id) {
+      const example = EXAMPLES.find((entry) => entry.id === id);
+      if (!example || !this.host || !this.iframe) return;
+      this.activeId = id;
+      const url = this.urlFor(id, "ref");
+      this.iframe.src = url;
+      if (this.titleEl) this.titleEl.textContent = example.title;
+      this.app.referencePanels?.setMonitorTab("acam");
+      const iframe = this.iframe;
+      this.app.referencePanels?.enterTutorialMode(example.title, {
+        renderLens: () => {
+          try {
+            iframe.contentWindow?.__pixelStagingTutorial?.renderLens?.();
+          } catch (error) {
+          }
+        },
+        getLensCanvas: () => {
+          try {
+            return iframe.contentWindow?.__pixelStagingTutorial?.getLensCanvas?.() || null;
+          } catch (error) {
+            return null;
+          }
+        },
+        setThirds: (checked) => this._callTutorial("setThirds", checked),
+        setSafe: (checked) => this._callTutorial("setSafe", checked),
+        setMask: (mask) => this._callTutorial("setMask", mask),
+        toggleCameraEdit: () => this._callTutorial("toggleCameraEdit")
+      });
+      this.host.classList.add("open");
+      this.host.setAttribute("aria-hidden", "false");
+    }
+    close() {
+      if (!this.host) return;
+      this.host.classList.remove("open");
+      this.host.setAttribute("aria-hidden", "true");
+      this.activeId = null;
+      if (this.iframe) this.iframe.src = "about:blank";
+      this.app.referencePanels?.exitTutorialMode();
+      this.app.ui?.clearTutorialShotProperties?.();
+      if (this.titleEl) this.titleEl.textContent = "Tutorial Director's Stage";
+    }
+    _callTutorial(method, ...args) {
+      try {
+        this.iframe?.contentWindow?.postMessage({
+          type: "pixelstaging:tutorial-command",
+          method,
+          args
+        }, "*");
+        return true;
+      } catch (error) {
+        return null;
+      }
+    }
+    setShotName(name) {
+      this._callTutorial("setCutName", name);
+    }
+    setShotCamera(cameraId) {
+      this._callTutorial("setCutCamera", cameraId);
+    }
+    setShotMovement(movement) {
+      this._callTutorial("setCutMovement", movement);
+    }
+    setShotDuration(seconds) {
+      this._callTutorial("setCutDuration", seconds);
+    }
+    setShotLens(lensMm) {
+      this._callTutorial("setCutLens", lensMm);
+    }
+    setShotScene(sceneId) {
+      this._callTutorial("setScene", sceneId);
+    }
+    setShotFilmType(aspect2) {
+      this._callTutorial("setFilmType", aspect2);
+    }
+    selectTutorialCut(index) {
+      this._callTutorial("selectCut", index);
+    }
+    selectTutorialActor(actorId) {
+      this._callTutorial("selectActor", actorId);
+    }
+    selectTutorialCamera(cameraId) {
+      this._callTutorial("selectCamera", cameraId);
+    }
+    editTutorialCamera() {
+      this._callTutorial("toggleCameraEdit");
+    }
+    saveTutorialExample() {
+      this._callTutorial("saveSceneJson");
+    }
+    saveAllTutorialExamples() {
+      this._callTutorial("saveAllScenesJson");
+    }
+    exportTutorialJson() {
+      this._callTutorial("exportJson");
+    }
+    importTutorialJson() {
+      this._callTutorial("importJson");
+    }
+    _onMessage(event) {
+      if (!this.iframe || event.source !== this.iframe.contentWindow) return;
+      const data = event.data;
+      if (!data) return;
+      if (data.type === "pixelstaging:tutorial-frame") {
+        this.app.referencePanels?.showTutorialFrame?.(data.payload);
+        return;
+      }
+      if (data.type !== "pixelstaging:tutorial-state") return;
+      if (this.activeId && data.payload?.sceneId && data.payload.sceneId !== this.activeId) return;
+      this.app.referencePanels?.showTutorialState(data.payload);
+      this.app.ui?.showTutorialShotProperties?.(data.payload);
+    }
+    _onKeyDown(event) {
+      if (event.key === "Escape" && this.host && this.host.classList.contains("open")) {
+        this.close();
+      }
+    }
+  };
+
+  // js/referencePanels.js
+  init_three_module();
+  var ReferencePanels = class {
+    constructor(app) {
+      this.app = app;
+      this.stillEl = document.getElementById("reference-still");
+      this.videoEl = document.getElementById("reference-video");
+      this.emptyEl = document.getElementById("reference-empty");
+      this.previewEl = document.getElementById("reference-preview");
+      this.metaEl = document.getElementById("reference-meta");
+      this.urlInput = document.getElementById("reference-url-input");
+      this.imageInput = document.getElementById("reference-image-input");
+      this.videoInput = document.getElementById("reference-video-input");
+      this.acamCanvas = document.getElementById("acam-preview-canvas");
+      this.acamTutorialCanvas = document.getElementById("acam-tutorial-canvas");
+      this.acamTutorialFrame = document.getElementById("acam-tutorial-frame");
+      this.acamBadge = document.getElementById("acam-badge");
+      this.acamMeta = document.getElementById("acam-meta");
+      this.tutorialControls = document.getElementById("acam-tutorial-controls");
+      this.tutorialThirds = document.getElementById("acam-show-thirds");
+      this.tutorialSafe = document.getElementById("acam-show-safe");
+      this.tutorialMask = document.getElementById("acam-mask-select");
+      this.tutorialEditCamera = document.getElementById("acam-edit-camera");
+      this.acamSection = document.getElementById("section-acam");
+      this.acamPinBtn = document.getElementById("acam-pin");
+      this.monitorTab = "acam";
+      this.monitorTabs = Array.from(document.querySelectorAll("[data-monitor-tab]"));
+      this.monitorPanes = Array.from(document.querySelectorAll(".right-monitor-pane"));
+      this.acamOriginalParent = this.acamSection?.parentElement || null;
+      this.acamOriginalNext = this.acamSection?.nextElementSibling || null;
+      this.referenceObjectUrl = null;
+      this.tutorialActive = false;
+      this.tutorialProvider = null;
+      this._tutorialDirectFrame = false;
+      this.referenceSection = document.getElementById("section-reference-frame");
+      this.referenceHeader = document.getElementById("reference-frame-header");
+      this.referenceCollapsed = false;
+      try {
+        this.referenceCollapsed = localStorage.getItem("pixelstaging-reference-collapsed") === "1";
+      } catch (error) {
+      }
+      this.applyReferenceCollapsed();
+      try {
+        this.acamPinned = localStorage.getItem("pixelstaging-acam-pinned") === "1";
+      } catch (error) {
+        this.acamPinned = false;
+      }
+      this.previewRenderer = null;
+      this.previewCamera = new PerspectiveCamera(50, 16 / 9, 0.1, 500);
+      this.lastSize = { width: 0, height: 0 };
+      this._lastPreviewAt = 0;
+      this.initEvents();
+      this.applyACamPinned(this.acamPinned, false);
+    }
+    initEvents() {
+      document.getElementById("reference-upload-image")?.addEventListener("click", () => this.imageInput?.click());
+      document.getElementById("reference-upload-video")?.addEventListener("click", () => this.videoInput?.click());
+      this.imageInput?.addEventListener("change", (event) => {
+        const file = event.target.files?.[0];
+        if (file) this.loadFile(file, "image");
+        event.target.value = "";
+      });
+      this.videoInput?.addEventListener("change", (event) => {
+        const file = event.target.files?.[0];
+        if (file) this.loadFile(file, "video");
+        event.target.value = "";
+      });
+      document.getElementById("reference-clear")?.addEventListener("click", () => this.clear());
+      const toggleReference = () => this.setReferenceCollapsed(!this.referenceCollapsed);
+      this.referenceHeader?.addEventListener("click", toggleReference);
+      this.referenceHeader?.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          toggleReference();
+        }
+      });
+      document.getElementById("reference-url-load")?.addEventListener("click", () => this.loadUrl(this.urlInput?.value?.trim() || ""));
+      this.urlInput?.addEventListener("keydown", (event) => {
+        if (event.key === "Enter") this.loadUrl(this.urlInput.value.trim());
+      });
+      if (this.previewEl) {
+        this.previewEl.addEventListener("dragover", (event) => {
+          event.preventDefault();
+          this.previewEl.classList.add("drag-over");
+        });
+        this.previewEl.addEventListener("dragleave", () => this.previewEl.classList.remove("drag-over"));
+        this.previewEl.addEventListener("drop", (event) => {
+          event.preventDefault();
+          this.previewEl.classList.remove("drag-over");
+          const file = event.dataTransfer?.files?.[0];
+          if (!file) return;
+          this.loadFile(file, file.type.startsWith("video/") ? "video" : "image");
+        });
+      }
+      this.tutorialThirds?.addEventListener("change", (event) => {
+        this.tutorialProvider?.setThirds?.(event.target.checked);
+      });
+      this.tutorialSafe?.addEventListener("change", (event) => {
+        this.tutorialProvider?.setSafe?.(event.target.checked);
+      });
+      this.tutorialMask?.addEventListener("change", (event) => {
+        this.tutorialProvider?.setMask?.(event.target.value);
+      });
+      this.tutorialEditCamera?.addEventListener("click", () => {
+        this.tutorialProvider?.toggleCameraEdit?.();
+      });
+      this.acamPinBtn?.addEventListener("click", (event) => {
+        event.stopPropagation();
+        this.applyACamPinned(!this.acamPinned);
+      });
+      this.monitorTabs.forEach((button) => {
+        button.addEventListener("click", () => this.setMonitorTab(button.dataset.monitorTab));
+      });
+      window.addEventListener("resize", () => {
+        this.lastSize = { width: 0, height: 0 };
+      });
+    }
+    setMonitorTab(tab) {
+      this.monitorTab = tab === "reference" ? "reference" : "acam";
+      this.monitorTabs.forEach((button) => {
+        const active = button.dataset.monitorTab === this.monitorTab;
+        button.classList.toggle("active", active);
+        button.setAttribute("aria-selected", String(active));
+      });
+      this.monitorPanes.forEach((pane) => {
+        pane.classList.toggle("active", pane.id === `monitor-pane-${this.monitorTab}`);
+      });
+      this.lastSize = { width: 0, height: 0 };
+      requestAnimationFrame(() => {
+        if (this.tutorialActive) this.updateTutorialACam(true);
+        else this.update();
+      });
+    }
+    applyACamPinned(pinned, persist = true) {
+      this.acamPinned = !!pinned;
+      const section = this.acamSection;
+      const button = this.acamPinBtn;
+      if (section) {
+        if (this.acamPinned) {
+          if (section.parentElement !== document.body) {
+            this.acamOriginalParent = section.parentElement;
+            this.acamOriginalNext = section.nextElementSibling;
+            document.body.appendChild(section);
+          }
+          section.classList.add("acam-pinned");
+          this.lastSize = { width: 0, height: 0 };
+          requestAnimationFrame(() => this.update());
+        } else {
+          section.classList.remove("acam-pinned");
+          if (this.acamOriginalParent && section.parentElement !== this.acamOriginalParent) {
+            if (this.acamOriginalNext?.parentElement === this.acamOriginalParent) {
+              this.acamOriginalParent.insertBefore(section, this.acamOriginalNext);
+            } else {
+              this.acamOriginalParent.appendChild(section);
+            }
+          }
+          this.lastSize = { width: 0, height: 0 };
+        }
+      }
+      if (button) {
+        button.classList.toggle("active", this.acamPinned);
+        button.setAttribute("aria-pressed", String(this.acamPinned));
+        button.title = this.acamPinned ? "Unpin A-Cam" : "Pin A-Cam so it stays visible";
+      }
+      if (persist) {
+        try {
+          localStorage.setItem("pixelstaging-acam-pinned", this.acamPinned ? "1" : "0");
+        } catch (error) {
+        }
+      }
+    }
+    setReferenceCollapsed(collapsed) {
+      this.referenceCollapsed = !!collapsed;
+      this.applyReferenceCollapsed();
+      try {
+        localStorage.setItem("pixelstaging-reference-collapsed", this.referenceCollapsed ? "1" : "0");
+      } catch (error) {
+      }
+    }
+    applyReferenceCollapsed() {
+      if (this.referenceSection) {
+        this.referenceSection.classList.toggle("collapsed", this.referenceCollapsed);
+      }
+      if (this.referenceHeader) {
+        this.referenceHeader.setAttribute("aria-expanded", String(!this.referenceCollapsed));
+      }
+    }
+    setMeta(text) {
+      if (this.metaEl) this.metaEl.textContent = text;
+    }
+    showEmpty() {
+      if (this.emptyEl) this.emptyEl.style.display = "block";
+      if (this.stillEl) this.stillEl.style.display = "none";
+      if (this.videoEl) {
+        this.videoEl.pause();
+        this.videoEl.style.display = "none";
+        this.videoEl.removeAttribute("src");
+      }
+    }
+    clear() {
+      if (this.referenceObjectUrl) {
+        URL.revokeObjectURL(this.referenceObjectUrl);
+        this.referenceObjectUrl = null;
+      }
+      this.showEmpty();
+      if (this.stillEl) this.stillEl.removeAttribute("src");
+      if (this.urlInput) this.urlInput.value = "";
+      this.setMeta("No reference loaded");
+    }
+    loadFile(file, kind) {
+      const url = URL.createObjectURL(file);
+      this.loadSource(url, kind, file.name, true);
+    }
+    loadUrl(url) {
+      if (!url) return;
+      const isVideo = /\.(mp4|webm|mov|m4v|ogv|ogg)(\?|#|$)/i.test(url);
+      this.loadSource(url, isVideo ? "video" : "image", url.split("/").pop() || url, false);
+    }
+    loadSource(url, kind, label, isObjectUrl) {
+      this.clear();
+      if (isObjectUrl) this.referenceObjectUrl = url;
+      if (kind === "video" && this.videoEl) {
+        if (this.emptyEl) this.emptyEl.style.display = "none";
+        if (this.stillEl) this.stillEl.style.display = "none";
+        this.videoEl.src = url;
+        this.videoEl.style.display = "block";
+        this.videoEl.play?.().catch(() => {
+        });
+      } else if (this.stillEl) {
+        if (this.emptyEl) this.emptyEl.style.display = "none";
+        if (this.videoEl) this.videoEl.style.display = "none";
+        this.stillEl.src = url;
+        this.stillEl.style.display = "block";
+      }
+      this.setMeta(`${kind === "video" ? "VIDEO" : "STILL"} \u2022 ${label}`);
+    }
+    getACamState(width, height) {
+      const cameras = this.app.staging?.cameras;
+      const shotManager = this.app.staging?.shotManager;
+      const active = shotManager?.getActiveShot?.();
+      const shot = active?.shot || shotManager?.selectedShot || null;
+      let rig = shot ? cameras?.get(shot.cameraId) : null;
+      if (!rig) rig = cameras?.selectedRig || cameras?.defaultRig || cameras?.rigs?.[0] || null;
+      if (!rig) return null;
+      const camera = rig.camera.clone();
+      if (shot && shotManager?.applyShotMove) {
+        try {
+          shotManager.applyShotMove(camera, rig, shot, 0, 0);
+        } catch (error) {
+        }
+      }
+      camera.aspect = width / Math.max(1, height);
+      camera.updateProjectionMatrix();
+      camera.updateMatrixWorld(true);
+      return { camera, rig, shot };
+    }
+    enterTutorialMode(title = "", provider = null) {
+      this.tutorialActive = true;
+      this.tutorialProvider = provider;
+      this.showEmpty();
+      if (this.stillEl) this.stillEl.removeAttribute("src");
+      if (this.acamTutorialCanvas) this.acamTutorialCanvas.style.display = "none";
+      if (this.acamTutorialFrame) {
+        this.acamTutorialFrame.style.display = "none";
+        this.acamTutorialFrame.removeAttribute("src");
+      }
+      if (this.acamCanvas) this.acamCanvas.style.display = "none";
+      if (this.tutorialControls) this.tutorialControls.style.display = "flex";
+      this._tutorialDirectFrame = false;
+      this.setMeta(title ? `Waiting for ${title} reference\u2026` : "Waiting for tutorial reference\u2026");
+      if (this.acamBadge) this.acamBadge.textContent = "TUTORIAL";
+      if (this.acamMeta) this.acamMeta.textContent = "Waiting for tutorial A-Cam\u2026";
+    }
+    exitTutorialMode() {
+      this.tutorialActive = false;
+      this.tutorialProvider = null;
+      this.lastSize = { width: 0, height: 0 };
+      this._tutorialDirectFrame = false;
+      if (this.acamTutorialCanvas) this.acamTutorialCanvas.style.display = "none";
+      if (this.acamTutorialFrame) {
+        this.acamTutorialFrame.style.display = "none";
+        this.acamTutorialFrame.removeAttribute("src");
+      }
+      if (this.acamCanvas) this.acamCanvas.style.display = "block";
+      if (this.tutorialControls) this.tutorialControls.style.display = "none";
+      this.clear();
+    }
+    showTutorialState(payload) {
+      if (!this.tutorialActive || !payload) return;
+      const reference = payload.reference || {};
+      if (reference.image) {
+        if (this.emptyEl) this.emptyEl.style.display = "none";
+        if (this.videoEl) {
+          this.videoEl.pause?.();
+          this.videoEl.style.display = "none";
+        }
+        if (this.stillEl) {
+          this.stillEl.src = reference.image;
+          this.stillEl.style.display = "block";
+        }
+        const label = reference.sourceLabel || "REFERENCE";
+        this.setMeta(`${label} \u2022 ${reference.caption || payload.cutName || "Tutorial cut"}`);
+      } else {
+        this.showEmpty();
+        this.setMeta(reference.caption || "No tutorial reference");
+      }
+      const acam = payload.acam || {};
+      if (this.acamBadge) {
+        const lens = Math.round(Number(acam.lens) || 0);
+        this.acamBadge.textContent = `${acam.label || "CAM A"}${lens ? ` \u2022 ${lens}mm` : ""}`;
+      }
+      if (this.acamMeta) {
+        this.acamMeta.textContent = acam.meta ? `${acam.meta} \u2022 tutorial A-Cam` : "Tutorial A-Cam";
+      }
+      const controls = payload.controls;
+      if (controls) {
+        if (this.tutorialThirds) this.tutorialThirds.checked = !!controls.thirds;
+        if (this.tutorialSafe) this.tutorialSafe.checked = !!controls.safe;
+        if (this.tutorialMask && controls.mask) this.tutorialMask.value = controls.mask;
+        this.tutorialEditCamera?.classList.toggle("active", !!controls.cameraEditMode);
+      }
+      this.updateTutorialACam(true);
+    }
+    updateTutorialACam(force = false) {
+      if (!this.tutorialActive || !this.acamTutorialCanvas) return;
+      const now2 = performance.now();
+      if (!force && now2 - this._lastPreviewAt < 80) return;
+      this._lastPreviewAt = now2;
+      if (this.acamCanvas) this.acamCanvas.style.display = "none";
+      this.acamTutorialCanvas.style.display = "block";
+      const source = this.tutorialProvider?.getLensCanvas?.();
+      if (!source || !source.width || !source.height) {
+        this._tutorialDirectFrame = false;
+        return;
+      }
+      this.tutorialProvider?.renderLens?.();
+      const rect = this.acamTutorialCanvas.getBoundingClientRect();
+      if (rect.width < 8 || rect.height < 8) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const width = Math.max(1, Math.floor(rect.width * dpr));
+      const height = Math.max(1, Math.floor(rect.height * dpr));
+      if (this.acamTutorialCanvas.width !== width || this.acamTutorialCanvas.height !== height) {
+        this.acamTutorialCanvas.width = width;
+        this.acamTutorialCanvas.height = height;
+      }
+      const ctx = this.acamTutorialCanvas.getContext("2d");
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      try {
+        ctx.drawImage(source, 0, 0, width, height);
+      } catch (error) {
+        return;
+      }
+      this._tutorialDirectFrame = true;
+      if (this.acamTutorialFrame) this.acamTutorialFrame.style.display = "none";
+      this.acamTutorialCanvas.style.display = "block";
+    }
+    /** Cross-origin iframe fallback: render the posted tutorial lens frame. */
+    showTutorialFrame(payload) {
+      if (!this.tutorialActive || !this.acamTutorialFrame || !payload?.image) return;
+      if (this._tutorialDirectFrame) return;
+      this.acamTutorialFrame.src = payload.image;
+      this.acamTutorialFrame.style.display = "block";
+      if (this.acamTutorialCanvas) this.acamTutorialCanvas.style.display = "none";
+      if (this.acamCanvas) this.acamCanvas.style.display = "none";
+    }
+    update() {
+      if (this.tutorialActive) {
+        this.updateTutorialACam();
+        return;
+      }
+      const id = this.acamCanvas?.id;
+      if (!id || !this.acamPinned && this.monitorTab !== "acam") return;
+      const now2 = performance.now();
+      if (now2 - this._lastPreviewAt < 80) return;
+      this._lastPreviewAt = now2;
+      const rect = this.acamCanvas.getBoundingClientRect();
+      if (rect.width < 8 || rect.height < 8) return;
+      const width = Math.floor(rect.width);
+      const height = Math.floor(rect.height);
+      if (!this.previewRenderer) {
+        this.previewRenderer = new WebGLRenderer({
+          canvas: this.acamCanvas,
+          antialias: true,
+          alpha: false,
+          powerPreference: "low-power"
+        });
+        this.previewRenderer.setClearColor(329226, 1);
+      }
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      if (this.lastSize.width !== width || this.lastSize.height !== height) {
+        this.previewRenderer.setPixelRatio(dpr);
+        this.previewRenderer.setSize(width, height, false);
+        this.lastSize = { width, height };
+      }
+      const state = this.getACamState(width, height);
+      if (!state) return;
+      const hidden = [];
+      const hide = (object) => {
+        if (object && object.visible) {
+          hidden.push(object);
+          object.visible = false;
+        }
+      };
+      hide(this.app.selectionOutline);
+      hide(this.app.axisPlane?.group);
+      this.app.scene.traverse((object) => {
+        if (object.isGridHelper || object.isAxesHelper) hide(object);
+        if (object.isCamera) hide(object);
+        if (object.userData?.type === "camera") hide(object);
+        if (object.userData?.type === "staging" && object.userData?.staging?.kind === "camera") hide(object);
+        if (object.userData?.rigRef || object.userData?.rig) hide(object);
+        if (object.userData?.isKeyframeGizmo) hide(object);
+        if (object.name === "180 axis plane") hide(object);
+      });
+      try {
+        this.previewRenderer.render(this.app.scene, state.camera);
+      } finally {
+        hidden.forEach((object) => {
+          object.visible = true;
+        });
+      }
+      if (this.acamBadge) {
+        const lens = state.rig.lens?.focalLength ?? 35;
+        this.acamBadge.textContent = `${state.rig.name || "CAM A"} \u2022 ${Math.round(lens)}mm`;
+      }
+      if (this.acamMeta) {
+        const shotName = state.shot?.name || state.shot?.label || "Active camera";
+        this.acamMeta.textContent = `${shotName} \u2022 live 3D camera preview`;
+      }
+    }
+  };
+
+  // js/staging/axisPlane.js
+  init_three_module();
+  var AxisPlaneGuide = class {
+    constructor(app) {
+      this.app = app;
+      this.visible = false;
+      this.group = new Group();
+      this.group.name = "180 axis plane";
+      this.group.visible = false;
+      this.group.renderOrder = 4;
+      this.planeMaterial = new MeshBasicMaterial({
+        color: 3718648,
+        transparent: true,
+        opacity: 0.14,
+        side: DoubleSide,
+        depthWrite: false
+      });
+      this.plane = new Mesh(new PlaneGeometry(1, 1), this.planeMaterial);
+      this.plane.renderOrder = 4;
+      this.edgeMaterial = new LineDashedMaterial({
+        color: 3718648,
+        dashSize: 0.28,
+        gapSize: 0.18,
+        transparent: true,
+        opacity: 0.95
+      });
+      this.edge = new LineLoop(new BufferGeometry(), this.edgeMaterial);
+      this.edge.renderOrder = 5;
+      this.centerMaterial = new LineDashedMaterial({
+        color: 3718648,
+        dashSize: 0.24,
+        gapSize: 0.16,
+        transparent: true,
+        opacity: 0.95
+      });
+      this.centerLine = new Line(new BufferGeometry(), this.centerMaterial);
+      this.centerLine.renderOrder = 6;
+      this.group.add(this.plane, this.edge, this.centerLine);
+      this.app.scene.add(this.group);
+      this._worldA = new Vector3();
+      this._worldB = new Vector3();
+      this._cameraWorld = new Vector3();
+      this.validSide = null;
+    }
+    setVisible(visible) {
+      this.visible = !!visible;
+      this.group.visible = this.visible;
+      if (this.visible) this.update();
+    }
+    _isActor(object) {
+      if (!object?.userData) return false;
+      const staging = object.userData.staging;
+      return object.userData.type === "character" || object.userData.type === "figure" || object.userData.type === "staging" && staging?.kind === "figure";
+    }
+    _getActors() {
+      const actors = [];
+      for (const object of this.app.objects || []) {
+        if (this._isActor(object)) actors.push(object);
+      }
+      return actors;
+    }
+    _pickPair() {
+      const actors = this._getActors();
+      if (!actors.length) return null;
+      const selected = this.app.selectedObject;
+      let a = this._isActor(selected) ? selected : actors[0];
+      a.getWorldPosition(this._worldA);
+      let b = null;
+      let best = Infinity;
+      for (const actor of actors) {
+        if (actor === a) continue;
+        actor.getWorldPosition(this._worldB);
+        const distance = this._worldA.distanceToSquared(this._worldB);
+        if (distance < best) {
+          best = distance;
+          b = actor;
+        }
+      }
+      if (!b) return { a, b: null, single: true };
+      return { a, b };
+    }
+    _setAxisColor(crossed) {
+      const color = crossed ? 16007006 : 3718648;
+      this.planeMaterial.color.setHex(color);
+      this.edgeMaterial.color.setHex(color);
+      this.centerMaterial.color.setHex(color);
+    }
+    _getActiveCameraPosition() {
+      const shotManager = this.app.staging?.shotManager;
+      const cameras = this.app.staging?.cameras;
+      const shot = shotManager?.selectedShot;
+      const rig = shot ? cameras?.get(shot.cameraId) : cameras?.selectedRig || cameras?.defaultRig;
+      if (!rig) return null;
+      const camera = rig.camera.clone();
+      if (shot && shotManager?.applyShotMove) {
+        try {
+          shotManager.applyShotMove(camera, rig, shot, 0, 0);
+        } catch (error) {
+        }
+      }
+      camera.updateMatrixWorld(true);
+      return camera.getWorldPosition(this._cameraWorld);
+    }
+    update() {
+      if (!this.visible) return;
+      const pair = this._pickPair();
+      if (!pair) {
+        this.group.visible = false;
+        return;
+      }
+      pair.a.getWorldPosition(this._worldA);
+      if (pair.b) {
+        pair.b.getWorldPosition(this._worldB);
+      } else {
+        const yaw = pair.a.rotation?.y || 0;
+        this._worldB.set(
+          this._worldA.x - Math.sin(yaw) * 3,
+          this._worldA.y,
+          this._worldA.z - Math.cos(yaw) * 3
+        );
+      }
+      const dx = this._worldB.x - this._worldA.x;
+      const dz = this._worldB.z - this._worldA.z;
+      const actorDistance = Math.hypot(dx, dz);
+      if (actorDistance < 0.05) {
+        this.group.visible = false;
+        return;
+      }
+      let crossed = false;
+      if (pair.b) {
+        const camera = this._getActiveCameraPosition();
+        if (camera) {
+          const cx = camera.x - this._worldA.x;
+          const cz = camera.z - this._worldA.z;
+          const cross = dx * cz - dz * cx;
+          if (!this.validSide && Math.abs(cross) > 0.08) this.validSide = Math.sign(cross);
+          crossed = !!this.validSide && Math.abs(cross) > 0.08 && Math.sign(cross) !== this.validSide;
+        }
+      }
+      this._setAxisColor(crossed);
+      const height = 1.85;
+      const length = actorDistance + 4.8;
+      this.group.visible = true;
+      this.group.position.set(
+        (this._worldA.x + this._worldB.x) * 0.5,
+        height * 0.5,
+        (this._worldA.z + this._worldB.z) * 0.5
+      );
+      this.group.rotation.set(0, Math.atan2(-dz, dx), 0);
+      this.plane.scale.set(length, height, 1);
+      const halfLength = length * 0.5;
+      const halfHeight = height * 0.5;
+      const edgePoints = [
+        new Vector3(-halfLength, -halfHeight, 0),
+        new Vector3(halfLength, -halfHeight, 0),
+        new Vector3(halfLength, halfHeight, 0),
+        new Vector3(-halfLength, halfHeight, 0)
+      ];
+      this.edge.geometry.setFromPoints(edgePoints);
+      this.edge.computeLineDistances();
+      this.centerLine.geometry.setFromPoints([
+        new Vector3(-halfLength, 0, 0),
+        new Vector3(halfLength, 0, 0)
+      ]);
+      this.centerLine.computeLineDistances();
+    }
+  };
+
   // js/main.js
   var StageApp = class {
     constructor() {
@@ -49943,6 +51690,9 @@ ${xrefOffset}
       this.cameraNavKeys = /* @__PURE__ */ new Set();
       this.cameraNavBaseSpeed = 9;
       this.cameraNavRotateSpeed = 1.4;
+      this.characterLabelsEnabled = false;
+      this._labelElements = /* @__PURE__ */ new Map();
+      this.axisPlane = null;
       this.APP_DEFAULTS = APP_DEFAULTS2;
       this.snapEnabled = APP_DEFAULTS2.snap.enabled;
       this.snapMode = APP_DEFAULTS2.snap.mode;
@@ -49972,6 +51722,7 @@ ${xrefOffset}
       this.aframeExporter = new AFrameExporter(this);
       this.exportManager = new ExportManager(this);
       this.ui = new UI(this);
+      this.tutorialExamples = new TutorialExamples(this);
       this.animationManager = {
         clips: /* @__PURE__ */ new Map(),
         getClip: () => null,
@@ -49990,6 +51741,7 @@ ${xrefOffset}
         }
       };
       this.init();
+      this.referencePanels = new ReferencePanels(this);
     }
     init() {
       const container = document.getElementById("canvas-container");
@@ -50092,6 +51844,9 @@ ${xrefOffset}
       this.staging.cameras.ensureDefaultRig();
       this.staging.shotManager.ensureDefaultShot();
       this.initializeEditorModules();
+      this.initCharacterLabels();
+      this.axisPlane = new AxisPlaneGuide(this);
+      this.initStageToolbar();
       this.historyManager.updateUndoRedoButtons();
       this.axisGizmo = new AxisGizmo(document.getElementById("axis-gizmo-canvas"));
       this.animate();
@@ -50331,7 +52086,8 @@ ${xrefOffset}
       const shotManager = this.staging?.shotManager;
       const shot = shotManager?.selectedShot;
       const rig = shot ? this.staging.cameras.get(shot.cameraId) : null;
-      if (this.controlMode !== "camera" || !shot || !rig || shotManager.framingControls || shotManager.previewActive || shotManager.playing) {
+      const showCameraReferences = !!this.staging.cameras?.showFrustums;
+      if (!showCameraReferences || this.controlMode !== "camera" || !shot || !rig || shotManager.framingControls || shotManager.previewActive || shotManager.playing) {
         for (const { group } of this.keyframeGizmos.values()) group.visible = false;
         this.keyframeControls.detach();
         this.keyframeControls.visible = false;
@@ -50504,8 +52260,13 @@ ${xrefOffset}
     }
     positionModeBanner() {
       const banner = document.getElementById("mode-banner");
-      const timeline = document.getElementById("shot-timeline");
       if (!banner) return;
+      const stage = document.getElementById("director-stage-area");
+      if (stage && banner.parentElement === stage) {
+        banner.style.bottom = "auto";
+        return;
+      }
+      const timeline = document.getElementById("shot-timeline");
       const timelineVisible = timeline && getComputedStyle(timeline).display !== "none" && timeline.offsetHeight > 0;
       const offset = timelineVisible ? timeline.offsetHeight + 16 : 20;
       banner.style.bottom = `${offset}px`;
@@ -51779,6 +53540,7 @@ ${xrefOffset}
           this.renderer.setScissorTest(true);
           this.renderer.setScissor(vp.x * dpr, vp.y * dpr, vp.width * dpr, vp.height * dpr);
           this.renderer.setViewport(vp.x * dpr, vp.y * dpr, vp.width * dpr, vp.height * dpr);
+          this.renderer.render(this.scene, rigCam);
           this.renderer.setScissorTest(false);
           this.renderer.setViewport(0, 0, this.renderer.domElement.width, this.renderer.domElement.height);
         } else {
@@ -51787,6 +53549,135 @@ ${xrefOffset}
       } else {
         this.renderer.render(this.scene, this.camera);
       }
+      this.updateCharacterLabels(rigCam || this.camera);
+      this.axisPlane?.update();
+      this.updateStageShotReadout();
+      this.referencePanels?.update();
+    }
+    initStageToolbar() {
+      const stageMenu = document.getElementById("header-stage-menu");
+      const stageMenuToggle = document.getElementById("stage-menu-toggle");
+      const setStageMenuOpen = (open) => {
+        if (!stageMenu || !stageMenuToggle) return;
+        stageMenu.classList.toggle("open", open);
+        stageMenuToggle.setAttribute("aria-expanded", open ? "true" : "false");
+      };
+      stageMenuToggle?.addEventListener("click", (event) => {
+        event.stopPropagation();
+        setStageMenuOpen(!stageMenu.classList.contains("open"));
+      });
+      document.addEventListener("click", (event) => {
+        if (stageMenu && !stageMenu.contains(event.target)) setStageMenuOpen(false);
+      });
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") setStageMenuOpen(false);
+      });
+      document.querySelectorAll("[data-stage-view]").forEach((button) => {
+        button.addEventListener("click", () => {
+          this.ui?.applySceneView(button.dataset.stageView);
+          setStageMenuOpen(false);
+        });
+      });
+      const axisToggle = document.getElementById("stage-show-axis-plane");
+      axisToggle?.addEventListener("change", (event) => {
+        this.axisPlane?.setVisible(event.target.checked);
+      });
+      const frustumToggle = document.getElementById("stage-show-frustums");
+      frustumToggle?.addEventListener("change", (event) => {
+        this.staging.cameras.setShowFrustums(event.target.checked);
+      });
+      const labelsToggle = document.getElementById("stage-show-labels");
+      const headerLabelsToggle = document.getElementById("toggle-character-labels");
+      const syncLabels = (enabled) => {
+        this.characterLabelsEnabled = !!enabled;
+        if (labelsToggle) labelsToggle.checked = this.characterLabelsEnabled;
+        if (headerLabelsToggle) headerLabelsToggle.checked = this.characterLabelsEnabled;
+        if (!this.characterLabelsEnabled) this.clearCharacterLabels();
+      };
+      if (labelsToggle) {
+        labelsToggle.checked = this.characterLabelsEnabled;
+        labelsToggle.addEventListener("change", (event) => syncLabels(event.target.checked));
+      }
+      headerLabelsToggle?.addEventListener("change", (event) => syncLabels(event.target.checked));
+      document.getElementById("stage-prev-shot")?.addEventListener("click", () => {
+        this.selectAdjacentShot(-1);
+        setStageMenuOpen(false);
+      });
+      document.getElementById("stage-next-shot")?.addEventListener("click", () => {
+        this.selectAdjacentShot(1);
+        setStageMenuOpen(false);
+      });
+      this.updateStageShotReadout();
+    }
+    selectAdjacentShot(delta) {
+      const shot = this.staging.shotManager.selectShotByOffset(delta);
+      if (!shot) return;
+      this.updateStageShotReadout();
+      this.ui?.showNotification?.(`Shot ${this.staging.shotManager.selectedShotIndex + 1}: ${shot.name}`, "info");
+    }
+    updateStageShotReadout() {
+      const el = document.getElementById("stage-shot-readout");
+      if (!el) return;
+      const sm = this.staging?.shotManager;
+      const count = sm?.shots?.length || 0;
+      const current = count ? Math.min(sm.selectedShotIndex + 1, count) : 0;
+      const text = `Shot ${current} / ${count}`;
+      if (el.textContent !== text) el.textContent = text;
+    }
+    initCharacterLabels() {
+      const toggle = document.getElementById("toggle-character-labels");
+      if (!toggle) return;
+      toggle.checked = this.characterLabelsEnabled;
+      toggle.addEventListener("change", (event) => {
+        this.characterLabelsEnabled = event.target.checked;
+        if (!this.characterLabelsEnabled) this.clearCharacterLabels();
+      });
+    }
+    clearCharacterLabels() {
+      this._labelElements.forEach((el) => el.remove());
+      this._labelElements.clear();
+    }
+    updateCharacterLabels(activeCamera) {
+      const layer = document.getElementById("staging-label-layer");
+      if (!layer || !activeCamera) return;
+      if (!this.characterLabelsEnabled) {
+        layer.style.display = "none";
+        return;
+      }
+      layer.style.display = "block";
+      const rect = this.renderer.domElement.getBoundingClientRect();
+      const seen = /* @__PURE__ */ new Set();
+      const world = new Vector3();
+      this.scene.traverse((object) => {
+        if (!object.userData) return;
+        const staging = object.userData.staging;
+        const isStagingFigure = object.userData.type === "staging" && staging && staging.kind === "figure";
+        const isCharacter = object.userData.type === "character";
+        if (!isStagingFigure && !isCharacter) return;
+        const label = object.userData.name || object.name || (isCharacter ? "Character" : "Figure");
+        object.getWorldPosition(world);
+        world.y += isCharacter ? 2.05 : 1.95;
+        const projected = world.clone().project(activeCamera);
+        if (projected.z < -1 || projected.z > 1) return;
+        const x = (projected.x * 0.5 + 0.5) * rect.width;
+        const y = (-projected.y * 0.5 + 0.5) * rect.height;
+        if (x < -80 || x > rect.width + 80 || y < -40 || y > rect.height + 40) return;
+        const key = object.uuid;
+        seen.add(key);
+        let el = this._labelElements.get(key);
+        if (!el) {
+          el = document.createElement("div");
+          el.className = "staging-label";
+          layer.appendChild(el);
+          this._labelElements.set(key, el);
+        }
+        if (el.textContent !== label) el.textContent = label;
+        el.style.display = "block";
+        el.style.transform = `translate(-50%, -100%) translate(${x}px, ${y}px)`;
+      });
+      this._labelElements.forEach((el, key) => {
+        if (!seen.has(key)) el.style.display = "none";
+      });
     }
   };
   window.onload = () => {

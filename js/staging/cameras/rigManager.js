@@ -19,6 +19,16 @@ export const ASPECT_PRESETS = {
     '16:9': 16 / 9, '2.39:1': 2.39, '1.85:1': 1.85, '4:3': 4 / 3, '1:1': 1
 };
 
+/**
+ * Aim a rig group so its -Z axis (the camera/frustum look direction) points at
+ * the target. Object3D.lookAt() aims +Z for non-camera objects, which made the
+ * POV cone point away from the subject.
+ */
+function aimCameraGroup(group, target) {
+    const matrix = new THREE.Matrix4().lookAt(group.position, target, group.up);
+    group.quaternion.setFromRotationMatrix(matrix);
+}
+
 const RIG_COLORS = [0x00e5ff, 0xff9f1c, 0xb7ff42, 0xff5ec4, 0x9d6bff, 0x42d9ff];
 
 export class CameraRigManager {
@@ -28,6 +38,7 @@ export class CameraRigManager {
         this.viewingRigId = null;   // null = layout mode (editing camera)
         this.activeIndex = 0;
         this.defaultRigId = null;
+        this.showFrustums = false;
         // Camera controls are now in the right panel Camera tab
         // setTimeout(() => this.buildUI(), 100);
     }
@@ -81,7 +92,7 @@ export class CameraRigManager {
         if (options.rotation) {
             group.rotation.fromArray(options.rotation);
         } else {
-            group.lookAt(target);
+            aimCameraGroup(group, target);
         }
 
         const lens = options.lens ? { ...options.lens } : { focalLength: 50, sensor: 'fullFrame' };
@@ -192,7 +203,7 @@ export class CameraRigManager {
 
     aimAt(rig, target) {
         rig.target.set(target.x, target.y, target.z);
-        rig.group.lookAt(rig.target);
+        aimCameraGroup(rig.group, rig.target);
         rig.camera.updateMatrixWorld(true);
     }
 
@@ -221,6 +232,16 @@ export class CameraRigManager {
         if (!rig) return null;
         rig.camera.updateMatrixWorld(true);
         return rig.camera;
+    }
+
+    setViewThrough(rigId) {
+        const rig = this.get(rigId);
+        if (!rig) return false;
+        this.viewingRigId = rig.id;
+        if (this.app.orbit) this.app.orbit.enabled = false;
+        this.refreshUI();
+        this.app.ui?.showNotification?.(`Viewing through ${rig.name}`, 'info');
+        return true;
     }
 
     /** Enter camera view / cycle through rigs / exit back to layout. */
@@ -255,12 +276,17 @@ export class CameraRigManager {
         return { x: (W - vw) / 2, y: (H - vh) / 2, width: vw, height: vh };
     }
 
-    /** Per-frame updates: frustum visibility (hide the rig being viewed). */
+    setShowFrustums(visible) {
+        this.showFrustums = !!visible;
+        this.update();
+    }
+
+    /** Per-frame updates: POV cones can be shown as editor-only helpers. */
     update() {
         for (const rig of this.rigs) {
-            // Rig visuals are editor-only helpers and are intentionally hidden.
-            rig.group.visible = false;
-            rig.frustum.setVisible(false);
+            const show = this.showFrustums && !this.viewingRigId;
+            rig.group.visible = show;
+            rig.frustum.setVisible(show);
         }
     }
 

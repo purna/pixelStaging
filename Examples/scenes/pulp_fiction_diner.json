@@ -1,0 +1,273 @@
+{
+  "id": "pulp_fiction_diner",
+  "title": "Pulp Fiction (1994) — Diner Opening (Shot-Reverse-Shot & 180° Axis)",
+  "shortTitle": "Hawthorne Grill Diner — 1994",
+  "director": "Quentin Tarantino • DP Andrzej Sekuła",
+  "filmGrabQuery": "Pulp Fiction",
+  "youtubeSearchQuery": "Pulp Fiction 1994 diner opening scene",
+  "aspectRatio": "2.39:1",
+  "floorTheme": "diner_checker",
+  "skyColor": "#1e293b",
+  "clearColor": "#090d16",
+  "axis": {
+    "actorA": "pumpkin",
+    "actorB": "honey_bunny",
+    "validSide": 1
+  },
+  "props": [
+    {
+      "id": "pf_booth_1",
+      "type": "diner_booth",
+      "x": 0,
+      "y": 0,
+      "z": 0,
+      "yaw": 0
+    },
+    {
+      "id": "pf_booth_2",
+      "type": "diner_booth",
+      "x": -3.2,
+      "y": 0,
+      "z": -1.8,
+      "yaw": 0
+    },
+    {
+      "id": "pf_win",
+      "type": "diner_window",
+      "x": 0,
+      "y": 0,
+      "z": -2.4,
+      "yaw": 0
+    }
+  ],
+  "actors": [
+    {
+      "id": "pumpkin",
+      "name": "Pumpkin (Ringo)",
+      "pose": "seated",
+      "style": {
+        "suit": "#78350f",
+        "shirt": "#fef3c7",
+        "pants": "#292524",
+        "hair": "#92400e",
+        "skin": "#fed7aa"
+      },
+      "start": {
+        "x": -0.95,
+        "y": 0,
+        "z": 0,
+        "yaw": 1.5707963267948966
+      },
+      "end": {
+        "x": -0.95,
+        "y": 0,
+        "z": 0,
+        "yaw": 1.5707963267948966
+      }
+    },
+    {
+      "id": "honey_bunny",
+      "name": "Honey Bunny",
+      "pose": "seated",
+      "style": {
+        "suit": "#334155",
+        "shirt": "#f8fafc",
+        "pants": "#1e293b",
+        "hair": "#b45309",
+        "skin": "#ffedd5",
+        "hairLong": true
+      },
+      "start": {
+        "x": 0.95,
+        "y": 0,
+        "z": 0,
+        "yaw": -1.5707963267948966
+      },
+      "end": {
+        "x": 0.95,
+        "y": 0,
+        "z": 0,
+        "yaw": -1.5707963267948966
+      }
+    },
+    {
+      "id": "jules",
+      "name": "Jules (BG)",
+      "pose": "seated",
+      "style": {
+        "suit": "#18181b",
+        "shirt": "#ffffff",
+        "tie": "#090a0f",
+        "pants": "#18181b",
+        "hair": "#18181b",
+        "skin": "#78350f"
+      },
+      "start": {
+        "x": -3.95,
+        "y": 0,
+        "z": -1.8,
+        "yaw": 1.5707963267948966
+      },
+      "end": {
+        "x": -3.95,
+        "y": 0,
+        "z": -1.8,
+        "yaw": 1.5707963267948966
+      }
+    },
+    {
+      "id": "vincent",
+      "name": "Vincent (BG)",
+      "pose": "seated",
+      "style": {
+        "suit": "#18181b",
+        "shirt": "#ffffff",
+        "tie": "#090a0f",
+        "pants": "#18181b",
+        "hair": "#1c1917",
+        "skin": "#fed7aa",
+        "hairLong": true
+      },
+      "start": {
+        "x": -2.45,
+        "y": 0,
+        "z": -1.8,
+        "yaw": -1.5707963267948966
+      },
+      "end": {
+        "x": -2.45,
+        "y": 0,
+        "z": -1.8,
+        "yaw": -1.5707963267948966
+      }
+    }
+  ],
+  "cameras": [
+    {
+      "id": "cam_two",
+      "label": "CAM A (TWO-SHOT)",
+      "x": 0,
+      "y": 1.18,
+      "z": 2.35,
+      "yaw": 0,
+      "pitch": -2,
+      "lensMm": 35
+    },
+    {
+      "id": "cam_ots_hb",
+      "label": "CAM B (OTS HB)",
+      "x": -1.45,
+      "y": 1.24,
+      "z": 1.25,
+      "yaw": -1.09,
+      "pitch": -2,
+      "lensMm": 50
+    },
+    {
+      "id": "cam_ots_pk",
+      "label": "CAM C (OTS PK)",
+      "x": 1.45,
+      "y": 1.24,
+      "z": 1.25,
+      "yaw": 1.08,
+      "pitch": -2,
+      "lensMm": 50
+    },
+    {
+      "id": "cam_cross",
+      "label": "CAM D (AXIS FLIP)",
+      "x": -1.25,
+      "y": 1.24,
+      "z": -1.35,
+      "yaw": 2.32,
+      "pitch": -2,
+      "lensMm": 50
+    }
+  ],
+  "cuts": [
+    {
+      "id": "pf_cut_1",
+      "name": "Establishing Booth Profile Two-Shot",
+      "cameraId": "cam_two",
+      "shotSize": "35mm PROFILE TWO-SHOT",
+      "movement": "STATIC",
+      "inSec": 0,
+      "outSec": 12,
+      "duration": 4,
+      "tStart": 0,
+      "tEnd": 0.25,
+      "still": {
+        "type": "storyboard",
+        "src": "",
+        "caption": "Cut 01 — 35mm Profile Two-Shot Establishing Pumpkin (Left) & Honey Bunny (Right)",
+        "sourceLabel": "REFERENCE STORYBOARD"
+      },
+      "geometry": "Pumpkin sits screen-left facing right; Honey Bunny sits screen-right facing left across the red vinyl booth, establishing the cyan 180° Line of Action.",
+      "cameraLens": "35mm anamorphic lens positioned perpendicular to the booth keeps both characters balanced in a crisp 2.39:1 profile.",
+      "editorial": "Establishes spatial geography and screen direction before cutting into tighter over-the-shoulder singles."
+    },
+    {
+      "id": "pf_cut_2",
+      "name": "OTS Single on Honey Bunny",
+      "cameraId": "cam_ots_hb",
+      "shotSize": "50mm OTS SINGLE",
+      "movement": "STATIC",
+      "inSec": 12,
+      "outSec": 24,
+      "duration": 4,
+      "tStart": 0.25,
+      "tEnd": 0.5,
+      "still": {
+        "type": "storyboard",
+        "src": "",
+        "caption": "Cut 02 — 50mm OTS Single Past Pumpkin Toward Honey Bunny",
+        "sourceLabel": "REFERENCE STORYBOARD"
+      },
+      "geometry": "CAM B stays on the valid south (+Z) side of the 180° axis plane: Pumpkin anchors foreground-left while Honey Bunny looks screen-left.",
+      "cameraLens": "50mm prime compresses the booth depth and isolates Honey Bunny’s escalating intensity.",
+      "editorial": "Preserves consistent eyeline matching—Honey Bunny continues looking from right to left."
+    },
+    {
+      "id": "pf_cut_3",
+      "name": "Reverse OTS Single on Pumpkin",
+      "cameraId": "cam_ots_pk",
+      "shotSize": "50mm REVERSE OTS",
+      "movement": "STATIC",
+      "inSec": 24,
+      "outSec": 36,
+      "duration": 4,
+      "tStart": 0.5,
+      "tEnd": 0.75,
+      "still": {
+        "type": "storyboard",
+        "src": "",
+        "caption": "Cut 03 — 50mm Reverse OTS Past Honey Bunny Toward Pumpkin",
+        "sourceLabel": "REFERENCE STORYBOARD"
+      },
+      "geometry": "CAM C stays on the same valid south (+Z) side of the axis: Honey Bunny anchors foreground-right while Pumpkin looks screen-right.",
+      "cameraLens": "Matched 50mm focal length creates seamless shot-reverse-shot dialogue rhythm.",
+      "editorial": "Notice how both cameras remain inside the valid half-space in front of the cyan 180° plane."
+    },
+    {
+      "id": "pf_cut_4",
+      "name": "180° Line Crossing Demo (Eyeline Flip)",
+      "cameraId": "cam_cross",
+      "shotSize": "50mm AXIS VIOLATION",
+      "movement": "STATIC",
+      "inSec": 36,
+      "outSec": 48,
+      "duration": 4,
+      "tStart": 0.75,
+      "tEnd": 1,
+      "still": {
+        "type": "storyboard",
+        "src": "",
+        "caption": "Cut 04 — 180° Axis Crossing Demo: Honey Bunny Suddenly Looks Screen-Right!",
+        "sourceLabel": "REFERENCE STORYBOARD"
+      },
+      "geometry": "CAM D crosses behind the booth onto the north (-Z) side of the 180° plane, reversing left/right screen positions.",
+      "cameraLens": "Even with an identical 50mm lens, crossing the axis causes both characters to look in the same screen direction.",
+      "editorial": "Observe the live 180° Axis Warning Banner above—a hands-on demonstration of why continuity editors guard the Line of Action."
+    }
+  ]
+}

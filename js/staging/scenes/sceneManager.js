@@ -351,7 +351,9 @@ export class SceneManager {
                 name: def.name,
                 isDefault: !!def.isDefault,
                 target: def.target,
-                rotation: def.rotation,
+                // Ignore legacy saved rotation: older builds stored the
+                // group's +Z orientation, which pointed the POV cone backwards.
+                // The target is authoritative, so the rig re-aims correctly.
                 lens: def.lens,
                 aspect: def.aspect,
                 color: def.color
