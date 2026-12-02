@@ -1006,6 +1006,25 @@
       display: none;
     }
 
+    /* The parent app picks the example with its Tutorial Examples cards, so
+       the duplicated scene dropdown adds noise for students. The example
+       is already locked to the card they clicked. */
+    body.embed-director #sceneSelect {
+      display: none !important;
+    }
+
+    /* Stage view presets, 180° plane, FOV cones and labels are all driven
+       from the parent app's single Stage menu — a second toolbar here only
+       taught students two different places for the same buttons. */
+    body.embed-director #stageViewToolbar {
+      display: none !important;
+    }
+
+    body.embed-director .top-bar {
+      height: 40px;
+      min-height: 40px;
+    }
+
     body.embed-director .workspace {
       padding: 8px 10px;
       gap: 10px;
@@ -1130,7 +1149,7 @@
               <h2 class="panel-title">3D Director's Stage</h2>
               <span class="panel-badge" id="stageAxisBadge">180° AXIS: VALID</span>
             </div>
-            <div class="panel-toolbar">
+            <div class="panel-toolbar" id="stageViewToolbar">
               <button type="button" class="btn btn-xs" data-orbit="iso">3D Iso</button>
               <button type="button" class="btn btn-xs" data-orbit="top">Top Plan</button>
               <button type="button" class="btn btn-xs" data-orbit="eye">Eye Level</button>
@@ -3705,6 +3724,20 @@
           setCameraEditMode(!state.cameraEditMode);
           scheduleTutorialParentPost(0);
         },
+        // The parent Stage menu drives the embedded stage: same presets the
+        // tutorial's own toolbar used before it was removed in embed mode.
+        setOrbit: (preset) => {
+          applyOrbitPreset(preset);
+        },
+        setStageOptions: (options) => {
+          const apply = (id, checked) => {
+            const el = document.getElementById(id);
+            if (el && checked !== undefined) el.checked = !!checked;
+          };
+          apply('chkShowAxis', options?.axis);
+          apply('chkShowFrustums', options?.frustums);
+          apply('chkShowLabels', options?.labels);
+        },
         setCutName: (name) => {
           const cut = getActiveCut();
           const next = String(name || '').trim();
@@ -4965,19 +4998,22 @@
 
         // 3D Orbit Camera Presets
         document.querySelectorAll('[data-orbit]').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            const preset = btn.dataset.orbit;
-            if (preset === 'iso' || preset === 'reset') {
-              state.orbit = { yaw: 0.55, pitch: 0.58, dist: 8.6, targetX: 0, targetY: 0.8, targetZ: 0 };
-            } else if (preset === 'top') {
-              state.orbit = { yaw: 0.0, pitch: 1.48, dist: 9.8, targetX: 0, targetY: 0, targetZ: 0 };
-            } else if (preset === 'eye') {
-              state.orbit = { yaw: 0.25, pitch: 0.16, dist: 6.4, targetX: 0, targetY: 1.1, targetZ: 0 };
-            } else if (preset === 'reverse') {
-              state.orbit = { yaw: Math.PI + 0.45, pitch: 0.54, dist: 8.4, targetX: 0, targetY: 0.8, targetZ: 0 };
-            }
-          });
+          applyOrbitPreset(btn.dataset.orbit);
         });
+
+        // Shared so the data-orbit buttons and the parent app's Stage menu
+        // use the exact same presets. Single source of truth for students.
+        function applyOrbitPreset(preset) {
+          if (preset === 'iso' || preset === 'reset') {
+            state.orbit = { yaw: 0.55, pitch: 0.58, dist: 8.6, targetX: 0, targetY: 0.8, targetZ: 0 };
+          } else if (preset === 'top') {
+            state.orbit = { yaw: 0.0, pitch: 1.48, dist: 9.8, targetX: 0, targetY: 0, targetZ: 0 };
+          } else if (preset === 'eye') {
+            state.orbit = { yaw: 0.25, pitch: 0.16, dist: 6.4, targetX: 0, targetY: 1.1, targetZ: 0 };
+          } else if (preset === 'reverse') {
+            state.orbit = { yaw: Math.PI + 0.45, pitch: 0.54, dist: 8.4, targetX: 0, targetY: 0.8, targetZ: 0 };
+          }
+        }
 
         // 3D Stage Pointer Interaction (Orbit, Pan, Zoom, Sandbox Entity Drag)
         const stageCanvas = document.getElementById('canvasStage3d');

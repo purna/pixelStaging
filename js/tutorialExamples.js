@@ -174,6 +174,20 @@ export class TutorialExamples {
     selectTutorialActor(actorId) { this._callTutorial('selectActor', actorId); }
     selectTutorialCamera(cameraId) { this._callTutorial('selectCamera', cameraId); }
     editTutorialCamera() { this._callTutorial('toggleCameraEdit'); }
+
+    /* Drive the embedded stage from the app's single Stage menu, so students
+       never see duplicated stage controls (one toolbar, both scenes). */
+    setStageView(view) {
+        if (!this.activeId) return false;
+        this._callTutorial('setOrbit', view);
+        return true;
+    }
+
+    setStageOptions(options) {
+        if (!this.activeId) return false;
+        this._callTutorial('setStageOptions', options);
+        return true;
+    }
     saveTutorialExample() { this._callTutorial('saveSceneJson'); }
     saveAllTutorialExamples() { this._callTutorial('saveAllScenesJson'); }
     exportTutorialJson() { this._callTutorial('exportJson'); }

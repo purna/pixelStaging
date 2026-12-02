@@ -2443,6 +2443,12 @@ class StageApp {
 
         document.querySelectorAll('[data-stage-view]').forEach((button) => {
             button.addEventListener('click', () => {
+                // When a tutorial scene is open, the same buttons drive the
+                // embedded tutorial stage instead of the staging scene.
+                if (this.tutorialExamples?.setStageView(button.dataset.stageView)) {
+                    setStageMenuOpen(false);
+                    return;
+                }
                 this.ui?.applySceneView(button.dataset.stageView);
                 setStageMenuOpen(false);
             });
@@ -2450,11 +2456,13 @@ class StageApp {
 
         const axisToggle = document.getElementById('stage-show-axis-plane');
         axisToggle?.addEventListener('change', (event) => {
+            if (this.tutorialExamples?.setStageOptions({ axis: event.target.checked })) return;
             this.axisPlane?.setVisible(event.target.checked);
         });
 
         const frustumToggle = document.getElementById('stage-show-frustums');
         frustumToggle?.addEventListener('change', (event) => {
+            if (this.tutorialExamples?.setStageOptions({ frustums: event.target.checked })) return;
             this.staging.cameras.setShowFrustums(event.target.checked);
         });
 
@@ -2465,6 +2473,8 @@ class StageApp {
             if (labelsToggle) labelsToggle.checked = this.characterLabelsEnabled;
             if (headerLabelsToggle) headerLabelsToggle.checked = this.characterLabelsEnabled;
             if (!this.characterLabelsEnabled) this.clearCharacterLabels();
+            // The single Labels toggle also covers the embedded tutorial scene.
+            this.tutorialExamples?.setStageOptions({ labels: enabled });
         };
         if (labelsToggle) {
             labelsToggle.checked = this.characterLabelsEnabled;
